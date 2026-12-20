@@ -298,7 +298,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
    Lõi chỉ dùng Web API chuẩn: Canvas 2D, Web Audio,
    MediaRecorder, IndexedDB. Không dùng mã nguồn có bản quyền.
    ========================================================= */
-const APP_VERSION='1.0.5';
+const APP_VERSION='1.0.6';
 const ACT_HASH='15b6f1ce29443d';            // băm của mã kích hoạt (mã gốc không nằm trong mã nguồn)
 const DESK=window.vstudio||null;            // cầu nối Electron (bản desktop)
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Oswald','Lora','Playfair Display','Nunito','Dancing Script','Pacifico','Bangers'];
@@ -364,7 +364,7 @@ activation:'Kích hoạt MinhDucStudio',actDesc:'Nhập mã kích hoạt để b
 saved:'Đã lưu',untitled:'Dự án mới',projName:'Tên dự án',status:'Trạng thái',editing:'Đang làm',done:'Hoàn thành',open:'Mở',rename:'Đổi tên',duplicate:'Nhân bản',markDone:'Đánh dấu hoàn thành',reopen:'Làm tiếp',backup:'Sao lưu (.vsproj)',del:'Xoá',confirmDel:'Xoá vĩnh viễn dự án này? Không thể khôi phục.',create:'Tạo dự án',cancel:'Huỷ',
 noProjects:'Chưa có dự án. Bấm nút vàng để bắt đầu.',unsupported:'Định dạng không hỗ trợ',converting:'Đang chuyển đổi',convertFail:'Chuyển đổi thất bại',needDesktop:'Trình duyệt không đọc được file này. Bản máy tính đọc được mọi định dạng.',
 emptyTl:'Video đang trống.',noRecorder:'Trình duyệt này không xuất được video. Hãy dùng Safari/Chrome mới nhất.',splitNone:'Đưa vạch trắng vào giữa clip để cắt',delMediaUsed:'Media này đang được dùng. Xoá cả khỏi video?',fontApplied:'Đã đổi phông chữ',selectTextFirst:'Hãy chọn một chữ trước',restored:'Đã khôi phục dự án',
-updAvail:'Có bản mới, đang tải…',updDl:'Đang tải bản cập nhật',updReady:'Bản mới đã sẵn sàng',updRestart:'Khởi động lại',version:'Phiên bản',webAuto:'Bản web luôn tự cập nhật.',aspectNow:'Khung hiện tại',busyImport:'Đang nhập',imgFail:'Không đọc được ảnh',importFail:'Nhập không thành công',genMusic:'Đang tạo nhạc…',genFail:'Không tạo được nhạc trên máy này',musicAdded:'Đã thêm nhạc nền',musLib:'Nhạc có sẵn',musDevice:'Từ máy',musFree:'Nguồn miễn phí',musLibNote:'Nhạc do MinhDucStudio tự sáng tác ngay trên máy: miễn phí bản quyền, dùng cho mọi video, tự khớp độ dài video',preview:'Nghe thử',m_chill:'Thư giãn',m_happy:'Vui tươi',m_upbeat:'Sôi động',m_epic:'Hùng tráng',m_piano:'Piano nhẹ nhàng',m_folk:'Ngũ cung',d_chill:'Lo-fi, vlog, cà phê',d_happy:'Gia đình, du lịch',d_upbeat:'Thể thao, quảng cáo',d_epic:'Phong cảnh, điện ảnh',d_piano:'Kỷ niệm, cảm xúc',d_folk:'Âm hưởng phương Đông',pickMusic:'Chọn file nhạc (app Tệp / Files)',appleNote:'Bài hát trong app Apple Music được khoá bản quyền nên iPhone không cho app khác lấy ra. Hãy dùng file nhạc lưu trong app Tệp (Files) hoặc iCloud Drive.',ytNote:'MinhDucStudio không tải nhạc từ YouTube, vì YouTube cấm tải về và phần lớn nhạc trên đó có bản quyền. Các nguồn dưới đây cho phép tải nhạc miễn phí hợp pháp:',s_ytLib:'Thư viện nhạc miễn phí chính thức của YouTube (mục Thư viện âm thanh trong YouTube Studio)',s_pixabay:'Nhạc miễn phí theo giấy phép Pixabay',s_mixkit:'Nhạc nền miễn phí cho video',s_fma:'Giấy phép từng bài khác nhau, xem kỹ trước khi dùng',s_incomp:'Creative Commons, cần ghi tên tác giả',freeSteps:'Trên iPhone: mở trang bằng Safari → tải bài nhạc → chọn Lưu vào Tệp → quay lại đây, tab Từ máy → Chọn file nhạc.',licNote:'Luôn đọc điều kiện giấy phép của từng bài, một số bài yêu cầu ghi tên tác giả trong mô tả video.',autoFill:'Tự động lấp đầy khung hình',autoFillNote:'Video luôn kín màn hình trên mọi nền tảng, không viền đen (có thể cắt bớt mép).',dur:'Thời lượng',copySuffix:'(bản sao)'},
+updAvail:'Có bản mới, đang tải…',updDl:'Đang tải bản cập nhật',updReady:'Bản mới đã sẵn sàng',updRestart:'Khởi động lại',version:'Phiên bản',webAuto:'Bản web luôn tự cập nhật.',aspectNow:'Khung hiện tại',busyImport:'Đang nhập',trNeed2:'Thêm ít nhất 2 clip để dùng chuyển cảnh',trAllNote:'Áp dụng cho tất cả các đoạn chuyển giữa các clip',trBetweenN:'Chuyển cảnh giữa clip {a} và clip {b}',trDurLbl:'Thời gian chuyển cảnh',trPreview:'Xem thử',trApplyAll:'Áp dụng cho tất cả',trApplied:'Đã áp dụng cho tất cả',trc_basic:'Cơ bản',trc_slide:'Trượt',trc_wipe:'Quét',trc_motion:'Chuyển động',trc_fx:'Hiệu ứng',x_none:'Không',x_random:'Ngẫu nhiên',x_fade:'Hoà tan',x_black:'Mờ qua đen',x_white:'Loé sáng',x_blur:'Nhoè',x_pushL:'Đẩy trái',x_pushR:'Đẩy phải',x_pushU:'Đẩy lên',x_pushD:'Đẩy xuống',x_slideL:'Trượt từ phải',x_slideR:'Trượt từ trái',x_wipeL:'Quét trái',x_wipeR:'Quét phải',x_wipeU:'Quét lên',x_wipeD:'Quét xuống',x_circle:'Vòng tròn',x_clock:'Đồng hồ',x_blinds:'Rèm sáo',x_doors:'Mở cửa',x_zoomIn:'Phóng to',x_zoomOut:'Thu nhỏ',x_spin:'Xoay tròn',x_glitch:'Nhiễu số',x_pixel:'Điểm ảnh',imgFail:'Không đọc được ảnh',importFail:'Nhập không thành công',genMusic:'Đang tạo nhạc…',genFail:'Không tạo được nhạc trên máy này',musicAdded:'Đã thêm nhạc nền',musLib:'Nhạc có sẵn',musDevice:'Từ máy',musFree:'Nguồn miễn phí',musLibNote:'Nhạc do MinhDucStudio tự sáng tác ngay trên máy: miễn phí bản quyền, dùng cho mọi video, tự khớp độ dài video',preview:'Nghe thử',m_chill:'Thư giãn',m_happy:'Vui tươi',m_upbeat:'Sôi động',m_epic:'Hùng tráng',m_piano:'Piano nhẹ nhàng',m_folk:'Ngũ cung',d_chill:'Lo-fi, vlog, cà phê',d_happy:'Gia đình, du lịch',d_upbeat:'Thể thao, quảng cáo',d_epic:'Phong cảnh, điện ảnh',d_piano:'Kỷ niệm, cảm xúc',d_folk:'Âm hưởng phương Đông',pickMusic:'Chọn file nhạc (app Tệp / Files)',appleNote:'Bài hát trong app Apple Music được khoá bản quyền nên iPhone không cho app khác lấy ra. Hãy dùng file nhạc lưu trong app Tệp (Files) hoặc iCloud Drive.',ytNote:'MinhDucStudio không tải nhạc từ YouTube, vì YouTube cấm tải về và phần lớn nhạc trên đó có bản quyền. Các nguồn dưới đây cho phép tải nhạc miễn phí hợp pháp:',s_ytLib:'Thư viện nhạc miễn phí chính thức của YouTube (mục Thư viện âm thanh trong YouTube Studio)',s_pixabay:'Nhạc miễn phí theo giấy phép Pixabay',s_mixkit:'Nhạc nền miễn phí cho video',s_fma:'Giấy phép từng bài khác nhau, xem kỹ trước khi dùng',s_incomp:'Creative Commons, cần ghi tên tác giả',freeSteps:'Trên iPhone: mở trang bằng Safari → tải bài nhạc → chọn Lưu vào Tệp → quay lại đây, tab Từ máy → Chọn file nhạc.',licNote:'Luôn đọc điều kiện giấy phép của từng bài, một số bài yêu cầu ghi tên tác giả trong mô tả video.',autoFill:'Tự động lấp đầy khung hình',autoFillNote:'Video luôn kín màn hình trên mọi nền tảng, không viền đen (có thể cắt bớt mép).',dur:'Thời lượng',copySuffix:'(bản sao)'},
 en:{EXPORT:'EXPORT',projects:'Projects',myProjects:'My projects',newProject:'New project',restore:'Restore from .vsproj file',emptyAdd:'Add video / photo',emptyHint:'Pick videos or photos from your device to start editing.',hintTap:'Tap a clip to edit',
 t_media:'Media',t_music:'Music',t_text:'Text',t_overlay:'Overlay',t_filter:'Filter',t_adjust:'Adjust',t_trans:'Transition',t_ratio:'Ratio',t_split:'Split',t_speed:'Speed',t_volume:'Volume',t_crop:'Frame & Zoom',t_order:'Reorder',t_copy:'Duplicate',t_del:'Delete',t_edit:'Edit text',t_font:'Font',t_color:'Color',t_style:'Style',t_anim:'Animation',t_pos:'Position',t_back:'Done',
 addMusic:'Add music',addText:'Add text',forAll:'Applies to the whole video',forClip:'Applies to the selected clip',reset:'Reset',
@@ -385,7 +385,7 @@ activation:'Activate MinhDucStudio',actDesc:'Enter your activation code to get s
 saved:'Saved',untitled:'New project',projName:'Project name',status:'Status',editing:'In progress',done:'Finished',open:'Open',rename:'Rename',duplicate:'Duplicate',markDone:'Mark finished',reopen:'Continue editing',backup:'Back up (.vsproj)',del:'Delete',confirmDel:'Delete this project permanently? This cannot be undone.',create:'Create project',cancel:'Cancel',
 noProjects:'No projects yet. Tap the yellow button to start.',unsupported:'Unsupported format',converting:'Converting',convertFail:'Conversion failed',needDesktop:'The browser cannot read this file. The computer app reads every format.',
 emptyTl:'The video is empty.',noRecorder:'This browser cannot export video. Use the latest Safari/Chrome.',splitNone:'Move the white line over a clip to split',delMediaUsed:'This media is in use. Remove it from the video too?',fontApplied:'Font changed',selectTextFirst:'Select a text first',restored:'Project restored',
-updAvail:'Update found, downloading…',updDl:'Downloading update',updReady:'Update ready',updRestart:'Restart',version:'Version',webAuto:'The web version updates itself.',aspectNow:'Current frame',busyImport:'Importing',imgFail:'Could not read photo',importFail:'Import failed',genMusic:'Creating music…',genFail:'Could not create music on this device',musicAdded:'Background music added',musLib:'Built-in',musDevice:'From device',musFree:'Free sources',musLibNote:'Music composed by MinhDucStudio right on your device: copyright-free for any video, matched to your video length',preview:'Preview',m_chill:'Chill',m_happy:'Happy',m_upbeat:'Upbeat',m_epic:'Epic',m_piano:'Soft piano',m_folk:'Pentatonic',d_chill:'Lo-fi, vlog, café',d_happy:'Family, travel',d_upbeat:'Sports, ads',d_epic:'Landscape, cinematic',d_piano:'Memories, emotional',d_folk:'Eastern feel',pickMusic:'Pick a music file (Files app)',appleNote:'Songs in the Apple Music app are copy-protected, so iPhone does not let other apps take them out. Use music files saved in the Files app or iCloud Drive.',ytNote:'MinhDucStudio does not download music from YouTube: YouTube forbids downloading and most music there is copyrighted. These sources offer free music you can legally download:',s_ytLib:'YouTube’s official free music library (Audio Library in YouTube Studio)',s_pixabay:'Free music under the Pixabay license',s_mixkit:'Free background music for video',s_fma:'License differs per track, check before use',s_incomp:'Creative Commons, credit the author',freeSteps:'On iPhone: open the site in Safari → download a track → Save to Files → come back here, From device tab → Pick a music file.',licNote:'Always read each track’s license; some require crediting the author in your video description.',autoFill:'Auto-fill the frame',autoFillNote:'Video always fills the screen on every platform, no black bars (edges may be cropped).',dur:'Duration',copySuffix:'(copy)'}};
+updAvail:'Update found, downloading…',updDl:'Downloading update',updReady:'Update ready',updRestart:'Restart',version:'Version',webAuto:'The web version updates itself.',aspectNow:'Current frame',busyImport:'Importing',trNeed2:'Add at least 2 clips to use transitions',trAllNote:'Applies to every cut between clips',trBetweenN:'Transition between clip {a} and clip {b}',trDurLbl:'Transition duration',trPreview:'Preview',trApplyAll:'Apply to all',trApplied:'Applied to all',trc_basic:'Basic',trc_slide:'Slide',trc_wipe:'Wipe',trc_motion:'Motion',trc_fx:'Effects',x_none:'None',x_random:'Random',x_fade:'Dissolve',x_black:'Dip to black',x_white:'Flash',x_blur:'Blur',x_pushL:'Push left',x_pushR:'Push right',x_pushU:'Push up',x_pushD:'Push down',x_slideL:'Slide from right',x_slideR:'Slide from left',x_wipeL:'Wipe left',x_wipeR:'Wipe right',x_wipeU:'Wipe up',x_wipeD:'Wipe down',x_circle:'Circle',x_clock:'Clock',x_blinds:'Blinds',x_doors:'Doors',x_zoomIn:'Zoom in',x_zoomOut:'Zoom out',x_spin:'Spin',x_glitch:'Glitch',x_pixel:'Pixelate',imgFail:'Could not read photo',importFail:'Import failed',genMusic:'Creating music…',genFail:'Could not create music on this device',musicAdded:'Background music added',musLib:'Built-in',musDevice:'From device',musFree:'Free sources',musLibNote:'Music composed by MinhDucStudio right on your device: copyright-free for any video, matched to your video length',preview:'Preview',m_chill:'Chill',m_happy:'Happy',m_upbeat:'Upbeat',m_epic:'Epic',m_piano:'Soft piano',m_folk:'Pentatonic',d_chill:'Lo-fi, vlog, café',d_happy:'Family, travel',d_upbeat:'Sports, ads',d_epic:'Landscape, cinematic',d_piano:'Memories, emotional',d_folk:'Eastern feel',pickMusic:'Pick a music file (Files app)',appleNote:'Songs in the Apple Music app are copy-protected, so iPhone does not let other apps take them out. Use music files saved in the Files app or iCloud Drive.',ytNote:'MinhDucStudio does not download music from YouTube: YouTube forbids downloading and most music there is copyrighted. These sources offer free music you can legally download:',s_ytLib:'YouTube’s official free music library (Audio Library in YouTube Studio)',s_pixabay:'Free music under the Pixabay license',s_mixkit:'Free background music for video',s_fma:'License differs per track, check before use',s_incomp:'Creative Commons, credit the author',freeSteps:'On iPhone: open the site in Safari → download a track → Save to Files → come back here, From device tab → Pick a music file.',licNote:'Always read each track’s license; some require crediting the author in your video description.',autoFill:'Auto-fill the frame',autoFillNote:'Video always fills the screen on every platform, no black bars (edges may be cropped).',dur:'Duration',copySuffix:'(copy)'}};
 let LANG=store.get('vs_lang','vi');
 const L=k=>(I18N[LANG]&&I18N[LANG][k])??I18N.vi[k]??k;
 function applyI18n(){document.documentElement.lang=LANG;$$('[data-i18n]').forEach(e=>e.textContent=L(e.dataset.i18n));$('#langBtn').textContent=$('#hLang').textContent=LANG.toUpperCase();
@@ -479,7 +479,8 @@ async function createProject(name,aspect){const p=newProjectObj(name,aspect);awa
 async function openProject(id){const p=await dbGet('projects',id);if(!p)return;if(P&&P.id!==id)await saveNow();
  pause();RT.els.forEach(e=>{try{e.el.pause();e.el.removeAttribute('src');e.el.load();e.el.remove()}catch(_){}});RT.els.clear();RT.media.forEach(m=>{try{URL.revokeObjectURL(m.url)}catch(_){}});RT.media.clear();
  P=p;const m=P.tracks.find(t=>t.kind==='video');if(m)m.clips.sort((a,b)=>a.start-b.start);
- P.tracks.forEach(t=>t.clips.forEach(c=>{c.fx=Object.assign(defFx(),c.fx||{})}));tidy();
+ P.tracks.forEach(t=>t.clips.forEach(c=>{c.fx=Object.assign(defFx(),c.fx||{})}));
+ if(m)m.clips.forEach((c,i)=>{if(i>0&&c.fx.fadeIn>0&&!c.tr){c.tr={type:{fade:'black',slideL:'slideL',slideR:'slideR',slideU:'pushU',zoom:'zoomIn',blur:'blur'}[c.fx.trIn]||'fade',dur:Math.max(.3,c.fx.fadeIn*2)};c.fx.fadeIn=0}});tidy();
  RT.undo=[];RT.redo=[];RT.sel=null;RT.t=p.playhead||0;RT.needScroll=true;updUndo();setAspect(P.aspect,false);
  await Promise.all(P.media.map(x=>loadMediaRuntime(x)));store.set('vs_last',P.id);$('#home').classList.remove('show');renderAll()}
 function setAspect(a,commit=true){if(commit&&P){snapshot();P.aspect=a;scheduleSave()}const[w,h]=ASPECTS[a]||ASPECTS['9:16'];cv.width=w;cv.height=h}
@@ -522,7 +523,8 @@ async function loadMediaRuntime(m){if(RT.media.has(m.id))return RT.media.get(m.i
  if(m.type==='image'){r.img=new Image();r.img.src=r.url;try{await r.img.decode()}catch(_){}}
  if(m.type==='font'){try{const ff=new FontFace(m.family,await blob.arrayBuffer());await ff.load();document.fonts.add(ff)}catch(_){}}
  RT.media.set(m.id,r);return r}
-function thumbOf(src,w,h){const c=document.createElement('canvas');c.width=160;c.height=160;const x=c.getContext('2d');const s=Math.max(160/w,160/h);try{x.drawImage(src,(160-w*s)/2,(160-h*s)/2,w*s,h*s)}catch(_){}return c.toDataURL('image/jpeg',.6)}
+function thumbOf(src,w,h,allowDark=true){const c=document.createElement('canvas');c.width=160;c.height=160;const x=c.getContext('2d',{willReadFrequently:true});const s=Math.max(160/w,160/h);try{x.drawImage(src,(160-w*s)/2,(160-h*s)/2,w*s,h*s)}catch(_){return null}
+ if(!allowDark){try{const d=x.getImageData(0,0,160,160).data;let sum=0;for(let i=0;i<d.length;i+=64)sum+=d[i]+d[i+1]+d[i+2];if(sum/(d.length/64)/3<4)return null}catch(_){}}return c.toDataURL('image/jpeg',.6)}
 function probe(type,url){return new Promise(res=>{
  if(type==='image'){const i=new Image();i.onload=()=>res({w:i.naturalWidth,h:i.naturalHeight,duration:4,thumb:thumbOf(i,i.naturalWidth,i.naturalHeight)});i.onerror=()=>res(null);i.src=url;return}
  if(type==='font')return res({});
@@ -531,7 +533,7 @@ function probe(type,url){return new Promise(res=>{
  let done=false,meta=null;const fin=r=>{if(done)return;done=true;clearTimeout(to);try{v.pause()}catch(_){}res(r);v.removeAttribute('src');try{v.load()}catch(_){}};const to=setTimeout(()=>fin(meta),12000);
  v.onerror=()=>fin(meta);
  const got=()=>{if(meta)return;let d=v.duration;if(!isFinite(d)||!d)return;if(type==='audio')return fin({duration:d});if(!v.videoWidth)return;meta={duration:d,w:v.videoWidth,h:v.videoHeight};
-  v.onseeked=()=>{try{meta.thumb=thumbOf(v,v.videoWidth,v.videoHeight)}catch(_){}fin(meta)};try{v.pause();v.currentTime=Math.min(.5,d/2)}catch(_){fin(meta)}setTimeout(()=>fin(meta),3500)};
+  v.onseeked=()=>setTimeout(()=>{try{const th=thumbOf(v,v.videoWidth,v.videoHeight,false);if(th)meta.thumb=th}catch(_){}fin(meta)},150);try{v.pause();v.currentTime=Math.min(.5,d/2)}catch(_){fin(meta)}setTimeout(()=>fin(meta),3500)};
  v.onloadedmetadata=got;v.onloadeddata=got;v.ondurationchange=got;
  v.src=url;try{v.load()}catch(_){}
  setTimeout(()=>{if(!meta&&!done){try{const p=v.play();if(p&&p.then)p.catch(()=>{})}catch(_){}}},600)})}
@@ -587,7 +589,7 @@ function addOverlay(mediaId){const m=P.media.find(x=>x.id===mediaId);if(!m)retur
 function addText(){if(!P)return;snapshot();const c={id:uid(),kind:'text',name:'T',start:RT.t,dur:3,fx:Object.assign(defFx(),{fadeIn:.3,fadeOut:.3}),text:defText()};freeTrack('text',c.start,c.dur).clips.push(c);RT.sel=c.id;changed();textSheet('font',true)}
 function splitAt(){const t=RT.t;let targets=allClips().filter(c=>t>c.start+.05&&t<c.start+c.dur-.05);const s=selClip();if(s)targets=targets.includes(s)?[s]:[];
  if(!targets.length){toast(L('splitNone'));return}snapshot();
- targets.forEach(c=>{const tr=trackOf(c.id);const c2=JSON.parse(JSON.stringify(c));c2.id=uid();c2.start=t;c2.dur=c.start+c.dur-t;if(c.in!=null)c2.in=c.in+(t-c.start)*(c.speed||1);c.dur=t-c.start;c.fx.fadeOut=0;c2.fx.fadeIn=0;tr.clips.splice(tr.clips.indexOf(c)+1,0,c2)});changed()}
+ targets.forEach(c=>{const tr=trackOf(c.id);const c2=JSON.parse(JSON.stringify(c));c2.id=uid();c2.start=t;c2.dur=c.start+c.dur-t;if(c.in!=null)c2.in=c.in+(t-c.start)*(c.speed||1);c.dur=t-c.start;c.fx.fadeOut=0;c2.fx.fadeIn=0;delete c2.tr;tr.clips.splice(tr.clips.indexOf(c)+1,0,c2)});changed()}
 function deleteSel(){const c=selClip();if(!c)return;snapshot();const tr=trackOf(c.id);tr.clips=tr.clips.filter(x=>x!==c);RT.sel=null;changed()}
 function dupSel(){const c=selClip();if(!c)return;snapshot();const tr=trackOf(c.id);const c2=JSON.parse(JSON.stringify(c));c2.id=uid();
  if(tr===mainTrack())tr.clips.splice(tr.clips.indexOf(c)+1,0,c2);else{c2.start=c.start+c.dur;freeTrack(tr.kind,c2.start,c2.dur).clips.push(c2)}RT.sel=c2.id;changed()}
@@ -595,24 +597,60 @@ function applyFont(family){const c=selClip();if(!c||c.kind!=='text'){toast(L('se
 
 /* ------------------------- PHÁT / PLAYBACK ------------------------- */
 function seek(t){RT.t=clamp(t,0,Math.max(projectEnd(),0));RT.needScroll=true;if(RT.playing){RT.pT0=RT.t;RT.pW0=performance.now()}}
-function play(){if(!P||projectEnd()<=0)return;ensureAudio();unlockAll();if(RT.t>=projectEnd()-.02)RT.t=0;RT.playing=true;RT.pT0=RT.t;RT.pW0=performance.now();$('#playBtn').innerHTML=svg('pause','')}
+function play(){if(!P||projectEnd()<=0)return;RT.stopAt=null;ensureAudio();unlockAll();if(RT.t>=projectEnd()-.02)RT.t=0;RT.playing=true;RT.pT0=RT.t;RT.pW0=performance.now();$('#playBtn').innerHTML=svg('pause','')}
 function pause(){RT.playing=false;$('#playBtn').innerHTML=svg('play','');RT.els.forEach(e=>{if(!e.el.paused)e.el.pause()});if(P)P.playhead=RT.t}
 function ensureAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!RT.ac){RT.ac=new AC();RT.master=RT.ac.createGain();RT.master.connect(RT.ac.destination)}if(RT.ac.state==='suspended')RT.ac.resume();RT.els.forEach(hookAudio)}
 function hookAudio(e){if(!RT.ac||e.gain)return;try{const s=RT.ac.createMediaElementSource(e.el);e.gain=RT.ac.createGain();s.connect(e.gain);e.gain.connect(RT.master);e.el.volume=1}catch(_){}}
 function getEntry(c){let e=RT.els.get(c.id);if(e)return e;const m=RT.media.get(c.mediaId);if(!m)return null;
  const v=document.createElement(c.kind==='audio'?'audio':'video');v.src=m.url;v.preload='auto';v.playsInline=true;v.setAttribute('playsinline','');$('#pool').appendChild(v);e={el:v,gain:null};RT.els.set(c.id,e);hookAudio(e);
- if(c.kind==='video')v.addEventListener('loadeddata',()=>{const md=P&&P.media.find(x=>x.id===c.mediaId);if(md&&!md.thumb&&v.videoWidth){try{md.thumb=thumbOf(v,v.videoWidth,v.videoHeight);md.w=v.videoWidth;md.h=v.videoHeight;scheduleSave();renderTimeline()}catch(_){}}},{once:true});return e}
+ if(c.kind==='video'){let tries=0;const grab=()=>{const md=P&&P.media.find(x=>x.id===c.mediaId);if(!md||md.thumb||!v.videoWidth||v.readyState<2){if(md&&md.thumb)off();return}tries++;setTimeout(()=>{const th=thumbOf(v,v.videoWidth,v.videoHeight,tries>=6);if(th){md.thumb=th;md.w=v.videoWidth;md.h=v.videoHeight;scheduleSave();renderTimeline();off()}},120)};const off=()=>['loadeddata','seeked','timeupdate'].forEach(ev=>v.removeEventListener(ev,grab));['loadeddata','seeked','timeupdate'].forEach(ev=>v.addEventListener(ev,grab))}return e}
 // iPhone chỉ cho phát video/nhạc có tiếng nếu được "mở khoá" trong lúc người dùng chạm
 function unlockAll(){allClips().forEach(c=>{if(c.kind==='text'||c.kind==='image')return;const e=getEntry(c);if(!e||e.unlocked)return;e.unlocked=true;try{const p=e.el.play();if(p&&p.then)p.then(()=>{if(!(RT.playing&&RT.t>=c.start&&RT.t<c.start+c.dur))e.el.pause()}).catch(()=>{})}catch(_){}})}
 function gcEls(){const ids=new Set(allClips().map(c=>c.id));RT.els.forEach((e,id)=>{if(!ids.has(id)){try{e.el.pause();e.el.removeAttribute('src');e.el.load();e.el.remove()}catch(_){}RT.els.delete(id)}})}
 function fadeLevel(c,t){const l=t-c.start;let f=1;if(c.fx.fadeIn>0)f=Math.min(f,l/c.fx.fadeIn);if(c.fx.fadeOut>0)f=Math.min(f,(c.dur-l)/c.fx.fadeOut);return clamp(f,0,1)}
-function syncMedia(){if(!P)return;const t=RT.t;
- P.tracks.forEach(tr=>{if(tr.kind==='text')return;tr.clips.forEach(c=>{if(c.kind==='image')return;const e=getEntry(c);if(!e)return;const v=e.el;const active=t>=c.start&&t<c.start+c.dur;
-  if(active){const mt=(c.in||0)+(t-c.start)*(c.speed||1);
-   if(RT.playing){if(v.playbackRate!==(c.speed||1))v.playbackRate=c.speed||1;if(v.paused){try{v.currentTime=mt}catch(_){}v.play().catch(()=>{})}else if(Math.abs(v.currentTime-mt)>.3)v.currentTime=mt}
+function syncMedia(){if(!P)return;const t=RT.t;const m=mainTrack();
+ P.tracks.forEach(tr=>{if(tr.kind==='text')return;tr.clips.forEach(c=>{if(c.kind==='image')return;const e=getEntry(c);if(!e)return;const v=e.el;
+  const[pre,post]=tr===m?extOf(c):[0,0];const active=t>=c.start-pre&&t<c.start+c.dur+post;
+  if(active){const raw=(c.in||0)+(t-c.start)*(c.speed||1),hi=c.srcDur>0?c.srcDur-.05:1e9,mt=clamp(raw,0,hi),frozen=mt!==raw;
+   if(RT.playing&&!frozen){if(v.playbackRate!==(c.speed||1))v.playbackRate=c.speed||1;if(v.paused){try{v.currentTime=mt}catch(_){}v.play().catch(()=>{})}else if(Math.abs(v.currentTime-mt)>.3)v.currentTime=mt}
    else{if(!v.paused)v.pause();if(Math.abs(v.currentTime-mt)>.04&&!v.seeking){try{v.currentTime=mt}catch(_){}}}
-   const vol=tr.muted?0:(c.volume/100)*fadeLevel(c,t);if(e.gain)e.gain.gain.value=vol;else v.volume=clamp(vol,0,1)}
+   let tw=1;if(pre&&t<c.start+pre)tw=clamp((t-(c.start-pre))/(2*pre),0,1);if(post&&t>c.start+c.dur-post)tw=Math.min(tw,clamp((c.start+c.dur+post-t)/(2*post),0,1));
+   const vol=tr.muted?0:(c.volume/100)*fadeLevel(c,t)*tw;if(e.gain)e.gain.gain.value=vol;else v.volume=clamp(vol,0,1)}
   else if(!v.paused)v.pause()})})}
+
+/* ------------------------- CHUYỂN CẢNH / TRANSITIONS ------------------------- */
+const TRX={basic:['none','random','fade','black','white','blur'],slide:['pushL','pushR','pushU','pushD','slideL','slideR'],wipe:['wipeL','wipeR','wipeU','wipeD','circle','clock','blinds','doors'],motion:['zoomIn','zoomOut','spin'],fx:['glitch','pixel']};
+const TR_ALL=[].concat(...Object.values(TRX)).filter(k=>k!=='none'&&k!=='random');
+function trDur(i){const cl=mainTrack().clips,B=cl[i];return Math.max(.05,Math.min(B.tr.dur,cl[i-1].dur,B.dur))}
+function extOf(c){const cl=mainTrack().clips,i=cl.indexOf(c);if(i<0)return[0,0];let pre=0,post=0;if(i>0&&c.tr&&c.tr.type!=='none')pre=trDur(i)/2;const n=cl[i+1];if(n&&n.tr&&n.tr.type!=='none')post=trDur(i+1)/2;return[pre,post]}
+function boundaryAt(t){const cl=mainTrack().clips;for(let i=1;i<cl.length;i++){const B=cl[i];if(!B.tr||B.tr.type==='none')continue;const h=trDur(i)/2;if(t>=B.start-h&&t<B.start+h)return{A:cl[i-1],B,type:B.tr.type,p:(t-(B.start-h))/(2*h)}}return null}
+const LAY=[];function layer(i,W,H){let l=LAY[i];if(!l){const c=document.createElement('canvas');l=LAY[i]={c,g:c.getContext('2d')}}if(l.c.width!==W||l.c.height!==H){l.c.width=W;l.c.height=H}const g=l.g;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g.fillStyle='#000';g.fillRect(0,0,W,H);return l}
+let PIX=null;
+function trDraw(g,A,B,type,p,W,H){p=clamp(p,0,1);const e=ease(p);g.save();
+ const img=(s,x=0,y=0,sc=1,rot=0,a=1)=>{if(a<=0)return;g.save();g.globalAlpha=a;g.translate(W/2+x,H/2+y);if(rot)g.rotate(rot);if(sc!==1)g.scale(sc,sc);g.drawImage(s,-W/2,-H/2,W,H);g.restore()};
+ const clipB=fn=>{g.save();g.beginPath();fn();g.clip();img(B);g.restore()};
+ switch(type){
+ case'fade':img(A);img(B,0,0,1,0,e);break;
+ case'black':case'white':g.fillStyle=type==='black'?'#000':'#fff';g.fillRect(0,0,W,H);if(p<.5)img(A,0,0,1,0,1-ease(p*2));else img(B,0,0,1,0,ease(p*2-1));break;
+ case'blur':g.filter=`blur(${(Math.sin(Math.PI*p)*24*W/1280).toFixed(1)}px)`;img(A);img(B,0,0,1,0,e);break;
+ case'pushL':img(A,-e*W);img(B,W-e*W);break;case'pushR':img(A,e*W);img(B,e*W-W);break;
+ case'pushU':img(A,0,-e*H);img(B,0,H-e*H);break;case'pushD':img(A,0,e*H);img(B,0,e*H-H);break;
+ case'slideL':img(A);img(B,W*(1-e));break;case'slideR':img(A);img(B,-W*(1-e));break;
+ case'wipeL':img(A);clipB(()=>g.rect(W*(1-e),0,W*e,H));break;case'wipeR':img(A);clipB(()=>g.rect(0,0,W*e,H));break;
+ case'wipeU':img(A);clipB(()=>g.rect(0,H*(1-e),W,H*e));break;case'wipeD':img(A);clipB(()=>g.rect(0,0,W,H*e));break;
+ case'circle':img(A);clipB(()=>g.arc(W/2,H/2,e*Math.hypot(W,H)/2+.01,0,Math.PI*2));break;
+ case'clock':img(A);if(e>0)clipB(()=>{g.moveTo(W/2,H/2);g.arc(W/2,H/2,Math.hypot(W,H),-Math.PI/2,-Math.PI/2+e*Math.PI*2);g.closePath()});break;
+ case'blinds':{img(A);const n=8,st=H/n;clipB(()=>{for(let k=0;k<n;k++)g.rect(0,k*st,W,st*e)});break}
+ case'doors':img(B);g.save();g.beginPath();g.rect(0,0,W/2,H);g.clip();img(A,-e*W/2);g.restore();g.save();g.beginPath();g.rect(W/2,0,W/2,H);g.clip();img(A,e*W/2);g.restore();break;
+ case'zoomIn':img(A,0,0,1+e*.8,0,1-e);img(B,0,0,.6+.4*e,0,e);break;
+ case'zoomOut':img(A,0,0,1-e*.4,0,1-e);img(B,0,0,1.5-.5*e,0,e);break;
+ case'spin':img(A,0,0,1-e*.7,e*Math.PI,1-e);img(B,0,0,.3+.7*e,-(1-e)*Math.PI,e);break;
+ case'glitch':{const S=p<.5?A:B;img(S);const I=Math.sin(Math.PI*p);let sd=Math.floor(p*40)+7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let k=0;k<12;k++){const y=r()*H,h=Math.max(2,r()*H*.08),dx=(r()-.5)*W*.25*I;try{g.drawImage(S,0,y,W,h,dx,y,W,h)}catch(_){}}
+  g.globalCompositeOperation='screen';img(S,W*.02*I,0,1,0,.35*I);img(S,-W*.02*I,0,1,0,.25*I);break}
+ case'pixel':{const S=p<.5?A:B;const k=Math.max(1,Math.round(Math.sin(Math.PI*p)*Math.min(W,H)/16));if(!PIX)PIX=document.createElement('canvas');const w=Math.max(1,Math.ceil(W/k)),h=Math.max(1,Math.ceil(H/k));PIX.width=w;PIX.height=h;PIX.getContext('2d').drawImage(S,0,0,w,h);g.imageSmoothingEnabled=false;g.drawImage(PIX,0,0,w,h,0,0,W,H);break}
+ default:img(p<.5?A:B)}
+ g.restore()}
 
 /* ------------------------- DỰNG HÌNH / RENDER ------------------------- */
 function filterStr(fx,extraBlur,W){const f=[];if(fx.brightness!==100)f.push(`brightness(${fx.brightness}%)`);if(fx.contrast!==100)f.push(`contrast(${fx.contrast}%)`);if(fx.saturate!==100)f.push(`saturate(${fx.saturate}%)`);
@@ -621,14 +659,14 @@ function trState(c,t,W,H){const fx=c.fx,l=t-c.start;const st={a:1,dx:0,dy:0,s:1,
  const ap=(type,p,out)=>{const e=ease(p),sg=out?-1:1;switch(type){case'fade':st.a*=e;break;case'slideL':st.dx+=sg*(1-e)*W;break;case'slideR':st.dx-=sg*(1-e)*W;break;case'slideU':st.dy+=sg*(1-e)*H;break;case'zoom':st.s*=out?1+(1-e)*.5:.5+.5*e;st.a*=e;break;case'blur':st.blur+=(1-e)*25;st.a*=e;break}};
  if(fx.fadeIn>0&&l<fx.fadeIn)ap(fx.trIn,clamp(l/fx.fadeIn,0,1),false);if(fx.fadeOut>0&&c.dur-l<fx.fadeOut)ap(fx.trOut,clamp((c.dur-l)/fx.fadeOut,0,1),true);return st}
 function srcOf(c){if(c.kind==='image')return RT.media.get(c.mediaId)?.img;const e=getEntry(c);return e&&e.el}
-function drawVisual(c,t,W,H){const src=srcOf(c);if(!src)return;if(c.kind!=='image'&&src.readyState<2)return;const sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;if(!sw||!sh)return;
+function drawVisual(c,t,W,H,g=ctx){const src=srcOf(c);if(!src)return;if(c.kind!=='image'&&src.readyState<2)return;const sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;if(!sw||!sh)return;
  const fx=c.fx,tr=trState(c,t,W,H),p=clamp((t-c.start)/c.dur,0,1);const k=(fx.scale/100)*(1+fx.kenburns/100*p)*tr.s;const fit=(RT.exporting&&EX.fill&&fx.fit==='contain'&&!c.overlay)?'cover':fx.fit;let dw,dh;
  if(fit==='stretch'){dw=W*k;dh=H*k}else{const s=fit==='cover'?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);dw=sw*s*k;dh=sh*s*k}
- ctx.save();ctx.globalAlpha=clamp(fx.opacity/100*tr.a,0,1);ctx.filter=filterStr(fx,tr.blur,W);ctx.translate(W/2+fx.x/100*W+tr.dx,H/2+fx.y/100*H+tr.dy);if(fx.rotate)ctx.rotate(fx.rotate*Math.PI/180);
- try{ctx.drawImage(src,-dw/2,-dh/2,dw,dh)}catch(_){}
- if(fx.vignette>0){ctx.filter='none';const g=ctx.createRadialGradient(0,0,Math.min(dw,dh)*.3,0,0,Math.hypot(dw,dh)/2);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${fx.vignette/100})`);ctx.fillStyle=g;ctx.fillRect(-dw/2,-dh/2,dw,dh)}
- if(RT.sel===c.id&&!RT.playing&&!RT.exporting&&!isMain(c)){ctx.filter='none';ctx.globalAlpha=1;ctx.strokeStyle='#ffcc4d';ctx.lineWidth=Math.max(2,W/360);ctx.strokeRect(-dw/2,-dh/2,dw,dh)}
- ctx.restore()}
+ g.save();g.globalAlpha=clamp(fx.opacity/100*tr.a,0,1);g.filter=filterStr(fx,tr.blur,W);g.translate(W/2+fx.x/100*W+tr.dx,H/2+fx.y/100*H+tr.dy);if(fx.rotate)g.rotate(fx.rotate*Math.PI/180);
+ try{g.drawImage(src,-dw/2,-dh/2,dw,dh)}catch(_){}
+ if(fx.vignette>0){g.filter='none';const gr=g.createRadialGradient(0,0,Math.min(dw,dh)*.3,0,0,Math.hypot(dw,dh)/2);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${fx.vignette/100})`);g.fillStyle=gr;g.fillRect(-dw/2,-dh/2,dw,dh)}
+ if(RT.sel===c.id&&!RT.playing&&!RT.exporting&&!isMain(c)){g.filter='none';g.globalAlpha=1;g.strokeStyle='#ffcc4d';g.lineWidth=Math.max(2,W/360);g.strokeRect(-dw/2,-dh/2,dw,dh)}
+ g.restore()}
 function hexA(hex,a){const n=parseInt(hex.slice(1),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
 function textBox(c,W,H){const T=c.text,size=T.size/100*H;ctx.save();ctx.font=`${T.italic?'italic ':''}${T.bold?700:400} ${size}px "${T.font}", "Be Vietnam Pro", sans-serif`;const lines=T.content.split('\n');const mw=Math.max(1,...lines.map(s=>ctx.measureText(s).width));ctx.restore();
  const w=mw*(c.fx.scale/100),h=lines.length*size*1.25*(c.fx.scale/100),cx=T.x/100*W,cy=T.y/100*H;const x0=T.align==='left'?cx:T.align==='right'?cx-w:cx-w/2;return{x:x0,y:cy-h/2,w,h}}
@@ -644,11 +682,14 @@ function drawText(c,t,W,H){const T=c.text,fx=c.fx,l=t-c.start,tr=trState(c,t,W,H
   if(T.strokeW>0){ctx.lineJoin='round';ctx.lineWidth=T.strokeW*H/720;ctx.strokeStyle=T.stroke;ctx.strokeText(s,0,y);ctx.shadowColor='transparent'}ctx.fillStyle=T.color;ctx.fillText(s,0,y)});
  if(RT.sel===c.id&&!RT.playing&&!RT.exporting){ctx.shadowColor='transparent';ctx.globalAlpha=1;ctx.setLineDash([size*.25,size*.15]);ctx.strokeStyle='#ffcc4d';ctx.lineWidth=Math.max(2,H/400)/sc;ctx.strokeRect(bx,-bh/2,mw+pad*2,bh)}
  ctx.restore()}
-function draw(){const W=cv.width,H=cv.height;ctx.globalAlpha=1;ctx.filter='none';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);if(!P)return;const t=RT.t;
- P.tracks.forEach(tr=>{if(tr.kind==='video')tr.clips.forEach(c=>{if(t>=c.start&&t<c.start+c.dur)drawVisual(c,t,W,H)})});
+function draw(){const W=cv.width,H=cv.height;ctx.globalAlpha=1;ctx.filter='none';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);if(!P)return;const t=RT.t;const m=mainTrack();
+ const bt=boundaryAt(t);
+ if(bt){const la=layer(0,W,H),lb=layer(1,W,H);drawVisual(bt.A,t,W,H,la.g);drawVisual(bt.B,t,W,H,lb.g);trDraw(ctx,la.c,lb.c,bt.type,bt.p,W,H)}
+ else m.clips.forEach(c=>{if(t>=c.start&&t<c.start+c.dur)drawVisual(c,t,W,H)});
+ P.tracks.forEach(tr=>{if(tr.kind==='video'&&tr!==m)tr.clips.forEach(c=>{if(t>=c.start&&t<c.start+c.dur)drawVisual(c,t,W,H)})});
  P.tracks.forEach(tr=>{if(tr.kind==='text')tr.clips.forEach(c=>{if(t>=c.start&&t<c.start+c.dur)drawText(c,t,W,H)})})}
 function uiTime(){$('#tc').innerHTML=fmt(RT.t)+' <small>/ '+fmt(projectEnd(),false)+'</small>';const tl=$('#tl');if(RT.playing||RT.needScroll){RT.needScroll=false;const x=Math.round(RT.t*RT.pps);if(Math.abs(tl.scrollLeft-x)>1){RT.progScroll=x;tl.scrollLeft=x}}}
-function frame(now){if(RT.playing){RT.t=RT.pT0+(now-RT.pW0)/1000;const end=projectEnd();if(RT.t>=end){RT.t=end;const f=RT.onEnd;RT.onEnd=null;pause();if(f)f()}}
+function frame(now){if(RT.playing){RT.t=RT.pT0+(now-RT.pW0)/1000;if(RT.stopAt!=null&&RT.t>=RT.stopAt){RT.t=RT.stopAt;RT.stopAt=null;pause()}const end=projectEnd();if(RT.t>=end){RT.t=end;const f=RT.onEnd;RT.onEnd=null;pause();if(f)f()}}
  if(RT.exporting){const end=projectEnd()||1;const b=$('#exBar'),x=$('#exTxt');if(b)b.style.width=(RT.t/end*100).toFixed(1)+'%';if(x)x.textContent=L('exporting')+' · '+(RT.t/end*100).toFixed(0)+'%'}
  syncMedia();draw();uiTime();requestAnimationFrame(frame)}
 
@@ -660,7 +701,7 @@ function renderTimeline(){const tl=$('#tl'),inn=$('#tlIn');if(document.body.clas
  const m=mainTrack();
  const ml=el('div',{class:'lane main'});
  if(!m.clips.length){ml.appendChild(el('div',{class:'ph',style:`left:${pad}px;top:13px`,html:svg('plus')+L('emptyAdd'),onclick:()=>pickFiles('auto')}))}
- m.clips.forEach((c,i)=>{ml.appendChild(clipEl(c,true));if(i>0){const on=c.fx.fadeIn>0;ml.appendChild(el('button',{class:'trB'+(on?' on':''),style:`left:${pad+c.start*pps}px`,html:svg('trans'),'aria-label':'transition',onclick:e=>{e.stopPropagation();RT.sel=c.id;renderTools();transSheet(c)}}))}});
+ m.clips.forEach((c,i)=>{ml.appendChild(clipEl(c,true));if(i>0){const on=!!(c.tr&&c.tr.type!=='none');ml.appendChild(el('button',{class:'trB'+(on?' on':''),style:`left:${pad+c.start*pps}px`,html:svg('trans'),'aria-label':'transition',onclick:e=>{e.stopPropagation();RT.sel=c.id;renderTools();transSheet(c)}}))}});
  if(m.clips.length)ml.appendChild(el('button',{class:'addEnd',style:`left:${pad+relEnd(m)*pps+22}px`,html:svg('plus'),'aria-label':'add',onclick:()=>pickFiles('auto','video/*,image/*,.mkv,.avi,.flv,.wmv,.mts,.m2ts,.ts,.3gp,.mpg,.mpeg,.vob')}));
  inn.appendChild(ml);
  const order=[...P.tracks.filter(t=>t.kind==='video'&&t!==m),...P.tracks.filter(t=>t.kind==='audio'),...P.tracks.filter(t=>t.kind==='text')];const firstOf={};
@@ -722,14 +763,38 @@ function adjustSheet(c){openSheet(L('t_adjust'),b=>{const tg=visualTargets(c);b.
  b.appendChild(el('div',{class:'row',style:'margin-top:12px'},[el('button',{html:svg('restore')+' '+L('reset'),onclick:()=>{snapshot();tg.forEach(x=>{COLORKEYS.forEach(q=>x.fx[q]=defFx()[q]);x.fx.look='lk_none'});scheduleSave();SH.refresh()}})]))})}
 const TRS=['none','fade','slideL','slideR','slideU','zoom','blur'];
 function trCards(cur,on){const g=el('div',{class:'cards'});TRS.forEach(k=>g.appendChild(el('button',{class:'card'+(k===cur?' on':''),html:`<div class="pv">${svg(k==='none'?'close':k==='fade'?'filter':k.startsWith('slide')?'trans':k==='zoom'?'full':'anim')}</div><span>${L('tr_'+k)}</span>`,onclick:()=>on(k)})));return g}
-function transSheet(c){openSheet(L('t_trans'),b=>{
- if(!c){const m=mainTrack();const rest=m.clips.slice(1);b.appendChild(el('p',{class:'note',text:L('trBetween')}));const cur=rest.length&&rest.every(x=>x.fx.fadeIn>0&&x.fx.trIn===rest[0].fx.trIn)?rest[0].fx.trIn:(rest.length&&rest.every(x=>!x.fx.fadeIn)?'none':'');
-  b.appendChild(trCards(cur,k=>{snapshot();rest.forEach(x=>{if(k==='none'){x.fx.fadeIn=0}else{x.fx.trIn=k;x.fx.fadeIn=x.fx.fadeIn||.6}});scheduleSave();SH.refresh();renderTimeline()}));
-  const d=rest[0]?rest[0].fx.fadeIn:.6;if(cur&&cur!=='none')b.appendChild(slider(L('trDur'),d,.2,2,.1,v=>rest.forEach(x=>x.fx.fadeIn=Math.min(v,x.dur)),v=>v.toFixed(1)+'s'));return}
- const fx=c.fx;b.appendChild(el('span',{class:'lbl',text:L('trIn')}));b.appendChild(trCards(fx.fadeIn>0?fx.trIn:'none',k=>{snapshot();if(k==='none')fx.fadeIn=0;else{fx.trIn=k;fx.fadeIn=fx.fadeIn||.6}scheduleSave();SH.refresh()}));
+function transSheet(c){if(c&&isMain(c)){const cl=mainTrack().clips,i=cl.indexOf(c);if(cl.length<2){toast(L('trNeed2'));return}return boundarySheet(i>0?i:1)}
+ if(!c)return boundarySheet(null);
+ openSheet(L('t_trans'),b=>{const fx=c.fx;b.appendChild(el('span',{class:'lbl',text:L('trIn')}));b.appendChild(trCards(fx.fadeIn>0?fx.trIn:'none',k=>{snapshot();if(k==='none')fx.fadeIn=0;else{fx.trIn=k;fx.fadeIn=fx.fadeIn||.6}scheduleSave();SH.refresh()}));
  if(fx.fadeIn>0)b.appendChild(slider(L('trDur'),fx.fadeIn,.1,Math.min(3,c.dur),.1,v=>fx.fadeIn=v,v=>v.toFixed(1)+'s'));
  b.appendChild(el('span',{class:'lbl',text:L('trOut')}));b.appendChild(trCards(fx.fadeOut>0?fx.trOut:'none',k=>{snapshot();if(k==='none')fx.fadeOut=0;else{fx.trOut=k;fx.fadeOut=fx.fadeOut||.6}scheduleSave();SH.refresh()}));
  if(fx.fadeOut>0)b.appendChild(slider(L('trDur'),fx.fadeOut,.1,Math.min(3,c.dur),.1,v=>fx.fadeOut=v,v=>v.toFixed(1)+'s'))})}
+let trCat='basic',trAnim=0;const PV={a:null,b:null};
+function pvCanvas(thumb,col,label){const c=document.createElement('canvas');c.width=c.height=120;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,120,120);g.addColorStop(0,col);g.addColorStop(1,'#111');x.fillStyle=g;x.fillRect(0,0,120,120);x.fillStyle='rgba(255,255,255,.85)';x.font='700 44px "Be Vietnam Pro",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(label,60,62);
+ if(thumb){const im=new Image();im.onload=()=>{const s=Math.max(120/im.width,120/im.height);x.drawImage(im,(120-im.width*s)/2,(120-im.height*s)/2,im.width*s,im.height*s)};im.src=thumb}return c}
+function startTrAnim(){cancelAnimationFrame(trAnim);const loop=now=>{const cs=$$('#shB canvas[data-tr]');if(!cs.length||!$('#sheet').classList.contains('show'))return;const q=(now%1800)/1800,p=clamp((q-.15)/.7,0,1);
+ cs.forEach(c=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,120,120);trDraw(x,PV.a,PV.b,c.dataset.tr,p,120,120)});trAnim=requestAnimationFrame(loop)};trAnim=requestAnimationFrame(loop)}
+function previewBoundary(i){const cl=mainTrack().clips,B=cl[i];if(!B||!B.tr||B.tr.type==='none')return;const h=trDur(i)/2;RT.t=Math.max(0,B.start-h-.4);RT.needScroll=true;play();RT.stopAt=B.start+h+.4}
+function boundarySheet(i){const all=i==null;const cl0=mainTrack().clips;
+ const thumbOfClip=c=>{const m=c&&P.media.find(x=>x.id===c.mediaId);return m&&m.thumb};PV.a=pvCanvas(all?thumbOfClip(cl0[0]):thumbOfClip(cl0[i-1]),'#3567d6','A');PV.b=pvCanvas(all?thumbOfClip(cl0[1]):thumbOfClip(cl0[i]),'#c95a12','B');
+ openSheet(L('t_trans'),b=>{const cl=mainTrack().clips;const B=all?null:cl[i];const targets=all?cl.slice(1):[B];if(!all&&!B){closeSheet();return}
+  const types=targets.map(c=>c.tr&&c.tr.type||'none');const cur=types.length&&types.every(x=>x===types[0])?types[0]:(all&&types.length?'random':'');
+  b.appendChild(el('p',{class:'note',text:all?L('trAllNote'):L('trBetweenN').replace('{a}',i).replace('{b}',i+1)}));
+  const tabs=el('div',{class:'tabs',style:'margin-top:0'});Object.keys(TRX).forEach(k=>tabs.appendChild(el('button',{class:k===trCat?'on':'',text:L('trc_'+k),onclick:()=>{trCat=k;SH.refresh()}})));b.appendChild(tabs);
+  const g=el('div',{class:'cards'});
+  TRX[trCat].forEach(k=>{const pv=el('div',{class:'pv'});if(k==='none')pv.innerHTML=svg('close');else if(k==='random')pv.innerHTML='<b style="font-size:30px">?</b>';else{const cvs=el('canvas',{width:120,height:120});cvs.dataset.tr=k;pv.appendChild(cvs)}
+   g.appendChild(el('button',{class:'card'+(k===cur?' on':'')},[pv,el('span',{text:L('x_'+k)})])).onclick=()=>{snapshot();const last=cl.length;targets.forEach(c=>{if(k==='none')delete c.tr;else c.tr={type:k==='random'?TR_ALL[Math.floor(Math.random()*TR_ALL.length)]:k,dur:(c.tr&&c.tr.dur)||.8}});scheduleSave();SH.refresh();if(!all&&k!=='none')previewBoundary(i)}});
+  b.appendChild(g);
+  const withTr=targets.filter(c=>c.tr&&c.tr.type!=='none');
+  if(withTr.length){const idx=c=>cl.indexOf(c);const maxD=Math.max(.3,Math.min(3,...withTr.map(c=>Math.min(c.dur,cl[idx(c)-1].dur))));const dv=Math.min(withTr[0].tr.dur,maxD);
+   const setD=v=>withTr.forEach(c=>c.tr.dur=Math.min(v,maxD));
+   b.appendChild(el('span',{class:'lbl',text:L('trDurLbl')}));
+   b.appendChild(chips([.3,.5,.8,1,1.5,2,3].filter(v=>v<=maxD+1e-6).map(v=>[v,v+'s']),+dv.toFixed(1),v=>{snapshot();setD(v);scheduleSave();SH.refresh();if(!all)previewBoundary(i)}));
+   const sl=slider(L('trDur'),dv,.2,maxD,.1,setD,v=>v.toFixed(1)+'s');sl.querySelector('input').addEventListener('change',()=>{if(!all)previewBoundary(i)});b.appendChild(sl)}
+  const row=el('div',{class:'row',style:'margin-top:12px'});
+  if(!all&&B.tr&&B.tr.type!=='none'){row.appendChild(el('button',{html:svg('play')+' '+L('trPreview'),onclick:()=>previewBoundary(i)}));row.appendChild(el('button',{html:svg('copy')+' '+L('trApplyAll'),onclick:()=>{snapshot();cl.slice(1).forEach(c=>{c.tr={type:B.tr.type,dur:B.tr.dur}});scheduleSave();renderTimeline();toast(L('trApplied'))}}))}
+  if(row.children.length)b.appendChild(row);
+  setTimeout(startTrAnim,30)},{onClose:()=>{cancelAnimationFrame(trAnim);if(RT.stopAt!=null){RT.stopAt=null;pause()}}})}
 function speedSheet(c){openSheet(L('t_speed'),b=>{const set=v=>{c.speed=v;if(c.srcDur>0){const full=(c.srcDur-c.in)/v;c.dur=Math.min(full,Math.max(.1,c.dur*(c._sp||1)/v))}c._sp=v};
  b.appendChild(chips([.25,.5,.75,1,1.5,2,3,4].map(v=>[v,v+'×']),c.speed,v=>{snapshot();set(v);scheduleSave();SH.refresh();renderTimeline()}));
  b.appendChild(slider(L('speed'),c.speed,.25,4,.05,v=>set(v),v=>v.toFixed(2)+'×'));b.appendChild(el('p',{class:'note',text:L('dur')+': '+c.dur.toFixed(1)+'s'}))},{onClose:()=>delete c._sp})}
@@ -882,7 +947,7 @@ const GUIDE={vi:`<h2>Hướng dẫn MinhDucStudio</h2>
 <h3>2. Thêm video, ảnh</h3><p>Bấm <b>＋ Thêm video / ảnh</b> hoặc ô <b>＋</b> ở cuối dải ảnh. Các clip tự xếp nối tiếp nhau.</p>
 <h3>3. Di chuyển trên video</h3><p>Vuốt dải ảnh sang trái/phải. <b>Vạch trắng ở giữa</b> là vị trí đang xem. Dùng hai ngón tay để phóng to/thu nhỏ timeline. Bấm ▶ để xem thử.</p>
 <h3>4. Chỉnh một clip</h3><p><b>Chạm vào clip</b>: clip có viền vàng và thanh công cụ dưới cùng đổi sang các nút của clip đó: <b>Cắt</b> (tách tại vạch trắng), <b>Tốc độ</b>, <b>Âm lượng</b>, <b>Bộ lọc</b>, <b>Điều chỉnh</b>, <b>Chuyển cảnh</b>, <b>Khung & Zoom</b>, <b>Sắp xếp</b>, <b>Nhân bản</b>, <b>Xoá</b>. Kéo hai tay cầm vàng ở hai đầu clip để cắt ngắn/kéo dài. Bấm <b>‹ Xong</b> để quay lại.</p>
-<h3>5. Chuyển cảnh</h3><p>Chạm ô trắng nhỏ giữa hai clip để chọn hiệu ứng: mờ dần, trượt, phóng, nhoè.</p>
+<h3>5. Chuyển cảnh</h3><p>Chạm ô nhỏ giữa hai clip (hoặc nút <b>Chuyển cảnh</b> để áp dụng cho tất cả). Có 23 kiểu chia 5 nhóm: Cơ bản, Trượt, Quét, Chuyển động, Hiệu ứng, mỗi kiểu có hình động xem trước; chọn <b>Ngẫu nhiên</b> để mỗi đoạn một kiểu. Chỉnh <b>Thời gian chuyển cảnh</b> bằng nút chọn nhanh hoặc thanh trượt; app tự phát thử đoạn chuyển. Hai clip chồng lên nhau trong lúc chuyển, âm thanh cũng chuyển mượt.</p>
 <h3>6. Nhạc</h3><p>Chạm <b>♪ Thêm nhạc</b>. Thẻ <b>Nhạc có sẵn</b>: 6 bản nhạc nền do app tự sáng tác, miễn phí bản quyền, tự khớp độ dài video (bấm ▶ để nghe thử). Thẻ <b>Từ máy</b>: chọn file nhạc trong app Tệp. Thẻ <b>Nguồn miễn phí</b>: các trang tải nhạc hợp pháp. Nhạc từ máy chèn tại vạch trắng. Chạm vào nhạc để chỉnh âm lượng, nhỏ dần vào/ra, cắt. Kéo nhạc đang chọn để dời vị trí.</p>
 <h3>7. Chữ tiếng Việt</h3><p>Chạm <b>T Thêm chữ</b>, gõ nội dung. Các thẻ: <b>Phông chữ</b> (10 phông có dấu đầy đủ + nhập font riêng .ttf/.otf), <b>Màu</b>, <b>Kiểu</b>, <b>Hiệu ứng</b>, <b>Vị trí</b>. Kéo chữ trực tiếp trên khung hình để di chuyển.</p>
 <h3>8. Bộ lọc & điều chỉnh</h3><p>Khi <b>không chọn clip</b>, Bộ lọc/Điều chỉnh áp dụng cho <b>toàn bộ video</b>. Khi chọn một clip, chỉ áp dụng cho clip đó.</p>
@@ -896,7 +961,7 @@ en:`<h2>MinhDucStudio guide</h2>
 <h3>2. Add videos & photos</h3><p>Tap <b>＋ Add video / photo</b> or the <b>＋</b> tile at the end of the filmstrip. Clips line up one after another.</p>
 <h3>3. Move through the video</h3><p>Swipe the filmstrip left/right. The <b>white line in the middle</b> is the current position. Pinch with two fingers to zoom the timeline. Tap ▶ to preview.</p>
 <h3>4. Edit a clip</h3><p><b>Tap a clip</b>: it gets a yellow border and the bottom bar switches to its tools: <b>Split</b> (at the white line), <b>Speed</b>, <b>Volume</b>, <b>Filter</b>, <b>Adjust</b>, <b>Transition</b>, <b>Frame & Zoom</b>, <b>Reorder</b>, <b>Duplicate</b>, <b>Delete</b>. Drag the yellow handles to trim. Tap <b>‹ Done</b> to go back.</p>
-<h3>5. Transitions</h3><p>Tap the small white square between two clips to choose fade, slide, zoom or blur.</p>
+<h3>5. Transitions</h3><p>Tap the small square between two clips (or the <b>Transition</b> button to apply to all). 23 styles in 5 groups: Basic, Slide, Wipe, Motion, Effects, each with an animated preview; pick <b>Random</b> for a different one per cut. Set the <b>Transition duration</b> with quick buttons or the slider; the app plays the cut for you. Both clips overlap during the transition and the sound crossfades.</p>
 <h3>6. Music</h3><p>Tap <b>♪ Add music</b>. <b>Built-in</b>: 6 copyright-free tracks composed by the app, matched to your video length (tap ▶ to preview). <b>From device</b>: pick a file from the Files app. <b>Free sources</b>: sites with legal free music. Music from your device is placed at the white line. Tap the music to change volume, fades or split it. Drag a selected music clip to move it.</p>
 <h3>7. Vietnamese text</h3><p>Tap <b>T Add text</b> and type. Tabs: <b>Font</b> (10 fonts with full Vietnamese accents + import your own .ttf/.otf), <b>Color</b>, <b>Style</b>, <b>Animation</b>, <b>Position</b>. Drag text right on the preview to move it.</p>
 <h3>8. Filters & adjust</h3><p>With <b>no clip selected</b>, Filter/Adjust apply to the <b>whole video</b>; with a clip selected, only to that clip.</p>

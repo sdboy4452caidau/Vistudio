@@ -18,7 +18,7 @@ Vuốt dải ảnh sang trái/phải. **Vạch trắng ở giữa** là vị tr�
 
 
 ## 5. Chuyển cảnh
-Chạm ô trắng nhỏ giữa hai clip để chọn hiệu ứng: mờ dần, trượt, phóng, nhoè.
+Chạm ô nhỏ giữa hai clip (hoặc nút **Chuyển cảnh** để áp dụng cho tất cả). Có 23 kiểu chia 5 nhóm: Cơ bản, Trượt, Quét, Chuyển động, Hiệu ứng, mỗi kiểu có hình động xem trước; chọn **Ngẫu nhiên** để mỗi đoạn một kiểu. Chỉnh **Thời gian chuyển cảnh** bằng nút chọn nhanh hoặc thanh trượt; app tự phát thử đoạn chuyển. Hai clip chồng lên nhau trong lúc chuyển, âm thanh cũng chuyển mượt.
 
 
 ## 6. Nhạc
