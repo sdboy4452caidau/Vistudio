@@ -1,49 +1,53 @@
-# ❔ MinhDucStudio user guide
+# MinhDucStudio guide
 
 
-## 1. Getting started
-Enter the activation code the first time. Switch **Tiếng Việt / English** at the top right any time. Click **📁 Projects → New project**, name it and choose a frame: 16:9 (YouTube), 9:16 (Shorts/TikTok/Reels), 1:1, 4:5.
+## 1. Start
+Enter the activation code the first time. On **My projects**, tap the yellow **New project** button, name it and pick a frame: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. The **VI/EN** button switches language.
 
 
-## 2. Import media
-Click **＋ Import** or drag files into the window: video, music, images and fonts. The desktop app reads every format (MKV, AVI, FLV, WMV, MTS…) by converting with FFmpeg.
+## 2. Add videos & photos
+Tap **＋ Add video / photo** or the **＋** tile at the end of the filmstrip. Clips line up one after another.
 
 
-## 3. Smart folders
-Media is grouped automatically into **Video, Music, Images, Fonts, Unused, Recent**. Create your own folders with **＋ Folder**, drag media onto a folder, double-click to rename. Search filters by name.
+## 3. Move through the video
+Swipe the filmstrip left/right. The **white line in the middle** is the current position. Pinch with two fingers to zoom the timeline. Tap ▶ to preview.
 
 
-## 4. Editing on the timeline
-- Click **＋** on a media item to append it, or drag it to an exact spot.
-- Drag clips to move them (also between tracks); drag the left/right edge to trim.
-- **✂ Split** cuts at the red playhead. **⧉ Duplicate**, **🗑 Delete**.
-- **Snap** aligns to clip edges and the playhead.
-- V2 sits above V1 (picture-in-picture, logos). Add tracks with **＋ Add track**.
+## 4. Edit a clip
+**Tap a clip**: it gets a yellow border and the bottom bar switches to its tools: **Split** (at the white line), **Speed**, **Volume**, **Filter**, **Adjust**, **Transition**, **Frame & Zoom**, **Reorder**, **Duplicate**, **Delete**. Drag the yellow handles to trim. Tap **‹ Done** to go back.
 
 
-## 5. Effects & transitions
-Select a clip → **Inspector**: quick looks (Cinematic, Vintage, B&W, Vivid, Warm, Cool, Dreamy), brightness, contrast, saturation, hue, blur, vignette; scale, rotate, position, **Ken Burns**; in/out transitions: fade, slide, zoom, blur. Drag directly on the preview to move images/text.
+## 5. Transitions
+Tap the small white square between two clips to choose fade, slide, zoom or blur.
 
 
-## 6. Text & Vietnamese fonts
-Click **T＋ Add text**. 10 built-in fonts fully support Vietnamese. To embed your own font, import a **.ttf/.otf/.woff**, select a text clip and press **＋** on the font (custom fonts show ★). Outline, shadow, background box, fade / slide / typewriter / pop animations.
+## 6. Music
+Tap **♪ Add music** and pick a file. It is placed at the white line. Tap the music to change volume, fades or split it. Drag a selected music clip to move it.
 
 
-## 7. Music & audio
-Music goes on A1/A2. Adjust volume (up to 200%), fade in/out, speed. 🔊 on a track header mutes the whole track. Only use music you have rights to (e.g. YouTube Audio Library).
+## 7. Vietnamese text
+Tap **T Add text** and type. Tabs: **Font** (10 fonts with full Vietnamese accents + import your own .ttf/.otf), **Color**, **Style**, **Animation**, **Position**. Drag text right on the preview to move it.
 
 
-## 8. Pause & resume
-Everything **autosaves** instantly. Close the app any time — it reopens the same project at the same spot. **📁 Projects** shows **In progress / Finished** status, open, rename, duplicate, delete. **💾 Back up** creates a .vsproj file (with all media) to move to another computer.
+## 8. Filters & adjust
+With **no clip selected**, Filter/Adjust apply to the **whole video**; with a clip selected, only to that clip.
 
 
-## 9. Export & YouTube
-Click **⬆ Export**, pick a platform (YouTube 720p/1080p/4K, Shorts/TikTok/Reels, Instagram, Facebook), format, fps and quality. The desktop app exports MP4, MOV, ProRes, MKV, WebM, AVI, GIF, MP3, WAV, M4A and uploads straight to YouTube. Keep the window open while exporting.
+## 9. Overlay
+**Overlay** puts a small video/photo on top of the main video (logo, picture-in-picture). Drag it on the preview to move.
 
 
-## 10. Shortcuts
-`Space` play/pause · `S` split · `Delete` delete · `Ctrl/⌘+Z` undo · `Ctrl/⌘+Y` redo · `Ctrl/⌘+D` duplicate · `Ctrl/⌘+S` save · `T` add text · `←/→` step one frame · `Home/End` start/end · `+/-` zoom timeline.
+## 10. Library & folders
+**Media** opens the library, auto-grouped into Video, Photos, Music, Fonts, Unused, Recent. Create folders; tap ⋯ on an item to move or delete it.
 
 
-## 11. Updates
-The desktop app checks GitHub and downloads new versions on its own; when ready it shows **Restart to update** — no reinstall needed. The web version is always current.
+## 11. Pause & resume
+Everything **autosaves**. Tap ✕ to go back to your projects; reopen to continue where you left off. Tap ⋯ on a project to rename, mark finished, duplicate, back up or delete.
+
+
+## 12. Export
+Tap **EXPORT**, choose a platform (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), quality and fps, then **EXPORT VIDEO**. Keep the screen on until it finishes. The computer app uploads straight to YouTube.
+
+
+## 13. Updates
+The computer app downloads new versions itself; the web version is always current.

@@ -1,49 +1,53 @@
-# ❔ Hướng dẫn sử dụng MinhDucStudio
+# Hướng dẫn MinhDucStudio
 
 
 ## 1. Bắt đầu
-Nhập mã kích hoạt ở lần đầu mở ứng dụng. Chọn ngôn ngữ **Tiếng Việt / English** ở góc trên bên phải (đổi bất cứ lúc nào). Bấm **📁 Dự án → Tạo dự án mới**, đặt tên và chọn khung hình: 16:9 (YouTube), 9:16 (Shorts/TikTok/Reels), 1:1, 4:5.
+Nhập mã kích hoạt ở lần đầu. Ở màn hình **Dự án của tôi**, bấm nút vàng **Tạo dự án mới**, đặt tên và chọn khung: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. Nút **VI/EN** ở góc trên để đổi ngôn ngữ.
 
 
-## 2. Nhập media
-Bấm **＋ Nhập** hoặc kéo thả file vào cửa sổ: video, nhạc, ảnh và font chữ. Bản desktop đọc được mọi định dạng (MKV, AVI, FLV, WMV, MTS…) vì tự chuyển đổi bằng FFmpeg.
+## 2. Thêm video, ảnh
+Bấm **＋ Thêm video / ảnh** hoặc ô **＋** ở cuối dải ảnh. Các clip tự xếp nối tiếp nhau.
 
 
-## 3. Thư mục thông minh
-Media tự xếp vào nhóm **Video, Nhạc, Ảnh, Font, Chưa dùng, Mới nhập**. Bạn tạo thêm thư mục riêng bằng **＋ Thư mục**, kéo media thả vào thư mục, nháy đúp để đổi tên. Ô tìm kiếm lọc theo tên.
+## 3. Di chuyển trên video
+Vuốt dải ảnh sang trái/phải. **Vạch trắng ở giữa** là vị trí đang xem. Dùng hai ngón tay để phóng to/thu nhỏ timeline. Bấm ▶ để xem thử.
 
 
-## 4. Dựng trên timeline
-- Bấm **＋** trên media để thêm vào cuối track, hoặc kéo thả vào đúng vị trí.
-- Kéo clip để di chuyển (kể cả sang track khác); kéo mép trái/phải để cắt bớt.
-- **✂ Cắt** tách clip tại đầu phát đỏ. **⧉ Nhân bản**, **🗑 Xoá**.
-- **Hít** giúp clip dính vào mép clip khác và đầu phát.
-- Track V2 nằm trên V1 (lồng hình, logo). Thêm track bằng **＋ Thêm track**.
+## 4. Chỉnh một clip
+**Chạm vào clip**: clip có viền vàng và thanh công cụ dưới cùng đổi sang các nút của clip đó: **Cắt** (tách tại vạch trắng), **Tốc độ**, **Âm lượng**, **Bộ lọc**, **Điều chỉnh**, **Chuyển cảnh**, **Khung & Zoom**, **Sắp xếp**, **Nhân bản**, **Xoá**. Kéo hai tay cầm vàng ở hai đầu clip để cắt ngắn/kéo dài. Bấm **‹ Xong** để quay lại.
 
 
-## 5. Hiệu ứng & chuyển cảnh
-Chọn clip → bảng **Thuộc tính**: bộ lọc nhanh (Điện ảnh, Hoài cổ, Trắng đen, Rực rỡ, Ấm, Lạnh, Mơ màng), chỉnh sáng, tương phản, bão hoà, sắc độ, làm mờ, viền tối; phóng to, xoay, vị trí, **Zoom chậm (Ken Burns)**; chuyển cảnh vào/ra: mờ dần, trượt, phóng, nhoè. Kéo trực tiếp trên màn xem trước để di chuyển hình/chữ.
+## 5. Chuyển cảnh
+Chạm ô trắng nhỏ giữa hai clip để chọn hiệu ứng: mờ dần, trượt, phóng, nhoè.
 
 
-## 6. Chữ & font tiếng Việt
-Bấm **T＋ Thêm chữ**. Có sẵn 10 font hỗ trợ đầy đủ dấu tiếng Việt (Be Vietnam Pro, Roboto, Montserrat, Oswald, Lora, Playfair Display, Nunito, Dancing Script, Pacifico, Bangers). Để nhúng font riêng: nhập file **.ttf/.otf/.woff**, chọn clip chữ rồi bấm **＋** trên font (font riêng hiện với dấu ★). Có viền chữ, đổ bóng, nền chữ, hiệu ứng hiện dần, trượt lên, đánh máy, bật nảy.
+## 6. Nhạc
+Chạm **♪ Thêm nhạc** rồi chọn file từ máy. Nhạc chèn tại vạch trắng. Chạm vào nhạc để chỉnh âm lượng, nhỏ dần vào/ra, cắt. Kéo nhạc đang chọn để dời vị trí.
 
 
-## 7. Nhạc & âm thanh
-Nhạc vào track A1/A2. Chỉnh âm lượng (tới 200%), fade vào/ra, tốc độ. Nút 🔊 trên đầu track để tắt tiếng cả track. Hãy dùng nhạc bạn có quyền sử dụng (ví dụ YouTube Audio Library).
+## 7. Chữ tiếng Việt
+Chạm **T Thêm chữ**, gõ nội dung. Các thẻ: **Phông chữ** (10 phông có dấu đầy đủ + nhập font riêng .ttf/.otf), **Màu**, **Kiểu**, **Hiệu ứng**, **Vị trí**. Kéo chữ trực tiếp trên khung hình để di chuyển.
 
 
-## 8. Tạm dừng & làm tiếp
-Mọi thay đổi **tự động lưu** ngay. Đóng ứng dụng bất cứ lúc nào — lần sau mở lại đúng dự án và vị trí đang làm. Trong **📁 Dự án** bạn thấy trạng thái **Đang làm / Hoàn thành**, mở, đổi tên, nhân bản, xoá. **💾 Sao lưu** tạo file .vsproj (kèm toàn bộ media) để chuyển sang máy khác.
+## 8. Bộ lọc & điều chỉnh
+Khi **không chọn clip**, Bộ lọc/Điều chỉnh áp dụng cho **toàn bộ video**. Khi chọn một clip, chỉ áp dụng cho clip đó.
 
 
-## 9. Xuất video & đăng YouTube
-Bấm **⬆ Xuất video**, chọn nền tảng (YouTube 720p/1080p/4K, Shorts/TikTok/Reels, Instagram, Facebook), định dạng, fps, chất lượng. Bản desktop xuất MP4, MOV, ProRes, MKV, WebM, AVI, GIF, MP3, WAV, M4A và đăng thẳng lên YouTube. Giữ cửa sổ mở trong khi xuất.
+## 9. Lồng hình
+Nút **Lồng hình** đặt một video/ảnh nhỏ lên trên video chính (logo, khung phụ). Kéo trên khung hình để di chuyển.
 
 
-## 10. Phím tắt
-`Space` phát/dừng · `S` cắt · `Delete` xoá · `Ctrl/⌘+Z` hoàn tác · `Ctrl/⌘+Y` làm lại · `Ctrl/⌘+D` nhân bản · `Ctrl/⌘+S` lưu · `T` thêm chữ · `←/→` lùi/tiến 1 khung · `Home/End` về đầu/cuối · `+/-` phóng timeline.
+## 10. Thư viện & thư mục
+Nút **Media** mở thư viện, tự chia nhóm Video, Ảnh, Nhạc, Font, Chưa dùng, Mới nhập. Tạo thư mục riêng, bấm ⋯ trên media để chuyển thư mục hoặc xoá.
 
 
-## 11. Cập nhật
-Bản desktop tự kiểm tra và tải bản mới từ GitHub; khi xong sẽ hiện nút **Khởi động lại để cập nhật** — không cần cài lại. Bản web luôn là bản mới nhất.
+## 11. Tạm dừng & làm tiếp
+Mọi thay đổi **tự lưu**. Bấm ✕ để về danh sách dự án; mở lại để làm tiếp đúng chỗ cũ. Bấm ⋯ trên dự án để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc xoá.
+
+
+## 12. Xuất video
+Bấm **XUẤT**, chọn nền tảng (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), chất lượng, fps rồi bấm **XUẤT VIDEO**. Giữ màn hình mở cho đến khi xong. Bản máy tính đăng thẳng lên YouTube.
+
+
+## 13. Cập nhật
+Bản máy tính tự tải bản mới; bản web luôn là bản mới nhất.
