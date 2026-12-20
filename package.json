@@ -1,10 +1,10 @@
 {
   "name": "vstudio",
-  "productName": "VStudio",
-  "version": "1.0.0",
-  "description": "Trình dựng video mã nguồn mở, song ngữ Việt/Anh — Open-source bilingual video editor",
+  "productName": "MinhDucStudio",
+  "version": "1.0.1",
+  "description": "MinhDucStudio — trình dựng video song ngữ Việt/Anh / bilingual video editor",
   "main": "electron/main.js",
-  "author": "VStudio contributors",
+  "author": "MinhDucStudio",
   "license": "MIT",
   "homepage": "https://github.com/sdboy4452caidau/Vistudio",
   "repository": {
@@ -38,7 +38,7 @@
   },
   "build": {
     "appId": "com.vstudio.editor",
-    "productName": "VStudio",
+    "productName": "MinhDucStudio",
     "files": [
       "app/**",
       "electron/**",

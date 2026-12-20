@@ -1,4 +1,4 @@
-// VStudio desktop — Electron main process (MIT License)
+// MinhDucStudio desktop — Electron main process (MIT License)
 // - Tự cập nhật từ GitHub Releases (electron-updater), không cần cài lại
 // - Chuyển đổi / xuất mọi định dạng bằng FFmpeg (ffmpeg-static, tiến trình riêng)
 // - Đăng video trực tiếp lên YouTube (YouTube Data API v3, OAuth của chính người dùng)
@@ -16,7 +16,7 @@ let win;
 function createWindow() {
   win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 980, minHeight: 640,
-    backgroundColor: '#121418', title: 'VStudio',
+    backgroundColor: '#121418', title: 'MinhDucStudio',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true, nodeIntegration: false, sandbox: false,
@@ -123,7 +123,7 @@ async function getAuthClient(clientId, clientSecret) {
         const code = url.searchParams.get('code');
         if (!code) { res.end('No code'); return; }
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.end('<h2>VStudio: Đã kết nối YouTube. Bạn có thể đóng tab này. / Connected. You can close this tab.</h2>');
+        res.end('<h2>MinhDucStudio: Đã kết nối YouTube. Bạn có thể đóng tab này. / Connected. You can close this tab.</h2>');
         server.close();
         const { tokens } = await client.getToken(code);
         client.setCredentials(tokens);
@@ -147,13 +147,13 @@ ipcMain.handle('yt-upload', async (_e, o) => {
   const size = fs.statSync(o.path).size;
   const res = await yt.videos.insert({
     part: ['snippet', 'status'],
-    requestBody: { snippet: { title: o.title || 'VStudio video', description: o.description || '', tags: o.tags || [] }, status: { privacyStatus: o.privacy || 'private' } },
+    requestBody: { snippet: { title: o.title || 'MinhDucStudio video', description: o.description || '', tags: o.tags || [] }, status: { privacyStatus: o.privacy || 'private' } },
     media: { body: fs.createReadStream(o.path) }
   }, { onUploadProgress: ev => win.webContents.send('yt-progress', Math.round(ev.bytesRead / size * 100)) });
   return { id: res.data.id, url: `https://youtu.be/${res.data.id}` };
 });
 
-// Chỉ cho phép một cửa sổ VStudio
+// Chỉ cho phép một cửa sổ MinhDucStudio
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });

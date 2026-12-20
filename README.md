@@ -1,6 +1,6 @@
-# VStudio — Trình dựng video mã nguồn mở 🇻🇳 / Open-source video editor 🇬🇧
+# MinhDucStudio — Trình dựng video mã nguồn mở 🇻🇳 / Open-source video editor 🇬🇧
 
-VStudio là trình dựng video song ngữ **Tiếng Việt / English**, dễ hiểu, dễ dùng, chạy trên Windows, macOS, Linux và trình duyệt.
+MinhDucStudio là trình dựng video song ngữ **Tiếng Việt / English**, dễ hiểu, dễ dùng, chạy trên Windows, macOS, Linux và trình duyệt.
 
 | Tính năng | Chi tiết |
 |---|---|
@@ -35,7 +35,7 @@ npm run build   # tạo bộ cài cho máy hiện tại (thư mục dist/)
 2. Trong `package.json`, thay **cả 3 chỗ** `sdboy4452caidau` bằng tên tài khoản GitHub của bạn.
 3. Đẩy code lên:
    ```bash
-   git init && git add . && git commit -m "VStudio 1.0.0"
+   git init && git add . && git commit -m "MinhDucStudio 1.0.0"
    git branch -M main
    git remote add origin https://github.com/<tên-bạn>/vstudio.git
    git push -u origin main
@@ -45,7 +45,7 @@ npm run build   # tạo bộ cài cho máy hiện tại (thư mục dist/)
    git tag v1.0.0 && git push --tags
    ```
    GitHub Actions (`.github/workflows/release.yml`) sẽ tạo bộ cài Windows (`.exe`), macOS (`.dmg`) và Linux (`.AppImage`), rồi đăng vào mục **Releases**.
-5. **Ra bản mới:** sửa code, rồi chạy `npm version patch` (1.0.0 → 1.0.1) và `git push --follow-tags`. Các máy đã cài VStudio sẽ tự tải bản mới và hiện nút **Khởi động lại để cập nhật**.
+5. **Ra bản mới:** sửa code, rồi chạy `npm version patch` (1.0.0 → 1.0.1) và `git push --follow-tags`. Các máy đã cài MinhDucStudio sẽ tự tải bản mới và hiện nút **Khởi động lại để cập nhật**.
 6. *(Tuỳ chọn)* Bản web: vào **Settings → Pages → Source: GitHub Actions**. Mỗi lần đẩy lên `main`, bản web tại `https://<tên-bạn>.github.io/Vistudio/` được cập nhật.
 
 > **macOS:** Apple chỉ cho tự cập nhật với ứng dụng đã ký số (cần Apple Developer ID). Windows và Linux tự cập nhật được không cần ký; Windows có thể hiện cảnh báo SmartScreen lần đầu cài.
@@ -53,18 +53,18 @@ npm run build   # tạo bộ cài cho máy hiện tại (thư mục dist/)
 ## Đăng YouTube (một lần thiết lập)
 1. Vào [Google Cloud Console](https://console.cloud.google.com/), tạo project, bật **YouTube Data API v3**.
 2. Tạo **OAuth client ID** loại **Desktop app** (thêm tài khoản của bạn vào *Test users* trên màn hình đồng ý OAuth).
-3. Trong VStudio: Xuất video → **Đăng lên YouTube** → dán Client ID / Secret. Trình duyệt mở để bạn đăng nhập Google; VStudio không bao giờ thấy mật khẩu của bạn.
+3. Trong MinhDucStudio: Xuất video → **Đăng lên YouTube** → dán Client ID / Secret. Trình duyệt mở để bạn đăng nhập Google; MinhDucStudio không bao giờ thấy mật khẩu của bạn.
 
 ## Mã kích hoạt
 Mã được kiểm tra bằng giá trị băm trong `app/index.html` (hằng `ACT_HASH`), mã gốc không nằm trong mã nguồn. Vì mã nguồn công khai, đây chỉ là lớp khoá cơ bản. Nếu cần chống bẻ khoá thật sự, hãy kiểm tra mã trên một máy chủ riêng.
 
 ## Bản quyền
-Mã nguồn VStudio: giấy phép **MIT** (xem `LICENSE`). Thư viện bên thứ ba đều là mã nguồn mở hợp pháp, xem `THIRD_PARTY_LICENSES.md`. FFmpeg chạy như một chương trình riêng (giấy phép GPL), không trộn vào mã VStudio.
+Mã nguồn MinhDucStudio: giấy phép **MIT** (xem `LICENSE`). Thư viện bên thứ ba đều là mã nguồn mở hợp pháp, xem `THIRD_PARTY_LICENSES.md`. FFmpeg chạy như một chương trình riêng (giấy phép GPL), không trộn vào mã MinhDucStudio.
 
 ---
 
 ## English
-VStudio is a bilingual (Vietnamese/English) open-source video editor for Windows, macOS, Linux and the browser. It offers a multi-track timeline, effects and transitions, Vietnamese-ready fonts and custom font embedding, music tools, smart folders, autosave/resume, import and export of all common formats through FFmpeg, direct YouTube upload, GitHub-based auto-update, activation code gating and a built-in guide.
+MinhDucStudio is a bilingual (Vietnamese/English) open-source video editor for Windows, macOS, Linux and the browser. It offers a multi-track timeline, effects and transitions, Vietnamese-ready fonts and custom font embedding, music tools, smart folders, autosave/resume, import and export of all common formats through FFmpeg, direct YouTube upload, GitHub-based auto-update, activation code gating and a built-in guide.
 
 ```bash
 npm install && npm start      # run

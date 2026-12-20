@@ -1,4 +1,4 @@
-# ❔ VStudio user guide
+# ❔ MinhDucStudio user guide
 
 
 ## 1. Getting started

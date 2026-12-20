@@ -1,4 +1,4 @@
-# ❔ Hướng dẫn sử dụng VStudio
+# ❔ Hướng dẫn sử dụng MinhDucStudio
 
 
 ## 1. Bắt đầu

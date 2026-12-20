@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VStudio — Trình dựng video</title>
+<title>MinhDucStudio — Trình dựng video</title>
 <meta name="claude:search" content="A dark, professional video editing app in the style of Final Cut or DaVinci Resolve, bilingual Vietnamese and English. Users import clips, music, images and fonts, arrange them on a multi-track timeline, add filters, transitions and Vietnamese text titles, and export video for YouTube, Shorts or Instagram.">
 <!-- Font tiếng Việt: bản desktop dùng font đóng gói sẵn (fonts/fonts.css), bản web dùng CDN -->
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -153,7 +153,7 @@ summary{padding:7px 10px;cursor:pointer;font-weight:700;font-size:13px;user-sele
 <body>
 <div id="app">
 <header>
- <div class="logo">V<b>Studio</b></div>
+ <div class="logo">MinhDuc<b>Studio</b></div>
  <input id="projName" type="text" aria-label="project name">
  <span id="saveState" class="saveState"></span>
  <div class="sp"></div>
@@ -283,11 +283,11 @@ summary{padding:7px 10px;cursor:pointer;font-weight:700;font-size:13px;user-sele
 <script>
 'use strict';
 /* =========================================================
-   VStudio — Open-source video editor (MIT License)
+   MinhDucStudio — Open-source video editor (MIT License)
    Lõi chạy hoàn toàn bằng Web API chuẩn: Canvas 2D, Web Audio,
    MediaRecorder, IndexedDB. Không dùng mã nguồn có bản quyền.
    ========================================================= */
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.0.1';
 const ACT_HASH='15b6f1ce29443d';            // băm của mã kích hoạt (không lưu mã gốc trong mã nguồn)
 const DESK=window.vstudio||null;            // cầu nối Electron (bản desktop)
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Oswald','Lora','Playfair Display','Nunito','Dancing Script','Pacifico','Bangers'];
@@ -303,7 +303,7 @@ const I18N={
 vi:{projects:'Dự án',guide:'Hướng dẫn',export:'Xuất video',media:'Thư viện media',import:'Nhập',search:'Tìm media…',dropHint:'Kéo thả video, nhạc, ảnh, font (.ttf/.otf) vào đây hoặc bấm Nhập. Bấm ＋ để thêm vào timeline.',inspector:'Thuộc tính',split:'Cắt',delete:'Xoá',duplicate:'Nhân bản',addText:'Thêm chữ',addTrack:'＋ Thêm track',snap:'Hít',kVideo:'Video',kText:'Chữ',kAudio:'Âm thanh',
 noSel:'Chọn một clip trên timeline để chỉnh hiệu ứng, chữ, âm thanh…',fAll:'Tất cả',fVideo:'Video',fAudio:'Nhạc/Âm thanh',fImage:'Ảnh',fFont:'Font',fUnused:'Chưa dùng',fRecent:'Mới nhập',newFolder:'＋ Thư mục',folderName:'Tên thư mục mới:',noFolder:'— Thư mục —',addToTl:'Thêm vào timeline',unsupported:'Định dạng không hỗ trợ',converting:'Đang chuyển đổi',convertFail:'Chuyển đổi thất bại',needDesktop:'Trình duyệt không đọc được file này — hãy dùng bản desktop (tự chuyển đổi mọi định dạng)',
 saved:'✓ Đã lưu',saving:'Đang lưu…',untitled:'Dự án chưa đặt tên',projName:'Tên dự án',aspect:'Khung hình',status:'Trạng thái',editing:'Đang làm',done:'Hoàn thành',newProject:'＋ Tạo dự án mới',open:'Mở',rename:'Đổi tên',del:'Xoá',confirmDel:'Xoá vĩnh viễn? Không thể khôi phục.',markDone:'✓ Đánh dấu xong',reopen:'↺ Làm tiếp',lastEdit:'Sửa lần cuối',duration:'Thời lượng',noProjects:'Chưa có dự án nào — hãy tạo dự án đầu tiên.',backup:'💾 Sao lưu dự án (.vsproj)',restore:'📂 Khôi phục từ file',close:'Đóng',
-activation:'Kích hoạt VStudio',actDesc:'Nhập mã kích hoạt để bắt đầu sử dụng.',activate:'Kích hoạt',actWrong:'Mã kích hoạt không đúng.',actOk:'Kích hoạt thành công!',language:'Ngôn ngữ',
+activation:'Kích hoạt MinhDucStudio',actDesc:'Nhập mã kích hoạt để bắt đầu sử dụng.',activate:'Kích hoạt',actWrong:'Mã kích hoạt không đúng.',actOk:'Kích hoạt thành công!',language:'Ngôn ngữ',
 clip:'Clip',start:'Bắt đầu (s)',dur:'Độ dài (s)',speed:'Tốc độ',volume:'Âm lượng %',color:'Màu & bộ lọc',presets:'Bộ lọc nhanh',brightness:'Độ sáng',contrast:'Tương phản',saturate:'Bão hoà',hue:'Sắc độ',grayscale:'Trắng đen',sepia:'Sepia',blur:'Làm mờ',opacity:'Độ đục',vignette:'Viền tối',
 transform:'Vị trí & khung',scale:'Phóng to %',posX:'Ngang %',posY:'Dọc %',rotate:'Xoay °',kenburns:'Zoom chậm %',fit:'Vừa khung',fitContain:'Vừa (viền đen)',fitCover:'Lấp đầy',fitStretch:'Kéo giãn',
 transitions:'Chuyển cảnh',trIn:'Vào',trOut:'Ra',trDur:'Thời gian (s)',tr_none:'Không',tr_fade:'Mờ dần',tr_slideL:'Trượt trái',tr_slideR:'Trượt phải',tr_slideU:'Trượt lên',tr_zoom:'Phóng',tr_blur:'Nhoè',
@@ -319,7 +319,7 @@ version:'Phiên bản',autoUpdWeb:'Bản web luôn là bản mới nhất mỗi 
 en:{projects:'Projects',guide:'Guide',export:'Export',media:'Media library',import:'Import',search:'Search media…',dropHint:'Drag & drop video, music, images, fonts (.ttf/.otf) here or tap Import. Tap ＋ to add to the timeline.',inspector:'Inspector',split:'Split',delete:'Delete',duplicate:'Duplicate',addText:'Add text',addTrack:'＋ Add track',snap:'Snap',kVideo:'Video',kText:'Text',kAudio:'Audio',
 noSel:'Select a clip on the timeline to edit effects, text, audio…',fAll:'All',fVideo:'Video',fAudio:'Music/Audio',fImage:'Images',fFont:'Fonts',fUnused:'Unused',fRecent:'Recent',newFolder:'＋ Folder',folderName:'New folder name:',noFolder:'— Folder —',addToTl:'Add to timeline',unsupported:'Unsupported format',converting:'Converting',convertFail:'Conversion failed',needDesktop:'The browser cannot read this file — use the desktop app (converts every format)',
 saved:'✓ Saved',saving:'Saving…',untitled:'Untitled project',projName:'Project name',aspect:'Aspect ratio',status:'Status',editing:'In progress',done:'Finished',newProject:'＋ New project',open:'Open',rename:'Rename',del:'Delete',confirmDel:'Delete permanently? This cannot be undone.',markDone:'✓ Mark finished',reopen:'↺ Continue',lastEdit:'Last edited',duration:'Duration',noProjects:'No projects yet — create your first one.',backup:'💾 Back up project (.vsproj)',restore:'📂 Restore from file',close:'Close',
-activation:'Activate VStudio',actDesc:'Enter your activation code to get started.',activate:'Activate',actWrong:'Invalid activation code.',actOk:'Activated!',language:'Language',
+activation:'Activate MinhDucStudio',actDesc:'Enter your activation code to get started.',activate:'Activate',actWrong:'Invalid activation code.',actOk:'Activated!',language:'Language',
 clip:'Clip',start:'Start (s)',dur:'Duration (s)',speed:'Speed',volume:'Volume %',color:'Color & filters',presets:'Quick looks',brightness:'Brightness',contrast:'Contrast',saturate:'Saturation',hue:'Hue',grayscale:'Grayscale',sepia:'Sepia',blur:'Blur',opacity:'Opacity',vignette:'Vignette',
 transform:'Transform',scale:'Scale %',posX:'X %',posY:'Y %',rotate:'Rotate °',kenburns:'Ken Burns %',fit:'Fit',fitContain:'Fit (letterbox)',fitCover:'Fill',fitStretch:'Stretch',
 transitions:'Transitions',trIn:'In',trOut:'Out',trDur:'Duration (s)',tr_none:'None',tr_fade:'Fade',tr_slideL:'Slide left',tr_slideR:'Slide right',tr_slideU:'Slide up',tr_zoom:'Zoom',tr_blur:'Blur',
@@ -738,7 +738,7 @@ async function doYT(){if(!lastExport)return;$('#ytGo').disabled=true;$('#ytProg'
   $('#ytBar').style.width='100%';$('#ytTxt').textContent=L('uploaded')+' '+r.url}catch(e){$('#ytTxt').textContent='⚠ '+(e.message||e)}$('#ytGo').disabled=false}
 
 /* ------------------------- HƯỚNG DẪN / GUIDE ------------------------- */
-const GUIDE={vi:`<h2>❔ Hướng dẫn sử dụng VStudio</h2>
+const GUIDE={vi:`<h2>❔ Hướng dẫn sử dụng MinhDucStudio</h2>
 <h3>1. Bắt đầu</h3><p>Nhập mã kích hoạt ở lần đầu mở ứng dụng. Chọn ngôn ngữ <b>Tiếng Việt / English</b> ở góc trên bên phải (đổi bất cứ lúc nào). Bấm <b>📁 Dự án → Tạo dự án mới</b>, đặt tên và chọn khung hình: 16:9 (YouTube), 9:16 (Shorts/TikTok/Reels), 1:1, 4:5.</p>
 <h3>2. Nhập media</h3><p>Bấm <b>＋ Nhập</b> hoặc kéo thả file vào cửa sổ: video, nhạc, ảnh và font chữ. Bản desktop đọc được mọi định dạng (MKV, AVI, FLV, WMV, MTS…) vì tự chuyển đổi bằng FFmpeg.</p>
 <h3>3. Thư mục thông minh</h3><p>Media tự xếp vào nhóm <b>Video, Nhạc, Ảnh, Font, Chưa dùng, Mới nhập</b>. Bạn tạo thêm thư mục riêng bằng <b>＋ Thư mục</b>, kéo media thả vào thư mục, nháy đúp để đổi tên. Ô tìm kiếm lọc theo tên.</p>
@@ -750,7 +750,7 @@ const GUIDE={vi:`<h2>❔ Hướng dẫn sử dụng VStudio</h2>
 <h3>9. Xuất video & đăng YouTube</h3><p>Bấm <b>⬆ Xuất video</b>, chọn nền tảng (YouTube 720p/1080p/4K, Shorts/TikTok/Reels, Instagram, Facebook), định dạng, fps, chất lượng. Bản desktop xuất MP4, MOV, ProRes, MKV, WebM, AVI, GIF, MP3, WAV, M4A và đăng thẳng lên YouTube. Giữ cửa sổ mở trong khi xuất.</p>
 <h3>10. Phím tắt</h3><p><kbd>Space</kbd> phát/dừng · <kbd>S</kbd> cắt · <kbd>Delete</kbd> xoá · <kbd>Ctrl/⌘+Z</kbd> hoàn tác · <kbd>Ctrl/⌘+Y</kbd> làm lại · <kbd>Ctrl/⌘+D</kbd> nhân bản · <kbd>Ctrl/⌘+S</kbd> lưu · <kbd>T</kbd> thêm chữ · <kbd>←/→</kbd> lùi/tiến 1 khung · <kbd>Home/End</kbd> về đầu/cuối · <kbd>+/-</kbd> phóng timeline.</p>
 <h3>11. Cập nhật</h3><p>Bản desktop tự kiểm tra và tải bản mới từ GitHub; khi xong sẽ hiện nút <b>Khởi động lại để cập nhật</b> — không cần cài lại. Bản web luôn là bản mới nhất.</p>`,
-en:`<h2>❔ VStudio user guide</h2>
+en:`<h2>❔ MinhDucStudio user guide</h2>
 <h3>1. Getting started</h3><p>Enter the activation code the first time. Switch <b>Tiếng Việt / English</b> at the top right any time. Click <b>📁 Projects → New project</b>, name it and choose a frame: 16:9 (YouTube), 9:16 (Shorts/TikTok/Reels), 1:1, 4:5.</p>
 <h3>2. Import media</h3><p>Click <b>＋ Import</b> or drag files into the window: video, music, images and fonts. The desktop app reads every format (MKV, AVI, FLV, WMV, MTS…) by converting with FFmpeg.</p>
 <h3>3. Smart folders</h3><p>Media is grouped automatically into <b>Video, Music, Images, Fonts, Unused, Recent</b>. Create your own folders with <b>＋ Folder</b>, drag media onto a folder, double-click to rename. Search filters by name.</p>
