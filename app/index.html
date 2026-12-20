@@ -246,6 +246,11 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #toast.show{opacity:1}
 body.sheeted #tlWrap,body.sheeted #tools{display:none}
 .fontb small{display:block;font:11px 'Be Vietnam Pro',system-ui,sans-serif;color:var(--mute);margin-top:2px}
+.fillT{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;padding:12px;border-radius:14px;background:var(--panel2)}
+.fillT small{color:var(--mute);font-size:12px}
+.sw2{flex:none;width:46px;height:28px;border-radius:14px;background:#3a404a;position:relative;transition:background .2s}
+.sw2 i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.fillT.on .sw2{background:var(--acc)}.fillT.on .sw2 i{left:21px}
 #pool{position:fixed;left:-10000px;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
 </style>
 <section id="home">
@@ -284,7 +289,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
    Lõi chỉ dùng Web API chuẩn: Canvas 2D, Web Audio,
    MediaRecorder, IndexedDB. Không dùng mã nguồn có bản quyền.
    ========================================================= */
-const APP_VERSION='1.0.2';
+const APP_VERSION='1.0.3';
 const ACT_HASH='15b6f1ce29443d';            // băm của mã kích hoạt (mã gốc không nằm trong mã nguồn)
 const DESK=window.vstudio||null;            // cầu nối Electron (bản desktop)
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Oswald','Lora','Playfair Display','Nunito','Dancing Script','Pacifico','Bangers'];
@@ -350,7 +355,7 @@ activation:'Kích hoạt MinhDucStudio',actDesc:'Nhập mã kích hoạt để b
 saved:'Đã lưu',untitled:'Dự án mới',projName:'Tên dự án',status:'Trạng thái',editing:'Đang làm',done:'Hoàn thành',open:'Mở',rename:'Đổi tên',duplicate:'Nhân bản',markDone:'Đánh dấu hoàn thành',reopen:'Làm tiếp',backup:'Sao lưu (.vsproj)',del:'Xoá',confirmDel:'Xoá vĩnh viễn dự án này? Không thể khôi phục.',create:'Tạo dự án',cancel:'Huỷ',
 noProjects:'Chưa có dự án. Bấm nút vàng để bắt đầu.',unsupported:'Định dạng không hỗ trợ',converting:'Đang chuyển đổi',convertFail:'Chuyển đổi thất bại',needDesktop:'Trình duyệt không đọc được file này. Bản máy tính đọc được mọi định dạng.',
 emptyTl:'Video đang trống.',noRecorder:'Trình duyệt này không xuất được video. Hãy dùng Safari/Chrome mới nhất.',splitNone:'Đưa vạch trắng vào giữa clip để cắt',delMediaUsed:'Media này đang được dùng. Xoá cả khỏi video?',fontApplied:'Đã đổi phông chữ',selectTextFirst:'Hãy chọn một chữ trước',restored:'Đã khôi phục dự án',
-updAvail:'Có bản mới, đang tải…',updDl:'Đang tải bản cập nhật',updReady:'Bản mới đã sẵn sàng',updRestart:'Khởi động lại',version:'Phiên bản',webAuto:'Bản web luôn tự cập nhật.',aspectNow:'Khung hiện tại',dur:'Thời lượng',copySuffix:'(bản sao)'},
+updAvail:'Có bản mới, đang tải…',updDl:'Đang tải bản cập nhật',updReady:'Bản mới đã sẵn sàng',updRestart:'Khởi động lại',version:'Phiên bản',webAuto:'Bản web luôn tự cập nhật.',aspectNow:'Khung hiện tại',autoFill:'Tự động lấp đầy khung hình',autoFillNote:'Video luôn kín màn hình trên mọi nền tảng, không viền đen (có thể cắt bớt mép).',dur:'Thời lượng',copySuffix:'(bản sao)'},
 en:{EXPORT:'EXPORT',projects:'Projects',myProjects:'My projects',newProject:'New project',restore:'Restore from .vsproj file',emptyAdd:'Add video / photo',emptyHint:'Pick videos or photos from your device to start editing.',hintTap:'Tap a clip to edit',
 t_media:'Media',t_music:'Music',t_text:'Text',t_overlay:'Overlay',t_filter:'Filter',t_adjust:'Adjust',t_trans:'Transition',t_ratio:'Ratio',t_split:'Split',t_speed:'Speed',t_volume:'Volume',t_crop:'Frame & Zoom',t_order:'Reorder',t_copy:'Duplicate',t_del:'Delete',t_edit:'Edit text',t_font:'Font',t_color:'Color',t_style:'Style',t_anim:'Animation',t_pos:'Position',t_back:'Done',
 addMusic:'Add music',addText:'Add text',forAll:'Applies to the whole video',forClip:'Applies to the selected clip',reset:'Reset',
@@ -371,7 +376,7 @@ activation:'Activate MinhDucStudio',actDesc:'Enter your activation code to get s
 saved:'Saved',untitled:'New project',projName:'Project name',status:'Status',editing:'In progress',done:'Finished',open:'Open',rename:'Rename',duplicate:'Duplicate',markDone:'Mark finished',reopen:'Continue editing',backup:'Back up (.vsproj)',del:'Delete',confirmDel:'Delete this project permanently? This cannot be undone.',create:'Create project',cancel:'Cancel',
 noProjects:'No projects yet. Tap the yellow button to start.',unsupported:'Unsupported format',converting:'Converting',convertFail:'Conversion failed',needDesktop:'The browser cannot read this file. The computer app reads every format.',
 emptyTl:'The video is empty.',noRecorder:'This browser cannot export video. Use the latest Safari/Chrome.',splitNone:'Move the white line over a clip to split',delMediaUsed:'This media is in use. Remove it from the video too?',fontApplied:'Font changed',selectTextFirst:'Select a text first',restored:'Project restored',
-updAvail:'Update found, downloading…',updDl:'Downloading update',updReady:'Update ready',updRestart:'Restart',version:'Version',webAuto:'The web version updates itself.',aspectNow:'Current frame',dur:'Duration',copySuffix:'(copy)'}};
+updAvail:'Update found, downloading…',updDl:'Downloading update',updReady:'Update ready',updRestart:'Restart',version:'Version',webAuto:'The web version updates itself.',aspectNow:'Current frame',autoFill:'Auto-fill the frame',autoFillNote:'Video always fills the screen on every platform, no black bars (edges may be cropped).',dur:'Duration',copySuffix:'(copy)'}};
 let LANG=store.get('vs_lang','vi');
 const L=k=>(I18N[LANG]&&I18N[LANG][k])??I18N.vi[k]??k;
 function applyI18n(){document.documentElement.lang=LANG;$$('[data-i18n]').forEach(e=>e.textContent=L(e.dataset.i18n));$('#langBtn').textContent=$('#hLang').textContent=LANG.toUpperCase();
@@ -576,8 +581,8 @@ function trState(c,t,W,H){const fx=c.fx,l=t-c.start;const st={a:1,dx:0,dy:0,s:1,
  if(fx.fadeIn>0&&l<fx.fadeIn)ap(fx.trIn,clamp(l/fx.fadeIn,0,1),false);if(fx.fadeOut>0&&c.dur-l<fx.fadeOut)ap(fx.trOut,clamp((c.dur-l)/fx.fadeOut,0,1),true);return st}
 function srcOf(c){if(c.kind==='image')return RT.media.get(c.mediaId)?.img;const e=getEntry(c);return e&&e.el}
 function drawVisual(c,t,W,H){const src=srcOf(c);if(!src)return;if(c.kind!=='image'&&src.readyState<2)return;const sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;if(!sw||!sh)return;
- const fx=c.fx,tr=trState(c,t,W,H),p=clamp((t-c.start)/c.dur,0,1);const k=(fx.scale/100)*(1+fx.kenburns/100*p)*tr.s;let dw,dh;
- if(fx.fit==='stretch'){dw=W*k;dh=H*k}else{const s=fx.fit==='cover'?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);dw=sw*s*k;dh=sh*s*k}
+ const fx=c.fx,tr=trState(c,t,W,H),p=clamp((t-c.start)/c.dur,0,1);const k=(fx.scale/100)*(1+fx.kenburns/100*p)*tr.s;const fit=(RT.exporting&&EX.fill&&fx.fit==='contain'&&!c.overlay)?'cover':fx.fit;let dw,dh;
+ if(fit==='stretch'){dw=W*k;dh=H*k}else{const s=fit==='cover'?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);dw=sw*s*k;dh=sh*s*k}
  ctx.save();ctx.globalAlpha=clamp(fx.opacity/100*tr.a,0,1);ctx.filter=filterStr(fx,tr.blur,W);ctx.translate(W/2+fx.x/100*W+tr.dx,H/2+fx.y/100*H+tr.dy);if(fx.rotate)ctx.rotate(fx.rotate*Math.PI/180);
  try{ctx.drawImage(src,-dw/2,-dh/2,dw,dh)}catch(_){}
  if(fx.vignette>0){ctx.filter='none';const g=ctx.createRadialGradient(0,0,Math.min(dw,dh)*.3,0,0,Math.hypot(dw,dh)/2);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${fx.vignette/100})`);ctx.fillStyle=g;ctx.fillRect(-dw/2,-dh/2,dw,dh)}
@@ -742,7 +747,7 @@ function musicSheet(){openSheet(L('t_music'),b=>{b.appendChild(el('button',{clas
 
 /* ------------------------- XUẤT / EXPORT ------------------------- */
 function pickMime(){if(!window.MediaRecorder)return null;return['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(_){return false}})||null}
-const EX={preset:null,q:8,fps:30,fmt:'mp4',state:'idle',result:null};
+const EX={preset:null,q:8,fps:30,fmt:'mp4',state:'idle',result:null,fill:store.get('vs_fill',true)};
 function exportSheet(){if(!P)return;if(projectEnd()<=0){toast(L('emptyTl'));return}if(EX.state!=='running'){EX.state='idle';EX.result=null}
  if(!EX.preset)EX.preset={'9:16':'short','1:1':'ig','4:5':'fb','21:9':'proj'}[P.aspect]||'yt1080';
  openSheet(L('exportTitle'),b=>{
@@ -753,6 +758,7 @@ function exportSheet(){if(!P)return;if(projectEnd()<=0){toast(L('emptyTl'));retu
    if(r.blob){b.appendChild(el('button',{class:'pri big',html:svg('upload')+' '+L('download'),onclick:()=>download(r.blob,r.name)}));b.appendChild(el('a',{class:'big',href:'https://studio.youtube.com/',target:'_blank',rel:'noopener',style:'display:flex;align-items:center;justify-content:center;gap:8px;color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);margin-top:10px;box-sizing:border-box',html:svg('ytb')+' '+L('uploadYT')}));b.appendChild(el('p',{class:'note',text:L('ytWeb')}))}
    if(r.error)b.appendChild(el('p',{class:'note',style:'color:var(--danger)',text:r.error}));return}
   b.appendChild(el('span',{class:'lbl',text:L('platform')}));const g=el('div',{class:'cards'});PRESETS.forEach(p=>{const name=p.id==='proj'?L('aspectNow'):p.name,sub=p.id==='proj'?P.aspect:p.sub;g.appendChild(el('button',{class:'card'+(EX.preset===p.id?' on':''),html:`<div class="pv">${svg(p.ic)}</div><span><b>${esc(name)}</b><br>${sub}</span>`,onclick:()=>{EX.preset=p.id;SH.refresh()}}))});b.appendChild(g);
+  const fl=el('button',{class:'fillT'+(EX.fill?' on':''),html:`<span class="sw2"><i></i></span><span><b>${L('autoFill')}</b><br><small>${L('autoFillNote')}</small></span>`,onclick:()=>{EX.fill=!EX.fill;store.set('vs_fill',EX.fill);SH.refresh()}});b.appendChild(fl);
   b.appendChild(el('span',{class:'lbl',text:L('quality')}));b.appendChild(el('div',{class:'seg'},[[4,'q_low'],[8,'q_mid'],[20,'q_high']].map(([v,k])=>el('button',{class:EX.q===v?'on':'',text:L(k),onclick:()=>{EX.q=v;SH.refresh()}}))));
   b.appendChild(el('span',{class:'lbl',text:L('fps')}));b.appendChild(el('div',{class:'seg'},[24,30,60].map(v=>el('button',{class:EX.fps===v?'on':'',text:v+' fps',onclick:()=>{EX.fps=v;SH.refresh()}}))));
   if(DESK){b.appendChild(el('span',{class:'lbl',text:L('format')}));b.appendChild(chips(FORMATS_DESK,EX.fmt,v=>{EX.fmt=v;SH.refresh()}))}
@@ -790,7 +796,7 @@ const GUIDE={vi:`<h2>Hướng dẫn MinhDucStudio</h2>
 <h3>9. Lồng hình</h3><p>Nút <b>Lồng hình</b> đặt một video/ảnh nhỏ lên trên video chính (logo, khung phụ). Kéo trên khung hình để di chuyển.</p>
 <h3>10. Thư viện & thư mục</h3><p>Nút <b>Media</b> mở thư viện, tự chia nhóm Video, Ảnh, Nhạc, Font, Chưa dùng, Mới nhập. Tạo thư mục riêng, bấm ⋯ trên media để chuyển thư mục hoặc xoá.</p>
 <h3>11. Tạm dừng & làm tiếp</h3><p>Mọi thay đổi <b>tự lưu</b>. Bấm ✕ để về danh sách dự án; mở lại để làm tiếp đúng chỗ cũ. Bấm ⋯ trên dự án để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc xoá.</p>
-<h3>12. Xuất video</h3><p>Bấm <b>XUẤT</b>, chọn nền tảng (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), chất lượng, fps rồi bấm <b>XUẤT VIDEO</b>. Giữ màn hình mở cho đến khi xong. Bản máy tính đăng thẳng lên YouTube.</p>
+<h3>12. Xuất video</h3><p>Bấm <b>XUẤT</b>, chọn nền tảng (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), chất lượng, fps rồi bấm <b>XUẤT VIDEO</b>. Công tắc <b>Tự động lấp đầy khung hình</b> (bật sẵn) giúp video luôn kín màn hình trên mọi nền tảng, không viền đen. Giữ màn hình mở cho đến khi xong. Bản máy tính đăng thẳng lên YouTube.</p>
 <h3>13. Cập nhật</h3><p>Bản máy tính tự tải bản mới; bản web luôn là bản mới nhất.</p>`,
 en:`<h2>MinhDucStudio guide</h2>
 <h3>1. Start</h3><p>Enter the activation code the first time. On <b>My projects</b>, tap the yellow <b>New project</b> button, name it and pick a frame: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. The <b>VI/EN</b> button switches language.</p>
@@ -804,7 +810,7 @@ en:`<h2>MinhDucStudio guide</h2>
 <h3>9. Overlay</h3><p><b>Overlay</b> puts a small video/photo on top of the main video (logo, picture-in-picture). Drag it on the preview to move.</p>
 <h3>10. Library & folders</h3><p><b>Media</b> opens the library, auto-grouped into Video, Photos, Music, Fonts, Unused, Recent. Create folders; tap ⋯ on an item to move or delete it.</p>
 <h3>11. Pause & resume</h3><p>Everything <b>autosaves</b>. Tap ✕ to go back to your projects; reopen to continue where you left off. Tap ⋯ on a project to rename, mark finished, duplicate, back up or delete.</p>
-<h3>12. Export</h3><p>Tap <b>EXPORT</b>, choose a platform (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), quality and fps, then <b>EXPORT VIDEO</b>. Keep the screen on until it finishes. The computer app uploads straight to YouTube.</p>
+<h3>12. Export</h3><p>Tap <b>EXPORT</b>, choose a platform (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), quality and fps, then <b>EXPORT VIDEO</b>. The <b>Auto-fill the frame</b> switch (on by default) keeps the video full-screen on every platform with no black bars. Keep the screen on until it finishes. The computer app uploads straight to YouTube.</p>
 <h3>13. Updates</h3><p>The computer app downloads new versions itself; the web version is always current.</p>`};
 function renderGuide(){$('#guideBody').innerHTML=GUIDE[LANG]||GUIDE.vi}
 function showUpdate(s){const u=$('#upd');u.innerHTML='';const txt={available:L('updAvail'),progress:L('updDl')+' '+Math.round(s.percent||0)+'%',downloaded:L('updReady')}[s.state]||'';if(!txt){u.style.display='none';return}u.style.display='flex';u.appendChild(el('span',{text:txt}));if(s.state==='downloaded')u.appendChild(el('button',{class:'pri',style:'min-height:32px;padding:4px 10px',text:L('updRestart'),onclick:async()=>{await saveNow();DESK.installUpdate()}}))}

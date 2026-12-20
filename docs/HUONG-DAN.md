@@ -46,7 +46,7 @@ Mọi thay đổi **tự lưu**. Bấm ✕ để về danh sách dự án; mở 
 
 
 ## 12. Xuất video
-Bấm **XUẤT**, chọn nền tảng (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), chất lượng, fps rồi bấm **XUẤT VIDEO**. Giữ màn hình mở cho đến khi xong. Bản máy tính đăng thẳng lên YouTube.
+Bấm **XUẤT**, chọn nền tảng (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), chất lượng, fps rồi bấm **XUẤT VIDEO**. Công tắc **Tự động lấp đầy khung hình** (bật sẵn) giúp video luôn kín màn hình trên mọi nền tảng, không viền đen. Giữ màn hình mở cho đến khi xong. Bản máy tính đăng thẳng lên YouTube.
 
 
 ## 13. Cập nhật

@@ -46,7 +46,7 @@ Everything **autosaves**. Tap ✕ to go back to your projects; reopen to continu
 
 
 ## 12. Export
-Tap **EXPORT**, choose a platform (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), quality and fps, then **EXPORT VIDEO**. Keep the screen on until it finishes. The computer app uploads straight to YouTube.
+Tap **EXPORT**, choose a platform (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), quality and fps, then **EXPORT VIDEO**. The **Auto-fill the frame** switch (on by default) keeps the video full-screen on every platform with no black bars. Keep the screen on until it finishes. The computer app uploads straight to YouTube.
 
 
 ## 13. Updates
