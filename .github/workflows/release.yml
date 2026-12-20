@@ -3,7 +3,8 @@
 name: Release desktop app
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'V*']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
