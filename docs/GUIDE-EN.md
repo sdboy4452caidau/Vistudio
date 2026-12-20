@@ -22,7 +22,7 @@ Tap the small white square between two clips to choose fade, slide, zoom or blur
 
 
 ## 6. Music
-Tap **♪ Add music** and pick a file. It is placed at the white line. Tap the music to change volume, fades or split it. Drag a selected music clip to move it.
+Tap **♪ Add music**. **Built-in**: 6 copyright-free tracks composed by the app, matched to your video length (tap ▶ to preview). **From device**: pick a file from the Files app. **Free sources**: sites with legal free music. Music from your device is placed at the white line. Tap the music to change volume, fades or split it. Drag a selected music clip to move it.
 
 
 ## 7. Vietnamese text

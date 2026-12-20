@@ -22,7 +22,7 @@ Chạm ô trắng nhỏ giữa hai clip để chọn hiệu ứng: mờ dần, t
 
 
 ## 6. Nhạc
-Chạm **♪ Thêm nhạc** rồi chọn file từ máy. Nhạc chèn tại vạch trắng. Chạm vào nhạc để chỉnh âm lượng, nhỏ dần vào/ra, cắt. Kéo nhạc đang chọn để dời vị trí.
+Chạm **♪ Thêm nhạc**. Thẻ **Nhạc có sẵn**: 6 bản nhạc nền do app tự sáng tác, miễn phí bản quyền, tự khớp độ dài video (bấm ▶ để nghe thử). Thẻ **Từ máy**: chọn file nhạc trong app Tệp. Thẻ **Nguồn miễn phí**: các trang tải nhạc hợp pháp. Nhạc từ máy chèn tại vạch trắng. Chạm vào nhạc để chỉnh âm lượng, nhỏ dần vào/ra, cắt. Kéo nhạc đang chọn để dời vị trí.
 
 
 ## 7. Chữ tiếng Việt
