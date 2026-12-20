@@ -1,0 +1,24 @@
+# Tạo bộ cài Windows / macOS / Linux và đăng lên GitHub Releases mỗi khi đẩy tag vX.Y.Z.
+# Ứng dụng đã cài sẽ tự phát hiện bản mới từ đây và tự cập nhật.
+name: Release desktop app
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

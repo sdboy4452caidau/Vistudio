@@ -1,0 +1,80 @@
+{
+  "name": "vstudio",
+  "productName": "VStudio",
+  "version": "1.0.0",
+  "description": "Trình dựng video mã nguồn mở, song ngữ Việt/Anh — Open-source bilingual video editor",
+  "main": "electron/main.js",
+  "author": "VStudio contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/sdboy4452caidau/Vistudio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sdboy4452caidau/Vistudio.git"
+  },
+  "scripts": {
+    "postinstall": "node scripts/copy-fonts.js",
+    "start": "electron .",
+    "build": "electron-builder",
+    "release": "electron-builder --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "ffmpeg-static": "^5.2.0",
+    "googleapis": "^144.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/bangers": "^5.0.0",
+    "@fontsource/be-vietnam-pro": "^5.0.0",
+    "@fontsource/dancing-script": "^5.0.0",
+    "@fontsource/lora": "^5.0.0",
+    "@fontsource/montserrat": "^5.0.0",
+    "@fontsource/nunito": "^5.0.0",
+    "@fontsource/oswald": "^5.0.0",
+    "@fontsource/pacifico": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "@fontsource/roboto": "^5.0.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.vstudio.editor",
+    "productName": "VStudio",
+    "files": [
+      "app/**",
+      "electron/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sdboy4452caidau",
+        "repo": "Vistudio",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.video"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo"
+    }
+  }
+}
