@@ -14,7 +14,7 @@ Swipe the filmstrip left/right. The **white line in the middle** is the current 
 
 
 ## 4. Edit a clip
-**Tap a clip**: it gets a yellow border and the bottom bar switches to its tools: **Split** (at the white line), **Speed**, **Volume**, **Filter**, **Adjust**, **Transition**, **Frame & Zoom**, **Reorder**, **Duplicate**, **Delete**. Drag the yellow handles to trim. Tap **‹ Done** to go back.
+**Tap a clip**: it gets a yellow border and the bottom bar switches to its tools: **Split** (at the white line), **Speed**, **Volume**, **Filter**, **Adjust**, **Transition**, **Frame & Zoom**, **Reorder**, **Duplicate**. The red **Delete** button sits right next to **‹ Done**; tap ↶ to undo a mistake. To remove a middle part: put the white line at its start, tap **Split**; at its end, tap **Split**; select the middle piece and tap **Delete**. Drag the yellow handles to trim. Tap **‹ Done** to go back.
 
 
 ## 5. Transitions
