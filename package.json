@@ -1,7 +1,7 @@
 {
   "name": "vstudio",
   "productName": "MinhDucStudio",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "MinhDucStudio — trình dựng video song ngữ Việt/Anh / bilingual video editor",
   "main": "electron/main.js",
   "author": "MinhDucStudio",

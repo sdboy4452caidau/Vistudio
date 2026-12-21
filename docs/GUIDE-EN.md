@@ -18,7 +18,7 @@ Swipe the filmstrip left/right. The **white line in the middle** is the current 
 
 
 ## 5. Transitions
-Tap the small square between two clips (or the **Transition** button to apply to all). 23 styles in 5 groups: Basic, Slide, Wipe, Motion, Effects, each with an animated preview; pick **Random** for a different one per cut. Set the **Transition duration** with quick buttons or the slider; the app plays the cut for you. Both clips overlap during the transition and the sound crossfades.
+Tap the small square between two clips (or the **Transition** button to apply to all). 23 styles in 5 groups: Basic, Slide, Wipe, Motion, Effects, each with an animated preview; pick **Random** for a different one per cut. Set the **Transition duration** from 0 to 30 seconds with the slider, −/+ buttons (0.1 s) or quick buttons; 0 s is a straight cut; a transition can't be longer than the shorter clip; the app plays the cut for you. Both clips overlap during the transition and the sound crossfades.
 
 
 ## 6. Music
