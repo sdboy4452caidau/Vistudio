@@ -18,7 +18,7 @@ Vuốt dải ảnh sang trái/phải. **Vạch trắng ở giữa** là vị tr�
 
 
 ## 4. Chỉnh một clip
-**Chạm vào clip**: clip có viền vàng và thanh công cụ dưới cùng đổi sang các nút của clip đó: **Cắt** (tách tại vạch trắng), **Tốc độ**, **Âm lượng**, **Bộ lọc**, **Điều chỉnh**, **Chuyển cảnh**, **Khung & Zoom**, **Sắp xếp**, **Nhân bản**. Nút **Xoá** (màu đỏ) nằm ngay cạnh **‹ Xong**; xoá nhầm thì bấm ↶ để hoàn tác. Muốn xoá một đoạn ở giữa clip: đặt vạch trắng ở đầu đoạn, bấm **Cắt**; đặt ở cuối đoạn, bấm **Cắt**; chọn đoạn ở giữa rồi bấm **Xoá**. Kéo hai tay cầm vàng ở hai đầu clip để cắt ngắn/kéo dài. Bấm **‹ Xong** để quay lại.
+**Chạm vào clip**: clip có viền vàng và thanh công cụ dưới cùng đổi sang các nút của clip đó: **Cắt** (tách tại vạch trắng), **Tốc độ**, **Âm lượng**, **Bộ lọc**, **Điều chỉnh**, **Chuyển cảnh**, **Khung & Zoom**, **Sắp xếp**, **Nhân bản**. Nút **Xoá** (màu đỏ) nằm ngay cạnh **‹ Xong**; xoá nhầm thì bấm ↶ để hoàn tác. Muốn xoá một đoạn ở giữa clip: đặt vạch trắng ở đầu đoạn, bấm **Cắt**; đặt ở cuối đoạn, bấm **Cắt**; chọn đoạn ở giữa rồi bấm **Xoá**. Kéo hai tay cầm vàng ở hai đầu clip để cắt ngắn/kéo dài: độ dài và khung hình thay đổi ngay khi ngón tay còn trên màn hình (bong bóng vàng hiện số giây); kéo sát mép màn hình để timeline tự cuộn. Nhạc 'Theo video' và hiệu ứng 'Toàn bộ video' tự co giãn khi video thay đổi; kéo dài nhạc quá độ dài bài thì nhạc tự lặp lại. Bấm **‹ Xong** để quay lại.
 
 
 ## 5. Chuyển cảnh

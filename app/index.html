@@ -276,6 +276,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
 #tourHole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.72);border:2px solid var(--acc);transition:all .25s;pointer-events:none}
 #tourTip{position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;background:var(--panel);border:1px solid var(--acc);border-radius:16px;padding:14px 16px}
 #tourTip p{margin:0 0 10px;font-size:16px;line-height:1.45}
+#dragTip{position:fixed;z-index:80;transform:translate(-50%,0);background:var(--acc);color:var(--ink);font-weight:800;font-size:15px;padding:5px 10px;border-radius:10px;display:none;pointer-events:none;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #pool{position:fixed;left:-10000px;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
 </style>
 <section id="home">
@@ -307,6 +308,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
 <input type="file" id="restoreIn" hidden accept=".vsproj,application/json">
 <div id="busy"><div><span class="spin"></span><p id="busyT"></p></div></div>
 <div id="tour"><div id="tourHole"></div><div id="tourTip"><p id="tourTxt"></p><div class="row"><span id="tourN" class="note" style="margin:0;flex:1;text-align:left"></span><button id="tourSkip" class="ghost"></button><button id="tourNext" class="pri"></button></div></div></div>
+<div id="dragTip"></div>
 <div id="pool"></div>
 <div id="toast"></div>
 
@@ -317,7 +319,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
    Lõi chỉ dùng Web API chuẩn: Canvas 2D, Web Audio,
    MediaRecorder, IndexedDB. Không dùng mã nguồn có bản quyền.
    ========================================================= */
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.1.1';
 const ACT_HASH='15b6f1ce29443d';            // băm của mã kích hoạt (mã gốc không nằm trong mã nguồn)
 const DESK=window.vstudio||null;            // cầu nối Electron (bản desktop)
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Oswald','Lora','Playfair Display','Nunito','Dancing Script','Pacifico','Bangers'];
@@ -460,7 +462,7 @@ const askText=(m,d='')=>ask(m,d),askOk=m=>ask(m);
 
 /* ------------------------- BẢNG TRƯỢT / BOTTOM SHEET ------------------------- */
 const SH={build:null,title:'',onClose:null,refresh(){if(!this.build)return;const b=$('#shB');const st=b.scrollTop;b.innerHTML='';$('#shT').textContent=typeof this.title==='function'?this.title():this.title;this.build(b);b.scrollTop=st;fitApp()}};
-function fitApp(){const sh=$('#sheet');if(!sh.classList.contains('show')||$('#home').classList.contains('show')){document.body.classList.remove('sheeted');$('#app').style.height='';return}document.body.classList.add('sheeted');requestAnimationFrame(()=>{$('#app').style.height=Math.max(160,window.innerHeight-sh.offsetHeight)+'px'})}
+function fitApp(){const sh=$('#sheet');if(!sh.classList.contains('show')||$('#home').classList.contains('show')){document.body.classList.remove('sheeted');$('#app').style.height='';return}document.body.classList.add('sheeted');requestAnimationFrame(()=>{if(!sh.classList.contains('show')){document.body.classList.remove('sheeted');$('#app').style.height='';return}$('#app').style.height=Math.max(160,window.innerHeight-sh.offsetHeight)+'px'})}
 function openSheet(title,build,opts={}){pause();SH.title=title;SH.build=build;SH.onClose=opts.onClose||null;$('#sheet').classList.toggle('tall',!!opts.tall);$('#shB').scrollTop=0;$('#sheet').classList.add('show');SH.refresh();$('#shX').style.visibility=opts.noX?'hidden':'visible'}
 function closeSheet(){if(RT.exporting)return;$('#sheet').classList.remove('show');fitApp();const f=SH.onClose;SH.build=null;SH.onClose=null;if(f)f();if(P){renderTimeline();renderTools()}}
 function openActions(title,items){openSheet(title,b=>{const l=el('div',{class:'alist'});items.forEach(it=>l.appendChild(el('button',{class:it.danger?'danger':'',html:svg(it.ic||'check')+'<span>'+esc(it.label)+'</span>',onclick:()=>{closeSheet();it.fn()}})));b.appendChild(l)})}
@@ -486,7 +488,9 @@ function addTrack(kind){const n=P.tracks.filter(t=>t.kind===kind).length+1;const
 function tidy(){ // đảm bảo có đủ track, gọn track trống, xếp clip chính liền nhau
  if(!P)return;if(!P.tracks.some(t=>t.kind==='video'))P.tracks.unshift({id:uid(),kind:'video',name:'V1',muted:false,clips:[]});
  const m=mainTrack();P.tracks=P.tracks.filter(t=>t===m||t.clips.length||P.tracks.filter(x=>x.kind===t.kind&&x!==m).indexOf(t)===0);
- if(!P.tracks.some(t=>t.kind==='fx'))addTrack('fx');if(!P.tracks.some(t=>t.kind==='audio'))addTrack('audio');if(!P.tracks.some(t=>t.kind==='text'))addTrack('text');relayout()}
+ if(!P.tracks.some(t=>t.kind==='fx'))addTrack('fx');if(!P.tracks.some(t=>t.kind==='audio'))addTrack('audio');if(!P.tracks.some(t=>t.kind==='text'))addTrack('text');relayout();followVideo()}
+// Nhạc 'Theo video' và hiệu ứng 'Toàn bộ video' tự co giãn khi video dài/ngắn đi
+function followVideo(){const m=mainTrack(),end=relEnd(m);if(end<=0)return;P.tracks.forEach(t=>{if(t===m)return;t.clips.forEach(c=>{if(!c.follow)return;let d=end-c.start;if(c.srcDur>0&&!c.loop)d=Math.min(d,(c.srcDur-(c.in||0))/(c.speed||1));if(d>=.1){c.dur=d;if(c.kind==='audio')c.fx.fadeOut=Math.min(1.5,d/3)}})})}
 function freeTrack(kind,start,dur){const m=mainTrack();const list=P.tracks.filter(t=>t.kind===kind&&t!==m);
  for(const t of list)if(!t.clips.some(c=>start<c.start+c.dur-.001&&start+dur>c.start+.001))return t;return addTrack(kind)}
 function fixOverlap(c){const tr=trackOf(c.id);if(!tr||tr===mainTrack())return;if(tr.clips.some(x=>x!==c&&c.start<x.start+x.dur-.001&&c.start+c.dur>x.start+.001)){tr.clips=tr.clips.filter(x=>x!==c);freeTrack(tr.kind,c.start,c.dur).clips.push(c)}}
@@ -498,7 +502,7 @@ async function createProject(name,aspect){const p=newProjectObj(name,aspect);awa
 async function openProject(id){const p=await dbGet('projects',id);if(!p)return;if(P&&P.id!==id)await saveNow();
  pause();RT.els.forEach(e=>{try{e.el.pause();e.el.removeAttribute('src');e.el.load();e.el.remove()}catch(_){}});RT.els.clear();RT.media.forEach(m=>{try{URL.revokeObjectURL(m.url)}catch(_){}});RT.media.clear();
  P=p;const m=P.tracks.find(t=>t.kind==='video');if(m)m.clips.sort((a,b)=>a.start-b.start);
- P.tracks.forEach(t=>t.clips.forEach(c=>{c.fx=Object.assign(defFx(),c.fx||{})}));
+ P.tracks.forEach(t=>t.clips.forEach(c=>{c.fx=Object.assign(defFx(),c.fx||{});if(c.kind==='audio'&&c.loop==null)c.loop=true}));
  if(m)m.clips.forEach((c,i)=>{if(i>0&&c.fx.fadeIn>0&&!c.tr){c.tr={type:{fade:'black',slideL:'slideL',slideR:'slideR',slideU:'pushU',zoom:'zoomIn',blur:'blur'}[c.fx.trIn]||'fade',dur:Math.max(.3,c.fx.fadeIn*2)};c.fx.fadeIn=0}});tidy();
  RT.undo=[];RT.redo=[];RT.sel=null;RT.t=p.playhead||0;RT.needScroll=true;updUndo();setAspect(P.aspect,false);
  await Promise.all(P.media.map(x=>loadMediaRuntime(x)));allClips().forEach(c=>{if(c.kind==='text')ensureFont(c.text.font)});store.set('vs_last',P.id);$('#home').classList.remove('show');renderAll();if(mainTrack().clips.length)setTimeout(()=>startTour(true),700)}
@@ -600,7 +604,7 @@ async function deleteMedia(m){if(allClips().some(c=>c.mediaId===m.id)&&!await as
  const others=(await dbAll('projects')).filter(p=>p.id!==P.id).some(p=>p.media.some(x=>x.id===m.id));if(!others)await dbDel('blobs',m.id);changed();if(SH.build)SH.refresh()}
 
 /* ------------------------- THÊM CLIP / ADD CLIPS ------------------------- */
-function mkClip(m,kind){return{id:uid(),mediaId:m.id,kind,name:m.name,start:0,in:0,dur:m.type==='image'?4:Math.max(.1,m.duration||4),srcDur:m.type==='image'?0:m.duration,speed:1,volume:100,fx:defFx()}}
+function mkClip(m,kind){return{id:uid(),mediaId:m.id,kind,name:m.name,start:0,in:0,dur:m.type==='image'?4:Math.max(.1,m.duration||4),srcDur:m.type==='image'?0:m.duration,speed:1,volume:100,fx:defFx(),loop:kind==='audio'}}
 function addMain(mediaId,commit=true){const m=P.media.find(x=>x.id===mediaId);if(!m)return null;if(commit)snapshot();const c=mkClip(m,m.type);mainTrack().clips.push(c);relayout();RT.t=c.start;RT.needScroll=true;if(commit)changed();return c}
 function addAudio(mediaId,commit=true){const m=P.media.find(x=>x.id===mediaId);if(!m)return null;if(commit)snapshot();const c=mkClip(m,'audio');c.start=allClips().some(x=>x.kind==='audio')?RT.t:0;c.fx.fadeIn=0;freeTrack('audio',c.start,c.dur).clips.push(c);if(commit)changed();return c}
 function addOverlay(mediaId){const m=P.media.find(x=>x.id===mediaId);if(!m)return;snapshot();const c=mkClip(m,m.type);c.start=RT.t;c.fx.scale=45;c.fx.x=22;c.fx.y=-22;c.fx.trIn='zoom';c.fx.fadeIn=.4;c.overlay=true;
@@ -608,7 +612,7 @@ function addOverlay(mediaId){const m=P.media.find(x=>x.id===mediaId);if(!m)retur
 function addText(){if(!P)return;snapshot();const c={id:uid(),kind:'text',name:'T',start:RT.t,dur:3,fx:Object.assign(defFx(),{fadeIn:.3,fadeOut:.3}),text:defText()};freeTrack('text',c.start,c.dur).clips.push(c);RT.sel=c.id;changed();textSheet('font',true)}
 function splitAt(){const t=RT.t;let targets=allClips().filter(c=>t>c.start+.05&&t<c.start+c.dur-.05);const s=selClip();if(s)targets=targets.includes(s)?[s]:[];
  if(!targets.length){toast(L('splitNone'));return}snapshot();
- targets.forEach(c=>{const tr=trackOf(c.id);const c2=JSON.parse(JSON.stringify(c));c2.id=uid();c2.start=t;c2.dur=c.start+c.dur-t;if(c.in!=null)c2.in=c.in+(t-c.start)*(c.speed||1);c.dur=t-c.start;c.fx.fadeOut=0;c2.fx.fadeIn=0;delete c2.tr;tr.clips.splice(tr.clips.indexOf(c)+1,0,c2)});changed()}
+ targets.forEach(c=>{const tr=trackOf(c.id);const c2=JSON.parse(JSON.stringify(c));c2.id=uid();c2.start=t;c2.dur=c.start+c.dur-t;if(c.in!=null){c2.in=c.in+(t-c.start)*(c.speed||1);if(c.loop&&c.srcDur>0)c2.in=c2.in%c.srcDur}c.dur=t-c.start;c.fx.fadeOut=0;c2.fx.fadeIn=0;delete c2.tr;tr.clips.splice(tr.clips.indexOf(c)+1,0,c2)});changed()}
 function deleteSel(){const c=selClip();if(!c)return;snapshot();const tr=trackOf(c.id);tr.clips=tr.clips.filter(x=>x!==c);RT.sel=null;if(RT.t>projectEnd())RT.t=projectEnd();RT.needScroll=true;changed();toast(L('deleted'))}
 function dupSel(){const c=selClip();if(!c)return;snapshot();const tr=trackOf(c.id);const c2=JSON.parse(JSON.stringify(c));c2.id=uid();
  if(tr===mainTrack())tr.clips.splice(tr.clips.indexOf(c)+1,0,c2);else{c2.start=c.start+c.dur;freeTrack(tr.kind,c2.start,c2.dur).clips.push(c2)}RT.sel=c2.id;changed()}
@@ -630,7 +634,7 @@ function fadeLevel(c,t){const l=t-c.start;let f=1;if(c.fx.fadeIn>0)f=Math.min(f,
 function syncMedia(){if(!P)return;const t=RT.t;const m=mainTrack();
  P.tracks.forEach(tr=>{if(tr.kind==='text'||tr.kind==='fx')return;tr.clips.forEach(c=>{if(c.kind==='image')return;const e=getEntry(c);if(!e)return;const v=e.el;
   const[pre,post]=tr===m?extOf(c):[0,0];const active=t>=c.start-pre&&t<c.start+c.dur+post;
-  if(active){const raw=(c.in||0)+(t-c.start)*(c.speed||1),hi=c.srcDur>0?c.srcDur-.05:1e9,mt=clamp(raw,0,hi),frozen=mt!==raw;
+  if(active){let raw=(c.in||0)+(t-c.start)*(c.speed||1);if(c.loop&&c.srcDur>0&&raw>c.srcDur-.05)raw=(c.in||0)+((t-c.start)*(c.speed||1))%Math.max(.5,c.srcDur-(c.in||0));const hi=c.srcDur>0?c.srcDur-.05:1e9,mt=clamp(raw,0,hi),frozen=mt!==raw;
    if(RT.playing&&!frozen){if(v.playbackRate!==(c.speed||1))v.playbackRate=c.speed||1;if(v.paused){try{v.currentTime=mt}catch(_){}v.play().catch(()=>{})}else if(Math.abs(v.currentTime-mt)>.3)v.currentTime=mt}
    else{if(!v.paused)v.pause();if(Math.abs(v.currentTime-mt)>.04&&!v.seeking){try{v.currentTime=mt}catch(_){}}}
    let tw=1;if(pre&&t<c.start+pre)tw=clamp((t-(c.start-pre))/(2*pre),0,1);if(post&&t>c.start+c.dur-post)tw=Math.min(tw,clamp((c.start+c.dur+post-t)/(2*post),0,1));
@@ -806,7 +810,7 @@ function occLabel(o){const v=occVars();return L('o_'+o).replace('{Y}',v.Y).repla
 /* Bảng hiệu ứng */
 let fxTab='now',fxOcc=null,fxAnim=0;const FXPV={bg:null};
 function fxRange(dflt){const end=projectEnd();if(RT.fxScope==='all')return[0,end||dflt];const st=Math.min(RT.t,Math.max(0,end-.5));return[st,Math.max(1,Math.min(dflt,(end||dflt)-st))]}
-function addFx(k,commit=true){const[st,du]=fxRange(5);if(commit)snapshot();const c={id:uid(),kind:'fx',name:k,effect:k,start:st,dur:du,k:1,fx:defFx()};freeTrack('fx',st,du).clips.push(c);return c}
+function addFx(k,commit=true){const[st,du]=fxRange(5);if(commit)snapshot();const c={id:uid(),kind:'fx',name:k,effect:k,start:st,dur:du,k:1,fx:defFx(),follow:RT.fxScope==='all'};freeTrack('fx',st,du).clips.push(c);return c}
 function fitTextSize(T){const W=cv.width,H=cv.height;ctx.save();ctx.font=`${T.italic?'italic ':''}${T.bold?700:400} ${H/100*10}px "${T.font}", "Be Vietnam Pro", sans-serif`;const w=Math.max(...T.content.split('\n').map(l=>ctx.measureText(l).width));ctx.restore();return clamp(10*W*.86/Math.max(1,w),3,9)}
 function addTitle(T,occ){snapshot();const[st,du]=fxRange(4);const tx=Object.assign(defText(),{content:fillVars(T.t),font:T.f,color:T.c,stroke:T.s||'#000000',strokeW:T.s?3:0,bg:!!T.bg,bgColor:T.bg||'#000000',bgOpacity:T.bg?85:55,size:8,y:50,anim:'pop'});tx.size=fitTextSize(tx);
  const c={id:uid(),kind:'text',name:'T',start:st,dur:du,fx:Object.assign(defFx(),{fadeIn:.3,fadeOut:.4}),text:tx};freeTrack('text',st,du).clips.push(c);document.fonts.load(`40px "${T.f}"`);
@@ -920,11 +924,11 @@ async function quickBuild(files){const t=TPL[QC.tpl];$('#sheet').classList.remov
  added.forEach((m,i)=>{const c=mkClip(m,m.type);if(m.type==='image')c.dur=t.dur;c.fx.fit='cover';if(m.type==='image'&&t.kb)c.fx.kenburns=i%2?-t.kb:t.kb;Object.assign(c.fx,LOOKS[t.look]);c.fx.look=t.look;
   if(i>0){const[ty,du,pool]=t.tr;c.tr={type:ty==='random'?pool[i%pool.length]:ty,dur:du}}mt.clips.push(c)});
  if(mt.clips[0])mt.clips[0].fx.fadeIn=.5;relayout();const end=projectEnd();
- t.fx.concat(t.extraFx?[t.extraFx]:[]).forEach(k=>{const isExtra=k===t.extraFx;const st=0,du=isExtra?Math.min(4,end):end;freeTrack('fx',st,du).clips.push({id:uid(),kind:'fx',name:k,effect:k,start:st,dur:du,k:1,fx:defFx()})});
+ t.fx.concat(t.extraFx?[t.extraFx]:[]).forEach(k=>{const isExtra=k===t.extraFx;const st=0,du=isExtra?Math.min(4,end):end;freeTrack('fx',st,du).clips.push({id:uid(),kind:'fx',name:k,effect:k,start:st,dur:du,k:1,fx:defFx(),follow:!isExtra})});
  if(t.title){const T=t.title,tx=Object.assign(defText(),{content:fillVars(T.t),font:T.f,color:T.c,stroke:T.s||'#000000',strokeW:T.s?3:0,bg:!!T.bg,bgColor:T.bg||'#000000',bgOpacity:T.bg?85:55,y:50,anim:'pop'});ensureFont(T.f);tx.size=fitTextSize(tx);
   freeTrack('text',0,Math.min(3.5,end)).clips.push({id:uid(),kind:'text',name:'T',start:0,dur:Math.min(3.5,end),fx:Object.assign(defFx(),{fadeIn:.3,fadeOut:.5}),text:tx})}
  try{busy(L('genMusic'));const blob=await genMusic(t.music,end);const m={id:uid(),name:L('m_'+t.music)+' · MinhDucStudio.wav',type:'audio',folder:null,size:blob.size,addedAt:Date.now(),duration:end,w:0,h:0,generated:t.music};
-  await saveBlob(m.id,blob);await loadMediaRuntime(m);P.media.push(m);const c=mkClip(m,'audio');c.dur=end;c.fx.fadeOut=Math.min(2,end/3);freeTrack('audio',0,end).clips.push(c)}catch(e){}
+  await saveBlob(m.id,blob);await loadMediaRuntime(m);P.media.push(m);const c=mkClip(m,'audio');c.dur=end;c.fx.fadeOut=Math.min(2,end/3);c.follow=true;freeTrack('audio',0,end).clips.push(c)}catch(e){}
  busy(null);RT.sel=null;RT.t=0;RT.needScroll=true;changed();toast(L('qc_done'),5000);setTimeout(()=>{play();setTimeout(()=>startTour(true),400)},300)}
 
 /* ------------------------- HƯỚNG DẪN TỪNG BƯỚC / GUIDED TOUR ------------------------- */
@@ -944,7 +948,7 @@ function renderTimeline(){const tl=$('#tl'),inn=$('#tlIn');if(document.body.clas
  const m=mainTrack();
  const ml=el('div',{class:'lane main'});
  if(!m.clips.length){ml.appendChild(el('div',{class:'ph',style:`left:${pad}px;top:13px`,html:svg('plus')+L('emptyAdd'),onclick:()=>pickFiles('auto')}))}
- m.clips.forEach((c,i)=>{ml.appendChild(clipEl(c,true));if(i>0&&RT.sel!==c.id&&RT.sel!==m.clips[i-1].id){const on=!!(c.tr&&c.tr.type!=='none');ml.appendChild(el('button',{class:'trB'+(on?' on':''),style:`left:${pad+c.start*pps}px`,html:svg('trans'),'aria-label':'transition',onclick:e=>{e.stopPropagation();RT.sel=c.id;renderTools();transSheet(c)}}))}});
+ m.clips.forEach((c,i)=>{ml.appendChild(clipEl(c,true));if(i>0&&RT.sel!==c.id&&RT.sel!==m.clips[i-1].id){const on=!!(c.tr&&c.tr.type!=='none');ml.appendChild(el('button',{class:'trB'+(on?' on':''),'data-id':c.id,style:`left:${pad+c.start*pps}px`,html:svg('trans'),'aria-label':'transition',onclick:e=>{e.stopPropagation();RT.sel=c.id;renderTools();transSheet(c)}}))}});
  if(m.clips.length)ml.appendChild(el('button',{class:'addEnd',style:`left:${pad+relEnd(m)*pps+22}px`,html:svg('plus'),'aria-label':'add',onclick:()=>pickFiles('auto','video/*,image/*,.mkv,.avi,.flv,.wmv,.mts,.m2ts,.ts,.3gp,.mpg,.mpeg,.vob')}));
  inn.appendChild(ml);
  const order=[...P.tracks.filter(t=>t.kind==='video'&&t!==m),...P.tracks.filter(t=>t.kind==='fx'),...P.tracks.filter(t=>t.kind==='audio'),...P.tracks.filter(t=>t.kind==='text')];const firstOf={};
@@ -967,14 +971,22 @@ function clipEl(c,main){const pps=RT.pps,pad=RT.pad;const d=el('div',{class:'cli
  return d}
 function snapPts(id){const p=[0,RT.t];allClips().forEach(c=>{if(c.id!==id)p.push(c.start,c.start+c.dur)});return p}
 function snapV(v,pts){const th=10/RT.pps;let best=v,bd=th;pts.forEach(p=>{const d=Math.abs(p-v);if(d<bd){bd=d;best=p}});return best}
-function dragClip(e,c,mode){e.preventDefault();e.stopPropagation();pause();const sx=e.clientX,o={start:c.start,in:c.in||0,dur:c.dur},sp=c.speed||1,hasSrc=c.srcDur>0,main=isMain(c),pts=snapPts(c.id);let moved=false;
- const mv=ev=>{const sec=(ev.clientX-sx)/RT.pps;if(!moved){if(Math.abs(ev.clientX-sx)<4)return;snapshot();moved=true;RT.dragged=true}
+// Kéo tay cầm / di chuyển clip: cập nhật trực tiếp khi ngón tay còn trên màn hình (không vẽ lại timeline giữa chừng)
+function posDom(){const pad=RT.pad,pps=RT.pps,m=mainTrack();$$('#tlIn .clip').forEach(d=>{const c=allClips().find(x=>x.id===d.dataset.id);if(!c)return;const mn=m.clips.includes(c);d.style.left=(pad+c.start*pps+(mn?1:0))+'px';d.style.width=Math.max(6,c.dur*pps-(mn?2:0))+'px';const du=d.querySelector('.du');if(du)du.textContent=c.dur.toFixed(1)+'s'+(c.speed!==1?' · '+c.speed+'×':'')});
+ $$('#tlIn .trB').forEach(b=>{const c=m.clips.find(x=>x.id===b.dataset.id);if(c)b.style.left=(pad+c.start*pps)+'px'});const ae=$('#tlIn .addEnd');if(ae)ae.style.left=(pad+relEnd(m)*pps+22)+'px'}
+function dragClip(e,c,mode){e.preventDefault();e.stopPropagation();pause();const tl=$('#tl'),inn=$('#tlIn'),sx=e.clientX,sl0=tl.scrollLeft,o={start:c.start,in:c.in||0,dur:c.dur},sp=c.speed||1,hasSrc=c.srcDur>0&&!c.loop,main=isMain(c),pts=snapPts(c.id),t0=RT.t,tip=$('#dragTip');let moved=false,lastX=e.clientX,raf=0;
+ const apply=()=>{const sec=(lastX-sx+(tl.scrollLeft-sl0))/RT.pps;
   if(mode==='m'){c.start=Math.max(0,snapV(o.start+sec,pts));const e2=snapV(c.start+c.dur,pts);if(Math.abs(e2-(c.start+c.dur))>0)c.start=Math.max(0,e2-c.dur)}
   else if(mode==='l'){let d=sec;if(!main)d=snapV(o.start+sec,pts)-o.start;if(hasSrc)d=Math.max(d,-o.in/sp);if(!main)d=Math.max(d,-o.start);d=Math.min(d,o.dur-.1);c.dur=o.dur-d;if(c.in!=null&&hasSrc)c.in=o.in+d*sp;if(!main)c.start=o.start+d}
   else{let nd=o.dur+sec;if(!main)nd=snapV(o.start+nd,pts)-o.start;nd=Math.max(.1,nd);if(hasSrc)nd=Math.min(nd,(c.srcDur-o.in)/sp);c.dur=nd}
-  relayout();renderTimeline()};
- const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);if(moved){fixOverlap(c);changed();setTimeout(()=>RT.dragged=false,50)}};
- window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)}
+  if(c.fx){c.fx.fadeIn=Math.min(c.fx.fadeIn,c.dur/2);c.fx.fadeOut=Math.min(c.fx.fadeOut,c.dur/2)}
+  relayout();posDom();RT.t=mode==='r'?Math.max(c.start,c.start+c.dur-.04):c.start+.001;
+  const r=tl.getBoundingClientRect();tip.textContent=(mode==='m'?fmt(c.start):'')+(mode==='m'?' · ':'')+c.dur.toFixed(1)+'s';tip.style.left=clamp(lastX,r.left+40,r.right-40)+'px';tip.style.top=(r.top+1)+'px';tip.style.display='block'};
+ const loop=()=>{const r=tl.getBoundingClientRect();let v=0;if(lastX<r.left+36)v=-Math.min(9,(r.left+36-lastX)*.15+1);else if(lastX>r.right-36)v=Math.min(9,(lastX-(r.right-36))*.15+1);if(v){const b=tl.scrollLeft;tl.scrollLeft=b+v;if(tl.scrollLeft!==b)apply()}raf=requestAnimationFrame(loop)};
+ const mv=ev=>{lastX=ev.clientX;if(!moved){if(Math.abs(ev.clientX-sx)<3)return;snapshot();moved=true;RT.dragged=true;RT.dragging=true;hideHint();inn.style.width=(parseFloat(inn.style.width)+60*RT.pps)+'px';raf=requestAnimationFrame(loop)}ev.preventDefault();apply()};
+ const up=()=>{cancelAnimationFrame(raf);window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);tip.style.display='none';
+  if(moved){RT.dragging=false;c.follow=false;fixOverlap(c);RT.t=clamp(t0,0,projectEnd());RT.needScroll=true;changed();setTimeout(()=>RT.dragged=false,50)}};
+ window.addEventListener('pointermove',mv,{passive:false});window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)}
 function setZoom(v){RT.pps=clamp(v,8,400);RT.needScroll=true;renderTimeline()}
 function showHint(){const h=$('#hint');h.style.display='block';clearTimeout(h._t);h._t=setTimeout(hideHint,6000)}
 function hideHint(){$('#hint').style.display='none'}
@@ -1158,7 +1170,7 @@ async function togglePreview(key){if(PREV.key===key){stopPreview();SH.refresh();
  try{if(!PREV.cache[key])PREV.cache[key]=URL.createObjectURL(await genMusic(key,16,true));if(PREV.key!==key)return;const a=new Audio(PREV.cache[key]);PREV.audio=a;a.onended=()=>{stopPreview();SH.refresh()};await a.play()}catch(e){stopPreview();SH.refresh()}}
 async function addGenMusic(key){stopPreview();const vend=projectEnd(),ml=RT.musLen||'video',sec=ml==='video'?clamp(vend||30,4,300):ml;busy(sec>90?L('genMusicLong'):L('genMusic'));try{const blob=await genMusic(key,sec);
  const m={id:uid(),name:L('m_'+key)+' · MinhDucStudio.wav',type:'audio',folder:null,size:blob.size,addedAt:Date.now(),duration:Math.ceil(sec/(60/STYLES[key].bpm*4))*(60/STYLES[key].bpm*4),w:0,h:0,generated:key};
- await saveBlob(m.id,blob);await loadMediaRuntime(m);snapshot();P.media.push(m);const c=mkClip(m,'audio');c.start=0;if(vend>0)c.dur=Math.min(c.dur,vend);c.srcDur=m.duration;c.fx.fadeOut=Math.min(1.5,c.dur/3);freeTrack('audio',0,c.dur).clips.push(c);busy(null);closeSheet();changed();toast(L('musicAdded'))}catch(e){busy(null);toast(L('genFail'))}}
+ await saveBlob(m.id,blob);await loadMediaRuntime(m);snapshot();P.media.push(m);const c=mkClip(m,'audio');c.start=0;if(vend>0)c.dur=Math.min(c.dur,vend);c.srcDur=m.duration;c.follow=ml==='video';c.fx.fadeOut=Math.min(1.5,c.dur/3);freeTrack('audio',0,c.dur).clips.push(c);busy(null);closeSheet();changed();toast(L('musicAdded'))}catch(e){busy(null);toast(L('genFail'))}}
 let musTab='lib';
 const FREE_SITES=[['YouTube Audio Library','https://studio.youtube.com/','ytLib'],['Pixabay Music','https://pixabay.com/music/','pixabay'],['Mixkit','https://mixkit.co/free-stock-music/','mixkit'],['Free Music Archive','https://freemusicarchive.org/','fma'],['Incompetech','https://incompetech.com/music/royalty-free/','incomp']];
 function musicSheet(tab){if(typeof tab==='string')musTab=tab;openSheet(L('t_music'),b=>{const tabs=el('div',{class:'tabs',style:'margin-top:0'});[['lib','musLib'],['device','musDevice'],['free','musFree']].forEach(([k,n])=>tabs.appendChild(el('button',{class:k===musTab?'on':'',text:L(n),onclick:()=>{musTab=k;stopPreview();SH.refresh()}})));b.appendChild(tabs);
@@ -1216,7 +1228,7 @@ const GUIDE={vi:`<h2>Hướng dẫn MinhDucStudio</h2>
 <h3>1. Bắt đầu</h3><p>Nhập mã kích hoạt ở lần đầu. Ở màn hình <b>Dự án của tôi</b>, bấm nút vàng <b>Tạo dự án mới</b>, đặt tên và chọn khung: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. Nút <b>VI/EN</b> ở góc trên để đổi ngôn ngữ.</p>
 <h3>2. Thêm video, ảnh</h3><p>Bấm <b>＋ Thêm video / ảnh</b> hoặc ô <b>＋</b> ở cuối dải ảnh. Các clip tự xếp nối tiếp nhau.</p>
 <h3>3. Di chuyển trên video</h3><p>Vuốt dải ảnh sang trái/phải. <b>Vạch trắng ở giữa</b> là vị trí đang xem. Dùng hai ngón tay để phóng to/thu nhỏ timeline. Bấm ▶ để xem thử.</p>
-<h3>4. Chỉnh một clip</h3><p><b>Chạm vào clip</b>: clip có viền vàng và thanh công cụ dưới cùng đổi sang các nút của clip đó: <b>Cắt</b> (tách tại vạch trắng), <b>Tốc độ</b>, <b>Âm lượng</b>, <b>Bộ lọc</b>, <b>Điều chỉnh</b>, <b>Chuyển cảnh</b>, <b>Khung & Zoom</b>, <b>Sắp xếp</b>, <b>Nhân bản</b>. Nút <b>Xoá</b> (màu đỏ) nằm ngay cạnh <b>‹ Xong</b>; xoá nhầm thì bấm ↶ để hoàn tác. Muốn xoá một đoạn ở giữa clip: đặt vạch trắng ở đầu đoạn, bấm <b>Cắt</b>; đặt ở cuối đoạn, bấm <b>Cắt</b>; chọn đoạn ở giữa rồi bấm <b>Xoá</b>. Kéo hai tay cầm vàng ở hai đầu clip để cắt ngắn/kéo dài. Bấm <b>‹ Xong</b> để quay lại.</p>
+<h3>4. Chỉnh một clip</h3><p><b>Chạm vào clip</b>: clip có viền vàng và thanh công cụ dưới cùng đổi sang các nút của clip đó: <b>Cắt</b> (tách tại vạch trắng), <b>Tốc độ</b>, <b>Âm lượng</b>, <b>Bộ lọc</b>, <b>Điều chỉnh</b>, <b>Chuyển cảnh</b>, <b>Khung & Zoom</b>, <b>Sắp xếp</b>, <b>Nhân bản</b>. Nút <b>Xoá</b> (màu đỏ) nằm ngay cạnh <b>‹ Xong</b>; xoá nhầm thì bấm ↶ để hoàn tác. Muốn xoá một đoạn ở giữa clip: đặt vạch trắng ở đầu đoạn, bấm <b>Cắt</b>; đặt ở cuối đoạn, bấm <b>Cắt</b>; chọn đoạn ở giữa rồi bấm <b>Xoá</b>. Kéo hai tay cầm vàng ở hai đầu clip để cắt ngắn/kéo dài: độ dài và khung hình thay đổi ngay khi ngón tay còn trên màn hình (bong bóng vàng hiện số giây); kéo sát mép màn hình để timeline tự cuộn. Nhạc 'Theo video' và hiệu ứng 'Toàn bộ video' tự co giãn khi video thay đổi; kéo dài nhạc quá độ dài bài thì nhạc tự lặp lại. Bấm <b>‹ Xong</b> để quay lại.</p>
 <h3>5. Chuyển cảnh</h3><p>Chạm ô nhỏ giữa hai clip (hoặc nút <b>Chuyển cảnh</b> để áp dụng cho tất cả). Có 23 kiểu chia 5 nhóm: Cơ bản, Trượt, Quét, Chuyển động, Hiệu ứng, mỗi kiểu có hình động xem trước; chọn <b>Ngẫu nhiên</b> để mỗi đoạn một kiểu. Chỉnh <b>Thời gian chuyển cảnh</b> từ 0 đến 30 giây bằng thanh kéo, nút −/+ (0.1 giây) hoặc nút chọn nhanh; 0 giây là cắt thẳng; chuyển cảnh không dài hơn clip ngắn hơn; app tự phát thử đoạn chuyển. Hai clip chồng lên nhau trong lúc chuyển, âm thanh cũng chuyển mượt.</p>
 <h3>6. Nhạc</h3><p>Chạm <b>♪ Thêm nhạc</b>. Thẻ <b>Nhạc có sẵn</b>: 13 thể loại nhạc không lời do app tự sáng tác, miễn phí bản quyền; chọn độ dài <b>Theo video</b>, 1, 3 hoặc <b>5 phút</b> (bấm ▶ để nghe thử). Thẻ <b>Từ máy</b>: chọn file nhạc trong app Tệp. Thẻ <b>Nguồn miễn phí</b>: các trang tải nhạc hợp pháp. Nhạc từ máy chèn tại vạch trắng. Chạm vào nhạc để chỉnh âm lượng, nhỏ dần vào/ra, cắt. Kéo nhạc đang chọn để dời vị trí.</p>
 <h3>7. Chữ tiếng Việt</h3><p>Chạm <b>T Thêm chữ</b>, gõ nội dung. Các thẻ: <b>Phông chữ</b> (khoảng 100 phông có dấu tiếng Việt, chia nhóm Không chân, Có chân, Viết tay, Trang trí, có ô tìm kiếm; nhập thêm font riêng .ttf/.otf), <b>Màu</b>, <b>Kiểu</b>, <b>Hiệu ứng</b>, <b>Vị trí</b>. Kéo chữ trực tiếp trên khung hình để di chuyển.</p>
@@ -1232,7 +1244,7 @@ en:`<h2>MinhDucStudio guide</h2>
 <h3>1. Start</h3><p>Enter the activation code the first time. On <b>My projects</b>, tap the yellow <b>New project</b> button, name it and pick a frame: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. The <b>VI/EN</b> button switches language.</p>
 <h3>2. Add videos & photos</h3><p>Tap <b>＋ Add video / photo</b> or the <b>＋</b> tile at the end of the filmstrip. Clips line up one after another.</p>
 <h3>3. Move through the video</h3><p>Swipe the filmstrip left/right. The <b>white line in the middle</b> is the current position. Pinch with two fingers to zoom the timeline. Tap ▶ to preview.</p>
-<h3>4. Edit a clip</h3><p><b>Tap a clip</b>: it gets a yellow border and the bottom bar switches to its tools: <b>Split</b> (at the white line), <b>Speed</b>, <b>Volume</b>, <b>Filter</b>, <b>Adjust</b>, <b>Transition</b>, <b>Frame & Zoom</b>, <b>Reorder</b>, <b>Duplicate</b>. The red <b>Delete</b> button sits right next to <b>‹ Done</b>; tap ↶ to undo a mistake. To remove a middle part: put the white line at its start, tap <b>Split</b>; at its end, tap <b>Split</b>; select the middle piece and tap <b>Delete</b>. Drag the yellow handles to trim. Tap <b>‹ Done</b> to go back.</p>
+<h3>4. Edit a clip</h3><p><b>Tap a clip</b>: it gets a yellow border and the bottom bar switches to its tools: <b>Split</b> (at the white line), <b>Speed</b>, <b>Volume</b>, <b>Filter</b>, <b>Adjust</b>, <b>Transition</b>, <b>Frame & Zoom</b>, <b>Reorder</b>, <b>Duplicate</b>. The red <b>Delete</b> button sits right next to <b>‹ Done</b>; tap ↶ to undo a mistake. To remove a middle part: put the white line at its start, tap <b>Split</b>; at its end, tap <b>Split</b>; select the middle piece and tap <b>Delete</b>. Drag the yellow handles to trim: length and preview update live while your finger is on the screen (a yellow bubble shows the seconds); drag to the screen edge to auto-scroll. 'Match video' music and 'Whole video' effects stretch automatically when the video changes; music longer than its track loops automatically. Tap <b>‹ Done</b> to go back.</p>
 <h3>5. Transitions</h3><p>Tap the small square between two clips (or the <b>Transition</b> button to apply to all). 23 styles in 5 groups: Basic, Slide, Wipe, Motion, Effects, each with an animated preview; pick <b>Random</b> for a different one per cut. Set the <b>Transition duration</b> from 0 to 30 seconds with the slider, −/+ buttons (0.1 s) or quick buttons; 0 s is a straight cut; a transition can't be longer than the shorter clip; the app plays the cut for you. Both clips overlap during the transition and the sound crossfades.</p>
 <h3>6. Music</h3><p>Tap <b>♪ Add music</b>. <b>Built-in</b>: 13 genres of copyright-free instrumental music composed by the app; choose <b>Match video</b>, 1, 3 or <b>5 minutes</b> (tap ▶ to preview). <b>From device</b>: pick a file from the Files app. <b>Free sources</b>: sites with legal free music. Music from your device is placed at the white line. Tap the music to change volume, fades or split it. Drag a selected music clip to move it.</p>
 <h3>7. Vietnamese text</h3><p>Tap <b>T Add text</b> and type. Tabs: <b>Font</b> (about 100 Vietnamese-ready fonts in Sans, Serif, Handwriting, Display groups with search; import your own .ttf/.otf), <b>Color</b>, <b>Style</b>, <b>Animation</b>, <b>Position</b>. Drag text right on the preview to move it.</p>
@@ -1257,7 +1269,7 @@ function bind(){
  $('#restoreIn').onchange=e=>{if(e.target.files[0])restoreProject(e.target.files[0]);e.target.value=''};$('#fileIn').onchange=e=>{const f=[...(e.target.files||[])];e.target.value='';if(f.length){busy(L('busyImport')+' 0/'+f.length+'…');onFiles(f).catch(err=>{busy(null);toast(L('importFail')+': '+(err&&err.message||err),6000)})}};
  $('#playBtn').onclick=()=>RT.playing?pause():play();$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bFull').onclick=()=>{const s=$('#stage');try{(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}catch(_){}};
  $('#shOk').onclick=closeSheet;$('#shX').onclick=closeSheet;
- const tl=$('#tl');tl.addEventListener('scroll',()=>{if(RT.progScroll!=null&&Math.abs(tl.scrollLeft-RT.progScroll)<2){RT.progScroll=null;return}RT.progScroll=null;if(RT.playing)pause();RT.t=clamp(tl.scrollLeft/RT.pps,0,projectEnd())},{passive:true});
+ const tl=$('#tl');tl.addEventListener('scroll',()=>{if(RT.dragging)return;if(RT.progScroll!=null&&Math.abs(tl.scrollLeft-RT.progScroll)<2){RT.progScroll=null;return}RT.progScroll=null;if(RT.playing)pause();RT.t=clamp(tl.scrollLeft/RT.pps,0,projectEnd())},{passive:true});
  tl.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(RT.pps*(e.deltaY<0?1.15:1/1.15))}},{passive:false});
  const pts=new Map();let pinch=null;tl.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,e.clientX);if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.abs(a-b)||1,pps:RT.pps}}});
  tl.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e.clientX);if(pinch&&pts.size===2){const[a,b]=[...pts.values()];setZoom(pinch.pps*(Math.abs(a-b)||1)/pinch.d)}});

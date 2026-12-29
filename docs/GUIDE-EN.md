@@ -18,7 +18,7 @@ Swipe the filmstrip left/right. The **white line in the middle** is the current 
 
 
 ## 4. Edit a clip
-**Tap a clip**: it gets a yellow border and the bottom bar switches to its tools: **Split** (at the white line), **Speed**, **Volume**, **Filter**, **Adjust**, **Transition**, **Frame & Zoom**, **Reorder**, **Duplicate**. The red **Delete** button sits right next to **‹ Done**; tap ↶ to undo a mistake. To remove a middle part: put the white line at its start, tap **Split**; at its end, tap **Split**; select the middle piece and tap **Delete**. Drag the yellow handles to trim. Tap **‹ Done** to go back.
+**Tap a clip**: it gets a yellow border and the bottom bar switches to its tools: **Split** (at the white line), **Speed**, **Volume**, **Filter**, **Adjust**, **Transition**, **Frame & Zoom**, **Reorder**, **Duplicate**. The red **Delete** button sits right next to **‹ Done**; tap ↶ to undo a mistake. To remove a middle part: put the white line at its start, tap **Split**; at its end, tap **Split**; select the middle piece and tap **Delete**. Drag the yellow handles to trim: length and preview update live while your finger is on the screen (a yellow bubble shows the seconds); drag to the screen edge to auto-scroll. 'Match video' music and 'Whole video' effects stretch automatically when the video changes; music longer than its track loops automatically. Tap **‹ Done** to go back.
 
 
 ## 5. Transitions
