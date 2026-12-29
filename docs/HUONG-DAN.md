@@ -33,6 +33,10 @@ Chạm **T Thêm chữ**, gõ nội dung. Các thẻ: **Phông chữ** (10 phôn
 Khi **không chọn clip**, Bộ lọc/Điều chỉnh áp dụng cho **toàn bộ video**. Khi chọn một clip, chỉ áp dụng cho clip đó.
 
 
+## Hiệu ứng & theo mùa
+Bấm **Hiệu ứng**. Thẻ **Theo mùa** tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm **chữ theo dịp**: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động (khoảng 30 hiệu ứng, có hình động xem trước). Chọn **Từ vạch trắng** hoặc **Toàn bộ video**. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.
+
+
 ## 9. Lồng hình
 Nút **Lồng hình** đặt một video/ảnh nhỏ lên trên video chính (logo, khung phụ). Kéo trên khung hình để di chuyển.
 

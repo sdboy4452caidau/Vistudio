@@ -33,6 +33,10 @@ Tap **T Add text** and type. Tabs: **Font** (10 fonts with full Vietnamese accen
 With **no clip selected**, Filter/Adjust apply to the **whole video**; with a clip selected, only to that clip.
 
 
+## Effects & seasons
+Tap **Effects**. The **Seasonal** tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus **occasion titles**: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion (about 30 effects with animated previews). Choose **From the white line** or **Whole video**. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.
+
+
 ## 9. Overlay
 **Overlay** puts a small video/photo on top of the main video (logo, picture-in-picture). Drag it on the preview to move.
 
