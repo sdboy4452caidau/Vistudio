@@ -1,6 +1,10 @@
 # MinhDucStudio guide
 
 
+## Fastest way: Auto-create a video
+On **My projects**, tap the orange **Auto-create a video** button. Pick a style (Memories, Travel, Vlog, Energetic, Cinematic, Love, Family, Birthday, Wedding, Lunar New Year, New Year, Christmas), a frame, an optional name, then your photos/videos. The app adds transitions, filters, effects, a title and background music. Tap ▶ to watch and **EXPORT** to save. A step-by-step walkthrough appears the first time; replay it from ❔ → **Step-by-step walkthrough**.
+
+
 ## 1. Start
 Enter the activation code the first time. On **My projects**, tap the yellow **New project** button, name it and pick a frame: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. The **VI/EN** button switches language.
 
@@ -22,11 +26,11 @@ Tap the small square between two clips (or the **Transition** button to apply to
 
 
 ## 6. Music
-Tap **♪ Add music**. **Built-in**: 6 copyright-free tracks composed by the app, matched to your video length (tap ▶ to preview). **From device**: pick a file from the Files app. **Free sources**: sites with legal free music. Music from your device is placed at the white line. Tap the music to change volume, fades or split it. Drag a selected music clip to move it.
+Tap **♪ Add music**. **Built-in**: 13 genres of copyright-free instrumental music composed by the app; choose **Match video**, 1, 3 or **5 minutes** (tap ▶ to preview). **From device**: pick a file from the Files app. **Free sources**: sites with legal free music. Music from your device is placed at the white line. Tap the music to change volume, fades or split it. Drag a selected music clip to move it.
 
 
 ## 7. Vietnamese text
-Tap **T Add text** and type. Tabs: **Font** (10 fonts with full Vietnamese accents + import your own .ttf/.otf), **Color**, **Style**, **Animation**, **Position**. Drag text right on the preview to move it.
+Tap **T Add text** and type. Tabs: **Font** (about 100 Vietnamese-ready fonts in Sans, Serif, Handwriting, Display groups with search; import your own .ttf/.otf), **Color**, **Style**, **Animation**, **Position**. Drag text right on the preview to move it.
 
 
 ## 8. Filters & adjust
@@ -34,7 +38,7 @@ With **no clip selected**, Filter/Adjust apply to the **whole video**; with a cl
 
 
 ## Effects & seasons
-Tap **Effects**. The **Seasonal** tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus **occasion titles**: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion (about 30 effects with animated previews). Choose **From the white line** or **Whole video**. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.
+Tap **Effects**. The **Seasonal** tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus **occasion titles**: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion, Frames (52 effects with animated previews). Occasions: New Year, Lunar New Year, Christmas, Valentine, Women's Day, Children's Day, Mid-Autumn, Teachers' Day, Birthday, Wedding, 4 seasons. Choose **From the white line** or **Whole video**. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.
 
 
 ## 9. Overlay

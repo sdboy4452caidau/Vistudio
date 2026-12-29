@@ -1,6 +1,10 @@
 # Hướng dẫn MinhDucStudio
 
 
+## Cách nhanh nhất: Tạo video tự động
+Ở màn hình **Dự án của tôi**, bấm nút cam **Tạo video tự động**. Chọn kiểu video (Kỷ niệm, Du lịch, Vlog, Sôi động, Điện ảnh, Tình yêu, Gia đình, Sinh nhật, Đám cưới, Tết, Năm mới, Giáng sinh), chọn khung hình, gõ tên nếu muốn, rồi chọn ảnh/video. App tự thêm chuyển cảnh, bộ lọc, hiệu ứng, chữ và nhạc nền. Bấm ▶ để xem, bấm **XUẤT** để lưu. Lần đầu mở, app hướng dẫn từng bước; muốn xem lại thì bấm ❔ rồi **Xem hướng dẫn từng bước**.
+
+
 ## 1. Bắt đầu
 Nhập mã kích hoạt ở lần đầu. Ở màn hình **Dự án của tôi**, bấm nút vàng **Tạo dự án mới**, đặt tên và chọn khung: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. Nút **VI/EN** ở góc trên để đổi ngôn ngữ.
 
@@ -22,11 +26,11 @@ Chạm ô nhỏ giữa hai clip (hoặc nút **Chuyển cảnh** để áp dụn
 
 
 ## 6. Nhạc
-Chạm **♪ Thêm nhạc**. Thẻ **Nhạc có sẵn**: 6 bản nhạc nền do app tự sáng tác, miễn phí bản quyền, tự khớp độ dài video (bấm ▶ để nghe thử). Thẻ **Từ máy**: chọn file nhạc trong app Tệp. Thẻ **Nguồn miễn phí**: các trang tải nhạc hợp pháp. Nhạc từ máy chèn tại vạch trắng. Chạm vào nhạc để chỉnh âm lượng, nhỏ dần vào/ra, cắt. Kéo nhạc đang chọn để dời vị trí.
+Chạm **♪ Thêm nhạc**. Thẻ **Nhạc có sẵn**: 13 thể loại nhạc không lời do app tự sáng tác, miễn phí bản quyền; chọn độ dài **Theo video**, 1, 3 hoặc **5 phút** (bấm ▶ để nghe thử). Thẻ **Từ máy**: chọn file nhạc trong app Tệp. Thẻ **Nguồn miễn phí**: các trang tải nhạc hợp pháp. Nhạc từ máy chèn tại vạch trắng. Chạm vào nhạc để chỉnh âm lượng, nhỏ dần vào/ra, cắt. Kéo nhạc đang chọn để dời vị trí.
 
 
 ## 7. Chữ tiếng Việt
-Chạm **T Thêm chữ**, gõ nội dung. Các thẻ: **Phông chữ** (10 phông có dấu đầy đủ + nhập font riêng .ttf/.otf), **Màu**, **Kiểu**, **Hiệu ứng**, **Vị trí**. Kéo chữ trực tiếp trên khung hình để di chuyển.
+Chạm **T Thêm chữ**, gõ nội dung. Các thẻ: **Phông chữ** (khoảng 100 phông có dấu tiếng Việt, chia nhóm Không chân, Có chân, Viết tay, Trang trí, có ô tìm kiếm; nhập thêm font riêng .ttf/.otf), **Màu**, **Kiểu**, **Hiệu ứng**, **Vị trí**. Kéo chữ trực tiếp trên khung hình để di chuyển.
 
 
 ## 8. Bộ lọc & điều chỉnh
@@ -34,7 +38,7 @@ Khi **không chọn clip**, Bộ lọc/Điều chỉnh áp dụng cho **toàn b�
 
 
 ## Hiệu ứng & theo mùa
-Bấm **Hiệu ứng**. Thẻ **Theo mùa** tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm **chữ theo dịp**: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động (khoảng 30 hiệu ứng, có hình động xem trước). Chọn **Từ vạch trắng** hoặc **Toàn bộ video**. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.
+Bấm **Hiệu ứng**. Thẻ **Theo mùa** tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm **chữ theo dịp**: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động, Khung (52 hiệu ứng, có hình động xem trước). Dịp có sẵn: Năm mới, Tết, Giáng sinh, Valentine, 8/3, 20/10, 1/6, Trung thu, 20/11, Sinh nhật, Đám cưới, 4 mùa. Chọn **Từ vạch trắng** hoặc **Toàn bộ video**. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.
 
 
 ## 9. Lồng hình
