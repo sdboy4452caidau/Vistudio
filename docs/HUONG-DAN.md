@@ -68,7 +68,7 @@ Nút **Media** mở thư viện, tự chia nhóm Video, Ảnh, Nhạc, Font, Ch�
 
 ## 11. Tạm dừng & làm tiếp
 
-Mọi thay đổi **tự lưu**. Bấm ✕ để về trang chủ; chạm dự án ở dải dự án (hoặc thẻ **Của tôi**) để làm tiếp đúng chỗ cũ. Ô **BÌA** bên trái dải ảnh chọn ảnh bìa; nút **Âm thanh** bật/tắt tiếng gốc của video. Bấm ⋯ trên dự án để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc xoá.
+Mọi thay đổi **tự lưu**. Bấm ✕ để về trang chủ; chạm dự án ở dải dự án (hoặc thẻ **Của tôi**) để làm tiếp đúng chỗ cũ. Ô **BÌA** bên trái dải ảnh chọn ảnh bìa; nút **Âm thanh** bật/tắt tiếng gốc của video. Bấm ⋯ (hoặc giữ ngón tay lên dự án) để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc **Xoá dự án**. Muốn xoá nhiều dự án: vào thẻ **Của tôi**, bấm **Chọn để xoá**, chạm các dự án (hoặc **Chọn tất cả**), rồi bấm **Xoá** màu đỏ. Ảnh AI vừa tạo: bấm 🗑 dưới từng ảnh hoặc **Xoá tất cả ảnh AI đã tạo**.
 
 
 ## 12. Xuất video

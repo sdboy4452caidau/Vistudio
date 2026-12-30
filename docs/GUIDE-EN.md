@@ -68,7 +68,7 @@ Tap **AI photo** (purple tile on the home screen or in the toolbar). Pick a port
 
 ## 11. Pause & resume
 
-Everything **autosaves**. Tap ✕ to go home; tap a project in the strip (or the **Mine** tab) to continue where you left off. The **COVER** tile left of the filmstrip sets the cover; **Sound** turns the video's original sound on/off. Tap ⋯ on a project to rename, mark finished, duplicate, back up or delete.
+Everything **autosaves**. Tap ✕ to go home; tap a project in the strip (or the **Mine** tab) to continue where you left off. The **COVER** tile left of the filmstrip sets the cover; **Sound** turns the video's original sound on/off. Tap ⋯ (or press and hold a project) to rename, mark finished, duplicate, back up or **Delete project**. To delete several: open the **Mine** tab, tap **Select to delete**, tap the projects (or **Select all**), then the red **Delete**. AI images you just created: tap 🗑 under an image or **Delete all created AI images**.
 
 
 ## 12. Export
