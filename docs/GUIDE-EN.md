@@ -53,7 +53,7 @@ Tap **Effects**. The **Seasonal** tab suggests effects for today’s date (New Y
 
 ## AI art portrait (“elegant animal” trend)
 
-Tap **AI photo** (purple tile on the home screen or in the toolbar). Pick a portrait, a style (Sika deer, White horse, Lunar New Year goat, Peacock, Crane & áo dài, Swan, Snow leopard, Lion, Tiger, Red fox, Snowy owl, Persian cat, Golden retriever, Christmas reindeer, Flamingo, White rabbit), add an idea if you like, choose how many images and the frame, then tap **Create AI image**. The AI keeps the face and creates a new studio portrait with the animal. Tap **＋** to add it to the video, the save icon to keep it, or **Make a video from AI images**. The first time, paste a free **Gemini API key** from aistudio.google.com/apikey under **AI settings**; the key stays on this device. Photos are sent to Google to create the new image.
+Tap **AI photo** (purple tile on the home screen or in the toolbar). Pick a portrait, a style (Sika deer, White horse, Lunar New Year goat, Peacock, Crane & áo dài, Swan, Snow leopard, Lion, Tiger, Red fox, Snowy owl, Persian cat, Golden retriever, Christmas reindeer, Flamingo, White rabbit), add an idea if you like, choose how many images and the frame, then tap **Create AI image**. The AI keeps the face and creates a new studio portrait with the animal. Tap **＋** to add it to the video, the save icon to keep it, or **Make a video from AI images**. The first time, paste a **Gemini API key** from aistudio.google.com/apikey under **AI settings**; the key stays on this device. Image creation through the API needs billing turned on for the project in Google AI Studio, because the free tier has no image quota. Photos are sent to Google to create the new image.
 
 
 ## 9. Overlay
