@@ -51,6 +51,11 @@ With **no clip selected**, Filter/Adjust apply to the **whole video**; with a cl
 Tap **Effects**. The **Seasonal** tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus **occasion titles**: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion, Frames (about 100 effects with animated previews; a **NEW** tag marks new ones). Occasions: New Year, Lunar New Year, Christmas, Valentine, Women's Day, Children's Day, Mid-Autumn, Teachers' Day, Birthday, Wedding, 4 seasons. Choose **From the white line** or **Whole video**. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.
 
 
+## AI art portrait (“elegant animal” trend)
+
+Tap **AI photo** (purple tile on the home screen or in the toolbar). Pick a portrait, a style (Sika deer, White horse, Lunar New Year goat, Peacock, Crane & áo dài, Swan, Snow leopard, Lion, Tiger, Red fox, Snowy owl, Persian cat, Golden retriever, Christmas reindeer, Flamingo, White rabbit), add an idea if you like, choose how many images and the frame, then tap **Create AI image**. The AI keeps the face and creates a new studio portrait with the animal. Tap **＋** to add it to the video, the save icon to keep it, or **Make a video from AI images**. The first time, paste a free **Gemini API key** from aistudio.google.com/apikey under **AI settings**; the key stays on this device. Photos are sent to Google to create the new image.
+
+
 ## 9. Overlay
 
 **Overlay** puts a small video/photo on top of the main video (logo, picture-in-picture). Drag it on the preview to move.

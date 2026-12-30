@@ -280,6 +280,12 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
 #pool{position:fixed;left:-10000px;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
 </style>
 <style>
+.htool{position:relative}.htool .newB{right:8px;top:-2px}.htool.ai i{background:linear-gradient(135deg,#a855f7,#ec4899);border:0;color:#fff}
+.aiTop{display:flex;gap:12px;align-items:center}.aiSrc{width:84px;height:84px;border-radius:12px;background:#22262d center/cover;flex:none}
+.aiLib{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.aiLib button{flex:0 0 56px;height:56px;border-radius:10px;background:#22262d center/cover;padding:0;min-height:0;border:0}
+.aiStyles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.aiSt{height:78px;border-radius:14px;border:2px solid transparent;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);min-height:0}
+.aiSt i{font-style:normal;font-size:26px}.aiSt span{font-size:11.5px;font-weight:700;line-height:1.15;text-align:center}.aiSt.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.aiRes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.aiR{background:var(--panel2);border-radius:14px;overflow:hidden}.aiR img{width:100%;display:block}.aiR .row{padding:8px;gap:8px}.aiR .row button{flex:1;display:flex;justify-content:center}
 .newB{position:absolute;right:4px;top:4px;font-style:normal;font-size:9.5px;font-weight:800;background:#ff3b5c;color:#fff;padding:1px 5px;border-radius:6px;letter-spacing:.3px;z-index:1}
 .card .pv{position:relative}
 #home .hb{padding:4px 16px calc(110px + var(--safeB))}
@@ -414,7 +420,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
    Lõi chỉ dùng Web API chuẩn: Canvas 2D, Web Audio,
    MediaRecorder, IndexedDB. Không dùng mã nguồn có bản quyền.
    ========================================================= */
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.4.0';
 const ACT_HASH='15b6f1ce29443d';            // băm của mã kích hoạt (mã gốc không nằm trong mã nguồn)
 const DESK=window.vstudio||null;            // cầu nối Electron (bản desktop)
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Oswald','Lora','Playfair Display','Nunito','Dancing Script','Pacifico','Bangers'];
@@ -427,7 +433,7 @@ function cyrb53(str,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=
 
 /* ------------------------- BIỂU TƯỢNG / ICONS ------------------------- */
 const IC={
- close:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M6 9l6 6 6-6"/>',arrowR:'<path d="M4 12h15M13 6l6 6-6 6"/>',back2:'<path d="M15 5l-7 7 7 7"/>',volOff:'<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/>',camPlus:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3M9.5 9.5v5M7 12h5"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',wand:'<path d="M4 20L15 9"/><path d="M13.5 7.5l3 3"/><path d="M18 3v3M16.5 4.5h3M20 10v2M19 11h2M9 3v2M8 4h2"/>',chev:'<path d="M6 9l6 6 6-6"/>',arrowR:'<path d="M4 12h15M13 6l6 6-6 6"/>',back2:'<path d="M15 5l-7 7 7 7"/>',volOff:'<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/>',camPlus:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3M9.5 9.5v5M7 12h5"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
  play:'<path d="M7 4.5v15l13-7.5z"/>',pause:'<rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/>',
  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
  full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -690,7 +696,7 @@ async function imageToJpeg(f){let src=null,w=0,h=0;
  if(!src&&window.createImageBitmap){try{const bm=await createImageBitmap(f);src=bm;w=bm.width;h=bm.height}catch(_){}}
  if(!src||!w)return null;const k=Math.min(1,2560/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(!blob)return null;return{blob,meta:{w:c.width,h:c.height,duration:4,thumb:thumbOf(c,c.width,c.height)}}}
-async function onFiles(files){if(importMode==='qc'){importMode='auto';return quickBuild(files)}if(importMode==='newp'){importMode='auto';return newFromFiles(files)}const added=await importFiles(files);if(!added.length)return;const mode=importMode;importMode='auto';
+async function onFiles(files){if(importMode==='qc'){importMode='auto';return quickBuild(files)}if(importMode==='newp'){importMode='auto';return newFromFiles(files)}if(importMode==='ai'){importMode='auto';return aiSetSrc(files[0])}const added=await importFiles(files);if(!added.length)return;const mode=importMode;importMode='auto';
  if(mode==='library'){scheduleSave();if(SH.build)SH.refresh();return}
  if(mode==='overlay'){const v=added.find(m=>m.type==='video'||m.type==='image');if(v)addOverlay(v.id);closeSheet();return}
  if(mode==='font'){const f=added.find(m=>m.type==='font');if(f)applyFont(f.family);if(SH.build)SH.refresh();return}
@@ -1263,7 +1269,7 @@ function hideHint(){$('#hint').style.display='none'}
 
 /* ------------------------- THANH CÔNG CỤ / TOOLBAR ------------------------- */
 function renderTools(){const bar=$('#tools');bar.innerHTML='';if(!P)return;const c=selClip();const T=(ic,k,fn,cls='')=>bar.appendChild(el('button',{class:'tool '+cls,html:svg(ic)+`<span>${L(k)}</span>`,onclick:fn}));
- if(!c){T('media','t_media',()=>mediaSheet('main'));T('music','t_music',()=>musicSheet());T('text','t_text',addText);T('sparkle','t_fx',()=>effectsSheet());T('overlay','t_overlay',()=>mediaSheet('overlay'));T('filter','t_filter',()=>filterSheet(null));T('adjust','t_adjust',()=>adjustSheet(null));T('trans','t_trans',()=>transSheet(null));T('ratio','t_ratio',ratioSheet);return}
+ if(!c){T('media','t_media',()=>mediaSheet('main'));T('wand','t_ai',aiSheet);T('music','t_music',()=>musicSheet());T('text','t_text',addText);T('sparkle','t_fx',()=>effectsSheet());T('overlay','t_overlay',()=>mediaSheet('overlay'));T('filter','t_filter',()=>filterSheet(null));T('adjust','t_adjust',()=>adjustSheet(null));T('trans','t_trans',()=>transSheet(null));T('ratio','t_ratio',ratioSheet);return}
  T('back','t_back',()=>{RT.sel=null;renderTimeline();renderTools()},'back');T('trash','t_del',deleteSel,'danger pin');
  if(c.kind==='text'){T('edit','t_edit',()=>textSheet('font'));T('font','t_font',()=>textSheet('font'));T('color','t_color',()=>textSheet('color'));T('style','t_style',()=>textSheet('style'));T('anim','t_anim',()=>textSheet('anim'));T('pos','t_pos',()=>textSheet('pos'));T('split','t_split',splitAt);T('copy','t_copy',dupSel);return}
  if(c.kind==='fx'){T('sparkle','t_change',()=>effectsSheet(c));T('adjust','t_intensity',()=>intensitySheet(c));T('split','t_split',splitAt);T('copy','t_copy',dupSel);return}
@@ -1478,6 +1484,7 @@ const GUIDE={vi:`<h2>Hướng dẫn MinhDucStudio</h2>
 <h3>7. Chữ tiếng Việt</h3><p>Chạm <b>T Thêm chữ</b>, gõ nội dung. Các thẻ: <b>Phông chữ</b> (khoảng 100 phông có dấu tiếng Việt, chia nhóm Không chân, Có chân, Viết tay, Trang trí, có ô tìm kiếm; nhập thêm font riêng .ttf/.otf), <b>Màu</b>, <b>Kiểu</b>, <b>Hiệu ứng</b>, <b>Vị trí</b>. Kéo chữ trực tiếp trên khung hình để di chuyển.</p>
 <h3>8. Bộ lọc & điều chỉnh</h3><p>Khi <b>không chọn clip</b>, Bộ lọc/Điều chỉnh áp dụng cho <b>toàn bộ video</b>. Khi chọn một clip, chỉ áp dụng cho clip đó.</p>
 <h3>Hiệu ứng & theo mùa</h3><p>Bấm <b>Hiệu ứng</b>. Thẻ <b>Theo mùa</b> tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm <b>chữ theo dịp</b>: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động, Khung (khoảng 100 hiệu ứng, có hình động xem trước; nhãn <b>MỚI</b> là hiệu ứng vừa thêm). Dịp có sẵn: Năm mới, Tết, Giáng sinh, Valentine, 8/3, 20/10, 1/6, Trung thu, 20/11, Sinh nhật, Đám cưới, 4 mùa. Chọn <b>Từ vạch trắng</b> hoặc <b>Toàn bộ video</b>. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.</p>
+<h3>Ảnh AI nghệ thuật (trend “elegant animal”)</h3><p>Bấm <b>Ảnh AI</b> (ô tím ở trang chủ hoặc trên thanh công cụ). Chọn một ảnh chân dung, chọn phong cách (Hươu sao, Ngựa trắng, Dê Tết 2027, Chim công, Hạc & áo dài, Thiên nga, Báo tuyết, Sư tử, Hổ, Cáo đỏ, Cú tuyết, Mèo Ba Tư, Chó Golden, Tuần lộc Noel, Hồng hạc, Thỏ trắng), gõ thêm ý tưởng nếu muốn, chọn số ảnh và khung, rồi bấm <b>Tạo ảnh AI</b>. AI giữ nguyên khuôn mặt và tạo ảnh studio mới cùng con vật. Bấm <b>＋</b> để thêm ảnh vào video, biểu tượng lưu để lưu vào máy, hoặc <b>Làm video từ ảnh AI</b>. Lần đầu cần dán <b>khoá API Gemini</b> miễn phí lấy tại aistudio.google.com/apikey (mục <b>Cài đặt AI</b>); khoá chỉ lưu trên máy. Ảnh được gửi tới Google để tạo ảnh mới.</p>
 <h3>9. Lồng hình</h3><p>Nút <b>Lồng hình</b> đặt một video/ảnh nhỏ lên trên video chính (logo, khung phụ). Kéo trên khung hình để di chuyển.</p>
 <h3>10. Thư viện & thư mục</h3><p>Nút <b>Media</b> mở thư viện, tự chia nhóm Video, Ảnh, Nhạc, Font, Chưa dùng, Mới nhập. Tạo thư mục riêng, bấm ⋯ trên media để chuyển thư mục hoặc xoá.</p>
 <h3>11. Tạm dừng & làm tiếp</h3><p>Mọi thay đổi <b>tự lưu</b>. Bấm ✕ để về trang chủ; chạm dự án ở dải dự án (hoặc thẻ <b>Của tôi</b>) để làm tiếp đúng chỗ cũ. Ô <b>BÌA</b> bên trái dải ảnh chọn ảnh bìa; nút <b>Âm thanh</b> bật/tắt tiếng gốc của video. Bấm ⋯ trên dự án để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc xoá.</p>
@@ -1494,6 +1501,7 @@ en:`<h2>MinhDucStudio guide</h2>
 <h3>7. Vietnamese text</h3><p>Tap <b>T Add text</b> and type. Tabs: <b>Font</b> (about 100 Vietnamese-ready fonts in Sans, Serif, Handwriting, Display groups with search; import your own .ttf/.otf), <b>Color</b>, <b>Style</b>, <b>Animation</b>, <b>Position</b>. Drag text right on the preview to move it.</p>
 <h3>8. Filters & adjust</h3><p>With <b>no clip selected</b>, Filter/Adjust apply to the <b>whole video</b>; with a clip selected, only to that clip.</p>
 <h3>Effects & seasons</h3><p>Tap <b>Effects</b>. The <b>Seasonal</b> tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus <b>occasion titles</b>: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion, Frames (about 100 effects with animated previews; a <b>NEW</b> tag marks new ones). Occasions: New Year, Lunar New Year, Christmas, Valentine, Women's Day, Children's Day, Mid-Autumn, Teachers' Day, Birthday, Wedding, 4 seasons. Choose <b>From the white line</b> or <b>Whole video</b>. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.</p>
+<h3>AI art portrait (“elegant animal” trend)</h3><p>Tap <b>AI photo</b> (purple tile on the home screen or in the toolbar). Pick a portrait, a style (Sika deer, White horse, Lunar New Year goat, Peacock, Crane & áo dài, Swan, Snow leopard, Lion, Tiger, Red fox, Snowy owl, Persian cat, Golden retriever, Christmas reindeer, Flamingo, White rabbit), add an idea if you like, choose how many images and the frame, then tap <b>Create AI image</b>. The AI keeps the face and creates a new studio portrait with the animal. Tap <b>＋</b> to add it to the video, the save icon to keep it, or <b>Make a video from AI images</b>. The first time, paste a free <b>Gemini API key</b> from aistudio.google.com/apikey under <b>AI settings</b>; the key stays on this device. Photos are sent to Google to create the new image.</p>
 <h3>9. Overlay</h3><p><b>Overlay</b> puts a small video/photo on top of the main video (logo, picture-in-picture). Drag it on the preview to move.</p>
 <h3>10. Library & folders</h3><p><b>Media</b> opens the library, auto-grouped into Video, Photos, Music, Fonts, Unused, Recent. Create folders; tap ⋯ on an item to move or delete it.</p>
 <h3>11. Pause & resume</h3><p>Everything <b>autosaves</b>. Tap ✕ to go home; tap a project in the strip (or the <b>Mine</b> tab) to continue where you left off. The <b>COVER</b> tile left of the filmstrip sets the cover; <b>Sound</b> turns the video's original sound on/off. Tap ⋯ on a project to rename, mark finished, duplicate, back up or delete.</p>
@@ -1518,14 +1526,14 @@ Object.assign(I18N.en,{newProj2:'NEW PROJECT',popTools:'Popular tools',noMore:'N
  res:'Resolution',fpsT:'Frame rate',moreOpt:'More options',frameOpt:'Platform frame',projFrame:'Same as project',slowNote:'4K takes longer; keep the phone charging.',exportGo:'EXPORT',exportKeep:'Keep the screen on until it finishes',
  shareT:'Share with friends',backHome:'BACK TO HOME',manualEdit:'MANUAL EDIT',saveVid:'Save video',saveFiles:'Save to Files',moreApps:'More',pickInSheet:'Pick {A} in the share sheet',pickSave:'Pick "Save Video" in the sheet to save to Photos',dlOpen:'Video downloaded. Post it on {A} in the page that just opened.',exportedOk:'Export finished!',shareHint:'Tap an app to send or post the video. Tap the video to toggle sound.',savedAt:'Saved: ',tapSound:'Tap for sound'});
 
-const HTOOLS=[['auto','sparkle'],['cut','split'],['text','text'],['music','music'],['fx','sparkle'],['trans','trans'],['filter','filter'],['speed','speed'],['ratio','ratio'],['overlay','overlay'],['adjust','adjust'],['guide','help']];
+const HTOOLS=[['auto','sparkle'],['ai','wand'],['cut','split'],['text','text'],['music','music'],['fx','sparkle'],['trans','trans'],['filter','filter'],['speed','speed'],['ratio','ratio'],['overlay','overlay'],['adjust','adjust'],['guide','help']];
 const OCC_TPL={newyear:['newyear','energetic','memories','family'],tet:['tet','family','love','memories'],xmas:['xmas','family','love','memories'],valentine:['love','wedding','memories'],midautumn:['family','memories','love'],spring:['travel','love','memories'],summer:['travel','energetic','vlog'],autumn:['memories','cinematic','love'],winter:['memories','family','cinematic']};
 const OCC_COL={newyear:['#b3121b','#5e0a10','#ffd76a'],tet:['#c1121f','#6a040f','#ffd43b'],xmas:['#1b5e20','#0b2e13','#ffffff'],valentine:['#c2255c','#5c0b2e','#ffe3ef'],midautumn:['#1e2a5a','#0b0f26','#ffd43b'],spring:['#e8590c','#7a2a00','#fff3bf'],summer:['#1971c2','#0b3d6e','#fff3bf'],autumn:['#a1460b','#3d1a04','#ffe8cc'],winter:['#1c3d5a','#0b1620','#e7f5ff']};
 const OCC_FX={newyear:'fireworks',tet:'apricot',xmas:'snow',valentine:'hearts',midautumn:'midautumn',spring:'peach',summer:'sunny',autumn:'leaves',winter:'snow'};
 const OCC_EMO={newyear:'🎆',tet:'🧧',xmas:'🎄',valentine:'💝',midautumn:'🏮',spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️'};
 const HOME={tab:'create',tool:null,raf:0,occ:null};
 function homeTab(t){HOME.tab=t;$('#hbCreate').style.display=t==='create'?'':'none';$('#hbMine').style.display=t==='mine'?'':'none';$('#nCreate').classList.toggle('on',t==='create');$('#nMine').classList.toggle('on',t==='mine');if(t==='create')bannerLoop();}
-function homeTool(k){if(k==='auto')return quickSheet();if(k==='guide'){renderGuide();$('#guideModal').classList.add('show');return}HOME.tool=k;pickFiles('newp','video/*,image/*,.mkv,.avi,.mov,.heic,.3gp,.mts,.m2ts')}
+function homeTool(k){if(k==='auto')return quickSheet();if(k==='ai')return aiSheet();if(k==='guide'){renderGuide();$('#guideModal').classList.add('show');return}HOME.tool=k;pickFiles('newp','video/*,image/*,.mkv,.avi,.mov,.heic,.3gp,.mts,.m2ts')}
 function runHomeTool(k){const c0=mainTrack().clips[0];const sel=()=>{if(c0){RT.sel=c0.id;renderTimeline();renderTools()}};
  ({cut:()=>{sel();toast(L('hintTap'),4000)},text:addText,music:()=>musicSheet(),fx:()=>effectsSheet(),trans:()=>transSheet(null),filter:()=>filterSheet(null),speed:()=>{sel();if(c0)speedSheet(c0)},ratio:ratioSheet,overlay:()=>mediaSheet('overlay'),adjust:()=>adjustSheet(null)}[k]||(()=>{}))()}
 function dateName(d=new Date()){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())}
@@ -1540,7 +1548,7 @@ async function renderStrip(list){const box=$('#pstrip');box.innerHTML='';
   if(p.status==='done')c.appendChild(el('span',{class:'pok',html:svg('check')}));c.onclick=()=>openProject(p.id);box.appendChild(c)});
  if(list.length>8)box.appendChild(el('button',{class:'ptile all',html:svg('folder')+`<span>${L('seeAll')} (${list.length})</span>`,onclick:()=>homeTab('mine')}));
  if(list.length<3)box.appendChild(el('div',{class:'pnone',text:list.length?L('noMore'):L('noProj2')}))}
-function renderHomeTools(){const g=$('#tgrid');const sl=g.scrollLeft;g.innerHTML='';HTOOLS.forEach(([k,ic])=>g.appendChild(el('button',{class:'htool',html:`<i>${svg(ic)}</i><span>${L('ht_'+k)}</span>`,onclick:()=>homeTool(k)})));
+function renderHomeTools(){const g=$('#tgrid');const sl=g.scrollLeft;g.innerHTML='';HTOOLS.forEach(([k,ic])=>g.appendChild(el('button',{class:'htool '+k,html:`<i>${svg(ic)}</i>${k==='ai'?`<em class="newB">${L('newBadge')}</em>`:''}<span>${L('ht_'+k)}</span>`,onclick:()=>homeTool(k)})));
  const dots=$('#tdots');const upd=()=>{const max=g.scrollWidth-g.clientWidth;const f=max>0?g.scrollLeft/max:0;dots.firstChild.style.left=(f*50)+'%'};if(!dots.firstChild)dots.innerHTML='<i></i>';if(!g._b){g._b=1;g.addEventListener('scroll',upd,{passive:true})}g.scrollLeft=sl;upd()}
 function bannerLoop(){cancelAnimationFrame(HOME.raf);const cv2=$('#hBanner');if(!cv2)return;const t0=performance.now();let last=0;
  const step=now=>{if(!$('#home').classList.contains('show')||HOME.tab!=='create')return;HOME.raf=requestAnimationFrame(step);if(now-last<40)return;last=now;drawBanner(cv2,(now-t0)/1000)};HOME.raf=requestAnimationFrame(step)}
@@ -1637,6 +1645,91 @@ async function shareTo(t,n){const r=SHR.r;if(!r)return;
   try{await navigator.share({files:[SHR.file],title:P?P.name:'MinhDucStudio'});return}catch(e){if(e&&e.name==='AbortError')return}}
  await download(r.blob,r.name);if(t.url){window.open(t.url,'_blank','noopener');toast(L('dlOpen').replace('{A}',n),6000)}}
 function ytSheetOver(path){closeShare();ytSheet(path)}
+
+/* ------------------------- ẢNH AI NGHỆ THUẬT / AI PORTRAIT (Gemini "Nano Banana") -------------------------
+   Người dùng dán khoá API Gemini của chính họ (Google AI Studio). Khoá chỉ lưu trên máy này.
+   Ảnh được gửi thẳng từ máy tới Google để tạo ảnh mới, không qua máy chủ nào khác. */
+Object.assign(I18N.vi,{t_ai:'Ảnh AI',ht_ai:'Ảnh AI',aiTitle:'Ảnh AI nghệ thuật',aiPick:'Chọn ảnh chân dung',aiChange:'Đổi ảnh',aiFromLib:'Hoặc chọn ảnh trong dự án',aiStyle:'Chọn phong cách',aiCount:'Số ảnh',aiRatio:'Khung ảnh',aiExtra:'Ý tưởng thêm (không bắt buộc)',aiExtraPh:'VD: váy đỏ, nền vàng kim, cười tươi…',aiGo:'Tạo ảnh AI',aiWorking:'AI đang vẽ ảnh {i}/{n}… (15–60 giây)',
+ aiKey:'Khoá API Gemini',aiKeyNote:'Lấy khoá miễn phí tại aistudio.google.com/apikey (đăng nhập Google → Create API key), rồi dán vào đây. Khoá chỉ lưu trên máy này. Google có thể tính phí theo tài khoản của bạn khi vượt hạn mức miễn phí.',aiKeyGet:'Mở trang lấy khoá',aiKeyNeed:'Hãy dán khoá API Gemini trước',aiModel:'Mẫu AI',aiAdv:'Cài đặt AI',aiPrivacy:'Ảnh của bạn được gửi tới Google Gemini để tạo ảnh mới. Chỉ dùng ảnh của bạn hoặc của người đã đồng ý.',
+ aiResults:'Ảnh đã tạo',aiAdd:'Thêm vào video',aiAddAll:'Thêm tất cả vào video',aiSave:'Lưu ảnh',aiNewVid:'Làm video từ ảnh AI',aiAgain:'Tạo thêm',aiAdded:'Đã thêm ảnh AI vào video',aiFail:'AI chưa tạo được ảnh',aiBlocked:'Google từ chối ảnh này (bộ lọc an toàn). Thử ảnh khác hoặc phong cách khác.',aiBadKey:'Khoá API không đúng hoặc chưa bật Gemini API.',aiQuota:'Hết hạn mức của khoá API. Đợi một lúc hoặc bật thanh toán trong Google AI Studio.',aiNet:'Không kết nối được tới Google. Kiểm tra mạng rồi thử lại.',aiNeedPhoto:'Hãy chọn một ảnh trước',
+ as_deer:'Hươu sao',as_horse:'Ngựa trắng',as_goat:'Dê Tết 2027',as_peacock:'Chim công',as_crane:'Hạc & áo dài',as_swan:'Thiên nga',as_leopard:'Báo tuyết',as_lion:'Sư tử',as_tiger:'Hổ',as_fox:'Cáo đỏ',as_owl:'Cú tuyết',as_cat:'Mèo Ba Tư',as_dog:'Chó Golden',as_reindeer:'Tuần lộc Noel',as_flamingo:'Hồng hạc',as_rabbit:'Thỏ trắng'});
+Object.assign(I18N.en,{t_ai:'AI photo',ht_ai:'AI photo',aiTitle:'AI art portrait',aiPick:'Pick a portrait photo',aiChange:'Change photo',aiFromLib:'Or pick a photo from this project',aiStyle:'Choose a style',aiCount:'Images',aiRatio:'Frame',aiExtra:'Extra idea (optional)',aiExtraPh:'e.g. red gown, gold backdrop, big smile…',aiGo:'Create AI image',aiWorking:'AI is painting image {i}/{n}… (15–60 s)',
+ aiKey:'Gemini API key',aiKeyNote:'Get a free key at aistudio.google.com/apikey (sign in with Google → Create API key) and paste it here. The key stays on this device only. Google may charge your account beyond the free quota.',aiKeyGet:'Open the key page',aiKeyNeed:'Paste your Gemini API key first',aiModel:'AI model',aiAdv:'AI settings',aiPrivacy:'Your photo is sent to Google Gemini to create the new image. Only use photos of yourself or of people who agreed.',
+ aiResults:'Created images',aiAdd:'Add to video',aiAddAll:'Add all to video',aiSave:'Save image',aiNewVid:'Make a video from AI images',aiAgain:'Create more',aiAdded:'AI image added to the video',aiFail:'The AI could not create an image',aiBlocked:'Google declined this photo (safety filter). Try another photo or style.',aiBadKey:'The API key is wrong or the Gemini API is not enabled.',aiQuota:'The API key ran out of quota. Wait a bit or enable billing in Google AI Studio.',aiNet:'Could not reach Google. Check the connection and try again.',aiNeedPhoto:'Pick a photo first',
+ as_deer:'Sika deer',as_horse:'White horse',as_goat:'Lunar New Year goat',as_peacock:'Peacock',as_crane:'Crane & áo dài',as_swan:'Swan',as_leopard:'Snow leopard',as_lion:'Lion',as_tiger:'Tiger',as_fox:'Red fox',as_owl:'Snowy owl',as_cat:'Persian cat',as_dog:'Golden retriever',as_reindeer:'Christmas reindeer',as_flamingo:'Flamingo',as_rabbit:'White rabbit'});
+const OUTFIT=w=>`wearing ${w} (if the person is a man, an equally elegant tailored suit in the same palette)`;
+const AI_STYLES={
+ deer:{e:'🦌',c:['#d8c3a5','#8a6f52'],p:`Seated on cream satin and soft faux fur beside a calm young sika deer with white spots, ${OUTFIT('a champagne-gold couture gown with sheer embroidered sleeves and feather trim')}, warm beige textured canvas backdrop.`},
+ horse:{e:'🐴',c:['#f1ece4','#9b8f80'],p:`Standing close to a majestic white horse with a flowing mane, one hand gently on its neck, ${OUTFIT('an ivory silk gown with a long train')}, soft grey-cream painterly backdrop.`},
+ goat:{e:'🐐',c:['#c1121f','#5e0a10'],p:`Lunar New Year 2027 (Year of the Goat) portrait: seated beside a calm fluffy white goat wearing a small red ribbon, ${OUTFIT('a red and gold silk Vietnamese áo dài with gold embroidery')}, warm red backdrop with yellow apricot blossoms and soft lantern glow.`},
+ peacock:{e:'🦚',c:['#0f766e','#0b2e2a'],p:`Beside a real peacock displaying its iridescent tail feathers, ${OUTFIT('an emerald and teal satin gown with jewel embroidery')}, deep teal velvet backdrop.`},
+ crane:{e:'🕊️',c:['#f8f9fa','#adb5bd'],p:`Standing gracefully next to a red-crowned crane, ${OUTFIT('a flowing white silk Vietnamese áo dài with subtle silver embroidery')}, misty pale backdrop with soft lotus tones.`},
+ swan:{e:'🦢',c:['#e9f2ff','#8aa5c8'],p:`Seated on white tulle beside a white swan, ${OUTFIT('a soft white tulle gown with pearl details')}, dreamy pale blue backdrop.`},
+ leopard:{e:'🐆',c:['#e9ecef','#6c757d'],p:`Seated beside a calm snow leopard lying on white fur, ${OUTFIT('a silver sequined gown with a white faux-fur stole')}, cool silver-grey backdrop.`},
+ lion:{e:'🦁',c:['#e0a526','#6b4200'],p:`Seated regally beside a calm male lion with a golden mane, ${OUTFIT('a gold brocade couture gown')}, warm amber backdrop with golden rim light.`},
+ tiger:{e:'🐅',c:['#b5482a','#3d1408'],p:`Seated beside a calm Bengal tiger lying down, ${OUTFIT('a deep red velvet gown with gold jewelry')}, dark burgundy backdrop.`},
+ fox:{e:'🦊',c:['#c8642b','#4a2410'],p:`Sitting on autumn leaves beside a red fox, ${OUTFIT('a rust-orange chiffon gown')}, warm autumn painterly backdrop.`},
+ owl:{e:'🦉',c:['#343a40','#0b0c0f'],p:`With a snowy owl perched calmly on a gloved hand, ${OUTFIT('a black velvet gown with a white faux-fur collar')}, dark moody winter backdrop with soft falling snow.`},
+ cat:{e:'🐈',c:['#f3d9e0','#a8848e'],p:`Holding a fluffy white Persian cat on the lap, ${OUTFIT('a blush-pink satin gown')}, soft pastel pink backdrop.`},
+ dog:{e:'🐕',c:['#e7c58f','#7a5a2b'],p:`Sitting beside a happy golden retriever, ${OUTFIT('a cream knit and camel coat outfit')}, warm cozy honey-toned backdrop.`},
+ reindeer:{e:'🦌',c:['#1b5e20','#7a0010'],p:`Christmas portrait beside a calm reindeer with a red ribbon on its antlers, ${OUTFIT('a deep red velvet gown with white faux-fur trim')}, dark green backdrop with warm fairy lights and snow.`},
+ flamingo:{e:'🦩',c:['#ffb3c7','#b0506e'],p:`Standing beside two pink flamingos, ${OUTFIT('a coral-pink flowing chiffon gown')}, soft pink and peach backdrop.`},
+ rabbit:{e:'🐇',c:['#fff5f7','#c9b1b9'],p:`Holding a white fluffy rabbit, ${OUTFIT('a white lace gown with tiny floral embroidery')}, soft cream backdrop with blossoms.`}};
+const AI_BASE='Using the person (or people) in the attached photo, create a brand-new photorealistic fine-art studio portrait. Keep every person\'s face, identity, facial features, skin tone, age, body shape and hairstyle exactly as in the photo; do not change ethnicity or make them look like someone else. {S} Soft painterly studio lighting, shallow depth of field, rich fabric texture, high-end editorial look, natural relaxed pose, gentle confident expression. The animal must look real, calm and anatomically correct. No text, no watermark, no border.';
+const AI_MODELS=['gemini-3.1-flash-image','gemini-3-pro-image','gemini-3.1-flash-lite-image','gemini-2.5-flash-image'];
+const AI={src:null,srcUrl:'',style:'deer',n:1,ar:'4:5',extra:'',results:[],busy:false,from:null};
+async function aiPrepImage(blob){const url=URL.createObjectURL(blob);try{const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1536/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const d=c.toDataURL('image/jpeg',.9);return{b64:d.split(',')[1],thumb:d}}finally{URL.revokeObjectURL(url)}}
+async function aiSetSrc(blob){busy(null);if(!blob)return;try{AI.src=await aiPrepImage(blob);AI.srcUrl=AI.src.thumb;if(SH.build)SH.refresh();else aiSheet()}catch(e){toast(L('importFail'),4000)}}
+function aiErr(status,j){const m=(j&&j.error&&(j.error.message||j.error.status))||'';if(status===400&&/API key|API_KEY/i.test(m)||status===401||status===403)return L('aiBadKey');if(status===429)return L('aiQuota');return L('aiFail')+(m?': '+m:'')}
+async function aiCall(prompt){const key=(store.get('vs_aikey','')||'').trim();if(!key)throw new Error(L('aiKeyNeed'));
+ const pref=store.get('vs_aimodel',AI_MODELS[0]);const models=[pref,...AI_MODELS.filter(m=>m!==pref)];
+ const cfgs=[{responseModalities:['IMAGE','TEXT'],responseFormat:{image:{aspectRatio:AI.ar}}},{responseModalities:['IMAGE','TEXT'],imageConfig:{aspectRatio:AI.ar}},{responseModalities:['IMAGE','TEXT']}];
+ let lastErr=L('aiFail');
+ const ci0=store.get('vs_aicfg',0);const order=[ci0,...[0,1,2].filter(x=>x!==ci0)];
+ for(const model of models)for(const ver of['v1beta','v1'])for(const ci of order){const cfg=cfgs[ci];let res,j;
+  try{res=await fetch(`https://generativelanguage.googleapis.com/${ver}/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:AI.src.b64}}]}],generationConfig:cfg})})}catch(e){throw new Error(L('aiNet'))}
+  try{j=await res.json()}catch(_){j=null}
+  if(res.status===404)break; // mẫu không có ở phiên bản API này → thử tiếp
+  if(res.status===400&&j&&j.error&&/responseFormat|imageConfig|Unknown name|Invalid JSON payload|aspect/i.test(j.error.message||''))continue; // cấu hình chưa hỗ trợ → thử cấu hình đơn giản hơn
+  if(!res.ok){lastErr=aiErr(res.status,j);if(res.status===401||res.status===403||res.status===429||/API key/i.test((j&&j.error&&j.error.message)||''))throw new Error(lastErr);break}
+  const cand=j&&j.candidates&&j.candidates[0];const parts=(cand&&cand.content&&cand.content.parts)||[];const img=parts.filter(p=>!p.thought).map(p=>p.inlineData||p.inline_data).find(x=>x&&x.data);
+  if(img){store.set('vs_aimodel',model);store.set('vs_aicfg',ci);const bin=atob(img.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:img.mimeType||img.mime_type||'image/png'})}
+  const why=(cand&&cand.finishReason)||(j&&j.promptFeedback&&j.promptFeedback.blockReason)||'';if(/SAFETY|PROHIBITED|BLOCK|IMAGE_OTHER|RECITATION/i.test(why))throw new Error(L('aiBlocked'));
+  const txt=parts.map(p=>p.text).filter(Boolean).join(' ');throw new Error(L('aiFail')+(txt?': '+txt.slice(0,200):''))}
+ throw new Error(lastErr)}
+async function aiGenerate(){if(AI.busy)return;if(!AI.src){toast(L('aiNeedPhoto'));return}if(!(store.get('vs_aikey','')||'').trim()){toast(L('aiKeyNeed'),4000);return}
+ const st=AI_STYLES[AI.style];const prompt=AI_BASE.replace('{S}',st.p)+(AI.extra.trim()?' Additional request from the user: '+AI.extra.trim():'')+` Output aspect ratio ${AI.ar}.`;AI.busy=true;
+ try{for(let i=1;i<=AI.n;i++){busy(L('aiWorking').replace('{i}',i).replace('{n}',AI.n));const blob=await aiCall(prompt+(i>1?` Variation ${i}: a slightly different pose and camera angle.`:''));AI.results.unshift({blob,url:URL.createObjectURL(blob),style:AI.style});if(SH.build)SH.refresh()}}
+ catch(e){toast(e.message||L('aiFail'),7000)}finally{AI.busy=false;busy(null);if(SH.build)SH.refresh()}}
+async function aiAddToVideo(items){const files=items.map((r,i)=>new File([r.blob],`AI_${L('as_'+r.style).replace(/[^\p{L}\p{N}]+/gu,'_')}_${Date.now()}_${i}.png`,{type:r.blob.type||'image/png'}));closeSheet();
+ if(!P||$('#home').classList.contains('show')){busy(L('busyImport')+'…');await createProject('AI '+dateName(),AI.ar==='16:9'?'16:9':AI.ar==='1:1'?'1:1':AI.ar==='4:5'?'4:5':'9:16')}
+ const added=(await importFiles(files)).filter(m=>m.type==='image');busy(null);if(!added.length)return;snapshot();added.forEach(m=>addMain(m.id,false));RT.needScroll=true;changed();toast(L('aiAdded'))}
+function aiSave(r){const f=new File([r.blob],`MinhDucStudio_AI_${Date.now()}.png`,{type:r.blob.type||'image/png'});if(canShareFiles(f)){navigator.share({files:[f]}).catch(e=>{if(!e||e.name!=='AbortError')download(r.blob,f.name)});return}download(r.blob,f.name)}
+function aiSheet(){openSheet(L('aiTitle'),b=>{
+ // 1. ảnh gốc
+ const top=el('div',{class:'aiTop'});if(AI.srcUrl)top.appendChild(el('div',{class:'aiSrc',style:`background-image:url(${AI.srcUrl})`}));
+ top.appendChild(el('button',{class:AI.srcUrl?'':'pri big',style:'flex:1',html:svg('media')+' '+L(AI.srcUrl?'aiChange':'aiPick'),onclick:()=>pickFiles('ai','image/*')}));b.appendChild(top);
+ const imgs=P&&!$('#home').classList.contains('show')?P.media.filter(m=>m.type==='image'&&m.thumb):[];
+ if(imgs.length){b.appendChild(el('span',{class:'lbl',text:L('aiFromLib')}));const r=el('div',{class:'aiLib'});imgs.slice(0,20).forEach(m=>r.appendChild(el('button',{style:`background-image:url(${m.thumb})`,onclick:async()=>{busy('…');aiSetSrc(await getBlob(m.id))}})));b.appendChild(r)}
+ // 2. phong cách
+ b.appendChild(el('span',{class:'lbl',text:L('aiStyle')}));const g=el('div',{class:'aiStyles'});
+ Object.entries(AI_STYLES).forEach(([k,s])=>g.appendChild(el('button',{class:'aiSt'+(AI.style===k?' on':''),style:`background:linear-gradient(150deg,${s.c[0]},${s.c[1]})`,onclick:()=>{AI.style=k;SH.refresh()}},[el('i',{text:s.e}),el('span',{text:L('as_'+k)})])));b.appendChild(g);
+ b.appendChild(el('span',{class:'lbl',text:L('aiExtra')}));const ex=el('input',{type:'text',placeholder:L('aiExtraPh')});ex.value=AI.extra;ex.oninput=()=>AI.extra=ex.value;b.appendChild(ex);
+ const row=el('div',{class:'row',style:'gap:14px;margin-top:6px'});const half=(lbl,node)=>el('div',{style:'flex:1;min-width:0'},[el('span',{class:'lbl',text:lbl}),node]);
+ const aiSeg=(o,cur,on)=>{const d=el('div',{class:'seg'});o.forEach(([v,t])=>d.appendChild(el('button',{class:v===cur?'on':'',text:t,onclick:()=>{on(v);SH.refresh()}})));return d};row.appendChild(half(L('aiCount'),aiSeg([[1,'1'],[2,'2'],[4,'4']],AI.n,v=>{AI.n=v})));row.appendChild(half(L('aiRatio'),aiSeg([['4:5','4:5'],['9:16','9:16'],['1:1','1:1'],['16:9','16:9']],AI.ar,v=>{AI.ar=v})));b.appendChild(row);
+ // khoá API
+ const key=store.get('vs_aikey','');const det=el('details',{class:'exMore'},[el('summary',{text:L('aiAdv')+(key?' ✓':'')})]);det.open=!key;
+ const ki=el('input',{type:'password',placeholder:'AIza…',autocomplete:'off'});ki.value=key;ki.onchange=()=>{store.set('vs_aikey',ki.value.trim());};det.appendChild(el('span',{class:'lbl',text:L('aiKey')}));det.appendChild(ki);
+ det.appendChild(el('p',{class:'note',style:'text-align:left',text:L('aiKeyNote')}));det.appendChild(el('a',{class:'big lnk',href:'https://aistudio.google.com/apikey',target:'_blank',rel:'noopener',style:'display:flex;align-items:center;justify-content:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px',html:svg('ext')+' '+L('aiKeyGet')}));
+ det.appendChild(el('span',{class:'lbl',text:L('aiModel')}));const ms=el('select');AI_MODELS.forEach(m=>{const o=el('option',{text:m});o.value=m;ms.appendChild(o)});ms.value=store.get('vs_aimodel',AI_MODELS[0]);ms.onchange=()=>store.set('vs_aimodel',ms.value);det.appendChild(ms);b.appendChild(det);
+ b.appendChild(el('button',{class:'exGo',style:'letter-spacing:1px',html:`<span>✨ ${L('aiGo')}</span>`,onclick:()=>{store.set('vs_aikey',ki.value.trim());aiGenerate()}}));
+ b.appendChild(el('p',{class:'note',text:L('aiPrivacy')}));
+ // kết quả
+ if(AI.results.length){b.appendChild(el('span',{class:'lbl',text:L('aiResults')}));const rg=el('div',{class:'aiRes'});
+  AI.results.forEach(r=>rg.appendChild(el('div',{class:'aiR'},[el('img',{src:r.url,alt:''}),el('div',{class:'row'},[el('button',{class:'pri',html:svg('plus'),title:L('aiAdd'),'aria-label':L('aiAdd'),onclick:()=>aiAddToVideo([r])}),el('button',{html:svg('save'),title:L('aiSave'),'aria-label':L('aiSave'),onclick:()=>aiSave(r)})])])));b.appendChild(rg);
+  b.appendChild(el('button',{class:'pri big',html:svg('film')+' '+L(P&&!$('#home').classList.contains('show')?'aiAddAll':'aiNewVid'),onclick:()=>aiAddToVideo(AI.results.slice().reverse())}))}
+},{tall:true})}
 
 /* ------------------------- KHỞI ĐỘNG / BOOT ------------------------- */
 function renderAll(){renderTimeline();renderTools()}

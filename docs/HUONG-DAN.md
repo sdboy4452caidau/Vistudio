@@ -51,6 +51,11 @@ Khi **không chọn clip**, Bộ lọc/Điều chỉnh áp dụng cho **toàn b�
 Bấm **Hiệu ứng**. Thẻ **Theo mùa** tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm **chữ theo dịp**: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động, Khung (khoảng 100 hiệu ứng, có hình động xem trước; nhãn **MỚI** là hiệu ứng vừa thêm). Dịp có sẵn: Năm mới, Tết, Giáng sinh, Valentine, 8/3, 20/10, 1/6, Trung thu, 20/11, Sinh nhật, Đám cưới, 4 mùa. Chọn **Từ vạch trắng** hoặc **Toàn bộ video**. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.
 
 
+## Ảnh AI nghệ thuật (trend “elegant animal”)
+
+Bấm **Ảnh AI** (ô tím ở trang chủ hoặc trên thanh công cụ). Chọn một ảnh chân dung, chọn phong cách (Hươu sao, Ngựa trắng, Dê Tết 2027, Chim công, Hạc & áo dài, Thiên nga, Báo tuyết, Sư tử, Hổ, Cáo đỏ, Cú tuyết, Mèo Ba Tư, Chó Golden, Tuần lộc Noel, Hồng hạc, Thỏ trắng), gõ thêm ý tưởng nếu muốn, chọn số ảnh và khung, rồi bấm **Tạo ảnh AI**. AI giữ nguyên khuôn mặt và tạo ảnh studio mới cùng con vật. Bấm **＋** để thêm ảnh vào video, biểu tượng lưu để lưu vào máy, hoặc **Làm video từ ảnh AI**. Lần đầu cần dán **khoá API Gemini** miễn phí lấy tại aistudio.google.com/apikey (mục **Cài đặt AI**); khoá chỉ lưu trên máy. Ảnh được gửi tới Google để tạo ảnh mới.
+
+
 ## 9. Lồng hình
 
 Nút **Lồng hình** đặt một video/ảnh nhỏ lên trên video chính (logo, khung phụ). Kéo trên khung hình để di chuyển.
