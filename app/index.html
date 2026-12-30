@@ -279,16 +279,109 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
 #dragTip{position:fixed;z-index:80;transform:translate(-50%,0);background:var(--acc);color:var(--ink);font-weight:800;font-size:15px;padding:5px 10px;border-radius:10px;display:none;pointer-events:none;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #pool{position:fixed;left:-10000px;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
 </style>
+<style>
+#home .hb{padding:4px 16px calc(110px + var(--safeB))}
+.bigNew{width:100%;height:150px;border-radius:20px;border:0;background:radial-gradient(120% 140% at 15% 10%,#ffb02e 0,#f59a0c 45%,#ef6a12 100%);color:#1a1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 28px rgba(239,106,18,.25)}
+.bigNew i{width:50px;height:50px;border-radius:14px;background:#111;display:flex;align-items:center;justify-content:center}
+.bigNew i svg{width:30px;height:30px;stroke:#ffb02e;stroke-width:3}
+.bigNew b{font-size:23px;font-weight:800;letter-spacing:.5px}
+.bigNew:active{transform:scale(.985)}
+.pstrip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:16px -16px 0;padding:0 16px}
+.pstrip::-webkit-scrollbar{display:none}
+.ptile{flex:0 0 88px;height:88px;border-radius:14px;background:#22262d center/cover;position:relative;cursor:pointer;overflow:hidden;border:0;padding:0}
+.ptile .pd{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:11px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptile .pm{position:absolute;right:3px;top:3px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(0,0,0,.55);font-size:14px;line-height:1}
+.ptile .pok{position:absolute;left:5px;top:5px;width:20px;height:20px;border-radius:50%;background:var(--ok);display:flex;align-items:center;justify-content:center}.ptile .pok svg{width:13px;height:13px;stroke:#04210f;stroke-width:3}
+.ptile.all{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#1b1f25;color:var(--mute);font-size:12px}
+.pnone{flex:1 0 200px;height:84px;border:2px dashed #2f343d;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px}
+.hsec2{font-size:20px;font-weight:800;margin:24px 0 12px}
+.tgrid{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:25%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 -8px;row-gap:10px}
+.tgrid::-webkit-scrollbar{display:none}
+.htool{scroll-snap-align:start;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px;color:#c5cad2}
+.htool i{width:60px;height:60px;border-radius:16px;background:#1c1f25;border:1px solid #2a2f37;display:flex;align-items:center;justify-content:center}
+.htool i svg{width:28px;height:28px}
+.htool span{font-size:12.5px;font-weight:600;text-align:center;line-height:1.2}
+.htool:first-child i{background:linear-gradient(135deg,#ffcc4d,#ff8a3d);border:0;color:#1a1000}
+.tdots{position:relative;width:96px;height:3px;border-radius:2px;background:#353b45;margin:12px auto 0}
+.tdots i{position:absolute;top:0;left:0;width:50%;height:3px;border-radius:2px;background:#fff;transition:left .1s}
+.banner{display:block;width:100%;aspect-ratio:1100/200;border-radius:14px;margin-top:22px;cursor:pointer}
+.hrowT{display:flex;align-items:center;justify-content:space-between;font-size:20px;margin:24px 0 10px}
+.trow{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.trow::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 120px;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--text)}
+.tcard canvas{width:120px;height:165px;border-radius:12px;display:block}
+.tcard span{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hnav{position:absolute;left:50%;bottom:calc(14px + var(--safeB));transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:40px;background:rgba(28,31,37,.92);border:1px solid #30353e;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:2}
+.hnav button{width:116px;height:58px;border-radius:30px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:#e9ecf1;min-height:0;padding:0}
+.hnav button svg{width:24px;height:24px}
+.hnav button.on{background:#2a2e36;color:#ffb02e}
+.coverB{position:absolute;top:0;width:66px;height:66px;border-radius:6px;border:0;padding:0;min-height:0;background:#2a2f37 center/cover;overflow:hidden;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 3px #000}
+.coverB::after{content:"✎";position:absolute;right:3px;bottom:2px;font-size:11px;background:rgba(0,0,0,.55);border-radius:6px;padding:0 4px}
+.sndB{position:absolute;top:0;width:66px;height:66px;border:0;background:none;padding:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e9ecf1;font-size:11px;font-weight:600;white-space:nowrap}
+.sndB svg{width:26px;height:26px}.sndB.off{color:var(--danger)}
+.covPrev{width:120px;height:120px;margin:0 auto 10px;border-radius:12px;background:#22262d center/contain no-repeat}
+.exL{color:var(--mute);font-weight:700;font-size:16px;margin:8px 0 10px}
+.resDD{background:#262a31;border-radius:14px;overflow:hidden}
+.resRow{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:0;padding:16px 18px;min-height:56px;text-align:left}
+.resRow b{flex:1;font-size:18px}.resRow small{color:var(--mute);font-size:15px}
+.resRow+.resRow{border-top:1px solid #30353e}
+.resRow .chev svg{width:20px;height:20px;transition:transform .2s}.resDD.open .chev svg{transform:rotate(180deg)}
+.resDD.open .cur{background:#2e333b}
+.fpsR{margin-top:2px}
+.fpsL{display:flex;justify-content:space-between;font-size:14px;color:#6b727d;font-weight:700;padding:0 2px}.fpsL .on{color:#fff}
+.exMore{margin-top:16px;background:var(--panel2);border-radius:14px;padding:4px 12px 10px}
+.exMore summary{padding:10px 0;color:var(--mute);font-weight:700;cursor:pointer}
+.exGo{width:100%;margin-top:18px;height:58px;border:0;border-radius:12px;background:#f5a524;color:#1a1000;font-size:19px;font-weight:800;letter-spacing:3px;display:flex;align-items:center;justify-content:center;position:relative}
+.exGo svg{position:absolute;right:22px;width:26px;height:26px;stroke-width:2.6}
+.exPct{text-align:center;font-size:34px;font-weight:800;color:var(--acc);margin-top:14px;font-variant-numeric:tabular-nums}
+#share{position:fixed;inset:0;z-index:70;background:#0b0b0d;display:none;flex-direction:column;padding-top:var(--safeT)}
+#share.show{display:flex}
+.shTop{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;flex:none}
+.shTop button{background:none;border:0;min-height:44px}
+#shBack svg{width:28px;height:28px}
+#shEdit{color:#f5a524;font-weight:800;letter-spacing:1.5px;font-size:16px}
+.shV{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 20px;position:relative}
+#shVid{max-width:100%;max-height:100%;border-radius:4px;background:#000}
+.shV .vb{position:absolute;bottom:14px;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:10px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.shV .vb svg{width:22px;height:22px}
+#shFull{right:30px}#shSnd{left:30px}
+#shMsg{text-align:center;color:var(--mute);font-size:13px;padding:8px 20px 0;flex:none;min-height:20px;word-break:break-all}
+#share h3{text-align:center;margin:10px 0 14px;font-size:19px;flex:none}
+#shRow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:0 16px;flex:none}
+#shRow::-webkit-scrollbar{display:none}
+.stile{flex:0 0 78px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;color:#c8ccd3;font-size:12.5px;min-height:0}
+.stile i{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.stile svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.stile span{white-space:nowrap}
+.stile:active i{transform:scale(.93)}
+#shHome{margin:20px 16px calc(14px + var(--safeB));height:56px;border-radius:12px;background:#1b1d22;border:0;font-weight:800;letter-spacing:2px;font-size:17px;flex:none}
+</style>
 <section id="home">
  <div class="hh"><h1>MinhDuc<b>Studio</b></h1><button class="rb" id="hLang">VI</button><button class="rb" id="hHelp" aria-label="guide"></button></div>
- <div class="hb">
-  <button class="newp qc" id="hQuick"></button>
-  <button class="newp" id="hNew" style="margin-top:10px;background:var(--panel2);color:var(--text);border:1px solid var(--line)"></button>
-  <div class="hsec" data-i18n="myProjects"></div>
-  <div class="plist" id="plist"></div>
-  <div class="row" style="margin-top:22px"><button id="hRestore"></button></div>
+ <div class="hb" id="hbCreate">
+  <button class="bigNew" id="hNew"></button>
+  <div class="pstrip" id="pstrip"></div>
+  <div class="hsec2" data-i18n="popTools"></div>
+  <div class="tgrid" id="tgrid"></div><div class="tdots" id="tdots"></div>
+  <canvas class="banner" id="hBanner" width="1100" height="200"></canvas>
+  <div id="tplRows"></div>
   <p class="note" id="hVer"></p>
  </div>
+ <div class="hb" id="hbMine" style="display:none">
+  <div class="hsec2" data-i18n="myProjects"></div>
+  <div class="plist" id="plist"></div>
+  <div class="row" style="margin-top:22px"><button id="hRestore"></button></div>
+  <p class="note" id="hVer2"></p>
+ </div>
+ <nav class="hnav"><button id="nCreate" class="on"></button><button id="nMine"></button></nav>
+</section>
+<section id="share">
+ <div class="shTop"><button id="shBack" aria-label="back"></button><button id="shEdit"></button></div>
+ <div class="shV"><video id="shVid" playsinline loop muted autoplay></video><button class="vb" id="shSnd" aria-label="sound"></button><button class="vb" id="shFull" aria-label="fullscreen"></button></div>
+ <div id="shMsg"></div>
+ <h3 data-i18n="shareT"></h3>
+ <div id="shRow"></div>
+ <button id="shHome"></button>
 </section>
 
 <div class="modal" id="actModal"><div class="dlg">
@@ -319,7 +412,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
    Lõi chỉ dùng Web API chuẩn: Canvas 2D, Web Audio,
    MediaRecorder, IndexedDB. Không dùng mã nguồn có bản quyền.
    ========================================================= */
-const APP_VERSION='1.1.1';
+const APP_VERSION='1.2.0';
 const ACT_HASH='15b6f1ce29443d';            // băm của mã kích hoạt (mã gốc không nằm trong mã nguồn)
 const DESK=window.vstudio||null;            // cầu nối Electron (bản desktop)
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Oswald','Lora','Playfair Display','Nunito','Dancing Script','Pacifico','Bangers'];
@@ -332,7 +425,7 @@ function cyrb53(str,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=
 
 /* ------------------------- BIỂU TƯỢNG / ICONS ------------------------- */
 const IC={
- close:'<path d="M6 6l12 12M18 6L6 18"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M6 9l6 6 6-6"/>',arrowR:'<path d="M4 12h15M13 6l6 6-6 6"/>',back2:'<path d="M15 5l-7 7 7 7"/>',volOff:'<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/>',camPlus:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3M9.5 9.5v5M7 12h5"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
  play:'<path d="M7 4.5v15l13-7.5z"/>',pause:'<rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/>',
  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
  full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -410,8 +503,8 @@ updAvail:'Update found, downloading…',updDl:'Downloading update',updReady:'Upd
 let LANG=store.get('vs_lang','vi');
 const L=k=>(I18N[LANG]&&I18N[LANG][k])??I18N.vi[k]??k;
 function applyI18n(){document.documentElement.lang=LANG;$$('[data-i18n]').forEach(e=>e.textContent=L(e.dataset.i18n));$('#langBtn').textContent=$('#hLang').textContent=LANG.toUpperCase();
- $('#expBtn').textContent=L('EXPORT');$('#emptyAdd').innerHTML=svg('plus')+' '+L('emptyAdd');$('#hNew').innerHTML=svg('plus')+' '+L('newProject');$('#hQuick').innerHTML=svg('sparkle')+'<span><b>'+L('qc_title')+'</b><small>'+L('qc_sub')+'</small></span>';$('#emptyQuick').innerHTML=svg('sparkle')+' '+L('qc_title');$('#hRestore').innerHTML=svg('restore','i')+' '+L('restore');
- $$('#actLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));$('#guideTour').innerHTML=svg('play')+' '+L('tourReplay');$('#tourSkip').textContent=L('tourSkip');$('#hVer').textContent=L('version')+' '+APP_VERSION+(DESK?'':' · '+L('webAuto'))}
+ $('#expBtn').textContent=L('EXPORT');$('#emptyAdd').innerHTML=svg('plus')+' '+L('emptyAdd');$('#hNew').innerHTML='<i>'+svg('plus')+'</i><b>'+L('newProj2')+'</b>';$('#nCreate').innerHTML=svg('camPlus')+L('navCreate');$('#nMine').innerHTML=svg('user')+L('navMine');$('#shEdit').textContent=L('manualEdit');$('#shHome').textContent=L('backHome');$('#emptyQuick').innerHTML=svg('sparkle')+' '+L('qc_title');$('#hRestore').innerHTML=svg('restore','i')+' '+L('restore');
+ $$('#actLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));$('#guideTour').innerHTML=svg('play')+' '+L('tourReplay');$('#tourSkip').textContent=L('tourSkip');$('#hVer').textContent=$('#hVer2').textContent=L('version')+' '+APP_VERSION+(DESK?'':' · '+L('webAuto'))}
 function setLang(l){LANG=l;store.set('vs_lang',l);applyI18n();renderGuide();if($('#home').classList.contains('show'))renderHome();if(P){renderTimeline();renderTools();if(SH.build)SH.refresh()}}
 
 /* ------------------------- LƯU TRỮ / STORAGE ------------------------- */
@@ -507,11 +600,12 @@ async function openProject(id){const p=await dbGet('projects',id);if(!p)return;i
  RT.undo=[];RT.redo=[];RT.sel=null;RT.t=p.playhead||0;RT.needScroll=true;updUndo();setAspect(P.aspect,false);
  await Promise.all(P.media.map(x=>loadMediaRuntime(x)));allClips().forEach(c=>{if(c.kind==='text')ensureFont(c.text.font)});store.set('vs_last',P.id);$('#home').classList.remove('show');renderAll();if(mainTrack().clips.length)setTimeout(()=>startTour(true),700)}
 function setAspect(a,commit=true){if(commit&&P){snapshot();P.aspect=a;scheduleSave()}const[w,h]=ASPECTS[a]||ASPECTS['9:16'];cv.width=w;cv.height=h}
-async function showHome(){if(P)await saveNow();pause();closeSheet();fitApp();$('#home').classList.add('show');renderHome()}
+async function showHome(){if(P)await saveNow();pause();closeSheet();closeShare();fitApp();$('#home').classList.add('show');renderHome()}
 async function renderHome(){const box=$('#plist');box.innerHTML='';
  const list=(await dbAll('projects')).filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i).sort((a,b)=>b.updatedAt-a.updatedAt);
+ HOME.occ=occasionsNow()[0];renderStrip(list);renderHomeTools();renderTplRows();homeTab(HOME.tab);
  if(!list.length){box.appendChild(el('p',{class:'note',text:L('noProjects')}));return}
- list.forEach(p=>{const end=p.tracks.flatMap(t=>t.clips).reduce((m,c)=>Math.max(m,c.start+c.dur),0);const th=(p.media.find(m=>m.thumb)||{}).thumb;
+ list.forEach(p=>{const end=p.tracks.flatMap(t=>t.clips).reduce((m,c)=>Math.max(m,c.start+c.dur),0);const th=projThumb(p);
   const c=el('div',{class:'pc'});c.innerHTML=`<div class="th" style="${th?`background-image:url(${th})`:''}">${th?'':svg('film')}</div><div class="in"><div class="nm"></div><div class="mt2">${fmt(end,false)} · ${p.aspect} · ${new Date(p.updatedAt).toLocaleDateString(LANG==='vi'?'vi-VN':'en-US')}</div><span class="badge ${p.status}">${L(p.status)}</span></div>`;
   c.querySelector('.nm').textContent=p.name;c.onclick=()=>openProject(p.id);
   const mb=el('button',{class:'more',text:'⋯','aria-label':'more',onclick:e=>{e.stopPropagation();projActions(p)}});c.appendChild(mb);box.appendChild(c)})}
@@ -594,7 +688,7 @@ async function imageToJpeg(f){let src=null,w=0,h=0;
  if(!src&&window.createImageBitmap){try{const bm=await createImageBitmap(f);src=bm;w=bm.width;h=bm.height}catch(_){}}
  if(!src||!w)return null;const k=Math.min(1,2560/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(!blob)return null;return{blob,meta:{w:c.width,h:c.height,duration:4,thumb:thumbOf(c,c.width,c.height)}}}
-async function onFiles(files){if(importMode==='qc'){importMode='auto';return quickBuild(files)}const added=await importFiles(files);if(!added.length)return;const mode=importMode;importMode='auto';
+async function onFiles(files){if(importMode==='qc'){importMode='auto';return quickBuild(files)}if(importMode==='newp'){importMode='auto';return newFromFiles(files)}const added=await importFiles(files);if(!added.length)return;const mode=importMode;importMode='auto';
  if(mode==='library'){scheduleSave();if(SH.build)SH.refresh();return}
  if(mode==='overlay'){const v=added.find(m=>m.type==='video'||m.type==='image');if(v)addOverlay(v.id);closeSheet();return}
  if(mode==='font'){const f=added.find(m=>m.type==='font');if(f)applyFont(f.family);if(SH.build)SH.refresh();return}
@@ -715,7 +809,7 @@ function draw(){const W=cv.width,H=cv.height;ctx.globalAlpha=1;ctx.filter='none'
  P.tracks.forEach(tr=>{if(tr.kind==='text')tr.clips.forEach(c=>{if(t>=c.start&&t<c.start+c.dur)drawText(c,t,W,H)})})}
 function uiTime(){$('#tc').innerHTML=fmt(RT.t)+' <small>/ '+fmt(projectEnd(),false)+'</small>';const tl=$('#tl');if(RT.playing||RT.needScroll){RT.needScroll=false;const x=Math.round(RT.t*RT.pps);if(Math.abs(tl.scrollLeft-x)>1){RT.progScroll=x;tl.scrollLeft=x}}}
 function frame(now){if(RT.playing){RT.t=RT.pT0+(now-RT.pW0)/1000;if(RT.stopAt!=null&&RT.t>=RT.stopAt){RT.t=RT.stopAt;RT.stopAt=null;pause()}const end=projectEnd();if(RT.t>=end){RT.t=end;const f=RT.onEnd;RT.onEnd=null;pause();if(f)f()}}
- if(RT.exporting){const end=projectEnd()||1;const b=$('#exBar'),x=$('#exTxt');if(b)b.style.width=(RT.t/end*100).toFixed(1)+'%';if(x)x.textContent=L('exporting')+' · '+(RT.t/end*100).toFixed(0)+'%'}
+ if(RT.exporting){const end=projectEnd()||1;const b=$('#exBar'),x=$('#exTxt');if(b)b.style.width=(RT.t/end*100).toFixed(1)+'%';if(x)x.textContent=(x.classList.contains('exPct')?'':L('exporting')+' · ')+Math.min(100,RT.t/end*100).toFixed(0)+'%'}
  syncMedia();draw();uiTime();requestAnimationFrame(frame)}
 
 /* ------------------------- HIỆU ỨNG / EFFECTS ------------------------- */
@@ -949,6 +1043,7 @@ function renderTimeline(){const tl=$('#tl'),inn=$('#tlIn');if(document.body.clas
  const ml=el('div',{class:'lane main'});
  if(!m.clips.length){ml.appendChild(el('div',{class:'ph',style:`left:${pad}px;top:13px`,html:svg('plus')+L('emptyAdd'),onclick:()=>pickFiles('auto')}))}
  m.clips.forEach((c,i)=>{ml.appendChild(clipEl(c,true));if(i>0&&RT.sel!==c.id&&RT.sel!==m.clips[i-1].id){const on=!!(c.tr&&c.tr.type!=='none');ml.appendChild(el('button',{class:'trB'+(on?' on':''),'data-id':c.id,style:`left:${pad+c.start*pps}px`,html:svg('trans'),'aria-label':'transition',onclick:e=>{e.stopPropagation();RT.sel=c.id;renderTools();transSheet(c)}}))}});
+ if(m.clips.length){ml.appendChild(el('button',{class:'coverB',style:`left:${pad-78}px;${(P.cover||projThumb(P))?`background-image:url(${P.cover||projThumb(P)})`:''}`,text:L('cover'),onclick:e=>{e.stopPropagation();coverSheet()}}));ml.appendChild(el('button',{class:'sndB'+(m.muted?' off':''),style:`left:${pad-152}px`,html:svg(m.muted?'volOff':'volume')+`<span>${L('sound')} ${L(m.muted?'sndOff':'sndOn')}</span>`,onclick:e=>{e.stopPropagation();toggleOrigSound()}}))}
  if(m.clips.length)ml.appendChild(el('button',{class:'addEnd',style:`left:${pad+relEnd(m)*pps+22}px`,html:svg('plus'),'aria-label':'add',onclick:()=>pickFiles('auto','video/*,image/*,.mkv,.avi,.flv,.wmv,.mts,.m2ts,.ts,.3gp,.mpg,.mpeg,.vob')}));
  inn.appendChild(ml);
  const order=[...P.tracks.filter(t=>t.kind==='video'&&t!==m),...P.tracks.filter(t=>t.kind==='fx'),...P.tracks.filter(t=>t.kind==='audio'),...P.tracks.filter(t=>t.kind==='text')];const firstOf={};
@@ -1187,33 +1282,6 @@ function musicSheet(tab){if(typeof tab==='string')musTab=tab;openSheet(L('t_musi
 /* ------------------------- XUẤT / EXPORT ------------------------- */
 function pickMime(){if(!window.MediaRecorder)return null;return['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(_){return false}})||null}
 const EX={preset:null,q:8,fps:30,fmt:'mp4',state:'idle',result:null,fill:store.get('vs_fill',true)};
-function exportSheet(){if(!P)return;if(projectEnd()<=0){toast(L('emptyTl'));return}if(EX.state!=='running'){EX.state='idle';EX.result=null}
- if(!EX.preset)EX.preset={'9:16':'short','1:1':'ig','4:5':'fb','21:9':'proj'}[P.aspect]||'yt1080';
- openSheet(L('exportTitle'),b=>{
-  if(EX.state==='running'){b.appendChild(el('div',{class:'bar',style:'margin:20px 0 10px'},[el('i',{id:'exBar'})]));b.appendChild(el('p',{class:'note',id:'exTxt',text:L('exporting')}));return}
-  if(EX.state==='done'){const r=EX.result;b.appendChild(el('div',{style:'text-align:center;color:var(--ok)',html:svg('done')}));b.querySelector('svg').style.cssText='width:64px;height:64px';
-   b.appendChild(el('p',{style:'text-align:center;font-weight:800;font-size:18px;margin:6px 0',text:L('exportDone')}));
-   if(r.path){b.appendChild(el('p',{class:'note',text:L('savedTo')+': '+r.path}));if(DESK)b.appendChild(el('button',{class:'pri big',html:svg('ytb')+' '+L('uploadYT'),onclick:()=>ytSheet(r.path)}))}
-   if(r.blob){b.appendChild(el('button',{class:'pri big',html:svg('upload')+' '+L('download'),onclick:()=>download(r.blob,r.name)}));b.appendChild(el('a',{class:'big',href:'https://studio.youtube.com/',target:'_blank',rel:'noopener',style:'display:flex;align-items:center;justify-content:center;gap:8px;color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);margin-top:10px;box-sizing:border-box',html:svg('ytb')+' '+L('uploadYT')}));b.appendChild(el('p',{class:'note',text:L('ytWeb')}))}
-   if(r.error)b.appendChild(el('p',{class:'note',style:'color:var(--danger)',text:r.error}));return}
-  b.appendChild(el('span',{class:'lbl',text:L('platform')}));const g=el('div',{class:'cards'});PRESETS.forEach(p=>{const name=p.id==='proj'?L('aspectNow'):p.name,sub=p.id==='proj'?P.aspect:p.sub;g.appendChild(el('button',{class:'card'+(EX.preset===p.id?' on':''),html:`<div class="pv">${svg(p.ic)}</div><span><b>${esc(name)}</b><br>${sub}</span>`,onclick:()=>{EX.preset=p.id;SH.refresh()}}))});b.appendChild(g);
-  const fl=el('button',{class:'fillT'+(EX.fill?' on':''),html:`<span class="sw2"><i></i></span><span><b>${L('autoFill')}</b><br><small>${L('autoFillNote')}</small></span>`,onclick:()=>{EX.fill=!EX.fill;store.set('vs_fill',EX.fill);SH.refresh()}});b.appendChild(fl);
-  b.appendChild(el('span',{class:'lbl',text:L('quality')}));b.appendChild(el('div',{class:'seg'},[[4,'q_low'],[8,'q_mid'],[20,'q_high']].map(([v,k])=>el('button',{class:EX.q===v?'on':'',text:L(k),onclick:()=>{EX.q=v;SH.refresh()}}))));
-  b.appendChild(el('span',{class:'lbl',text:L('fps')}));b.appendChild(el('div',{class:'seg'},[24,30,60].map(v=>el('button',{class:EX.fps===v?'on':'',text:v+' fps',onclick:()=>{EX.fps=v;SH.refresh()}}))));
-  if(DESK){b.appendChild(el('span',{class:'lbl',text:L('format')}));b.appendChild(chips(FORMATS_DESK,EX.fmt,v=>{EX.fmt=v;SH.refresh()}))}
-  b.appendChild(el('button',{class:'pri big',text:L('startExport'),onclick:startExport}));b.appendChild(el('p',{class:'note',text:(DESK?'':L('webFormats')+' ')+L('realtime')}))},{tall:true})}
-async function startExport(){const mime=pickMime();if(!mime){toast(L('noRecorder'),5000);return}ensureAudio();unlockAll();
- const pr=PRESETS.find(p=>p.id===EX.preset);let w=pr.w,h=pr.h;if(pr.id==='proj'){[w,h]=ASPECTS[P.aspect];const k=1080/Math.min(w,h);w=Math.round(w*k/2)*2;h=Math.round(h*k/2)*2}
- await saveNow();pause();ensureAudio();RT.sel=null;renderTools();EX.state='running';SH.refresh();
- const prevW=cv.width,prevH=cv.height;cv.width=w;cv.height=h;if(!RT.dest)RT.dest=RT.ac.createMediaStreamDestination();try{RT.master.disconnect(RT.ac.destination)}catch(_){}RT.master.connect(RT.dest);
- const vs=cv.captureStream(EX.fps);const stream=new MediaStream([...vs.getVideoTracks(),...RT.dest.stream.getAudioTracks()]);
- const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:EX.q*1e6,audioBitsPerSecond:192000});const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};const stopped=new Promise(r=>rec.onstop=r);
- RT.exporting=true;seek(0);await new Promise(r=>setTimeout(r,600));rec.start(500);RT.onEnd=()=>setTimeout(()=>rec.stop(),250);play();await stopped;
- RT.exporting=false;vs.getTracks().forEach(t=>t.stop());try{RT.master.disconnect(RT.dest)}catch(_){}RT.master.connect(RT.ac.destination);cv.width=prevW;cv.height=prevH;
- const ext=mime.includes('mp4')?'mp4':'webm';const blob=new Blob(chunks,{type:mime.split(';')[0]});const name=safeName(P.name)+'.'+ext;EX.result={};
- if(DESK){try{const r=await DESK.saveExport({data:await blob.arrayBuffer(),srcExt:ext,format:EX.fmt,fps:EX.fps,name:safeName(P.name)});if(r&&r.path)EX.result={path:r.path};else{EX.state='idle';SH.refresh();return}}catch(e){EX.result={error:L('convertFail')+': '+(e.message||e)}}}
- else{EX.result={blob,name};download(blob,name)}
- EX.state='done';SH.refresh();renderTimeline()}
 function ytSheet(path){openSheet(L('uploadYT'),async b=>{const ti=el('input',{type:'text'});ti.value=P.name;const de=el('textarea');const tg=el('input',{type:'text',placeholder:'vlog, du lịch'});let priv='private';const cid=el('input',{type:'text'}),sec=el('input',{type:'password'});
  try{const s=await DESK.youtubeSettings();cid.value=s.clientId||'';sec.value=s.clientSecret||''}catch(_){}
  const prog=el('div',{style:'display:none;margin-top:12px'},[el('div',{class:'bar'},[el('i',{id:'ytBar'})]),el('p',{class:'note',id:'ytTxt'})]);
@@ -1224,8 +1292,8 @@ function ytSheet(path){openSheet(L('uploadYT'),async b=>{const ti=el('input',{ty
 
 /* ------------------------- HƯỚNG DẪN / GUIDE ------------------------- */
 const GUIDE={vi:`<h2>Hướng dẫn MinhDucStudio</h2>
-<h3>Cách nhanh nhất: Tạo video tự động</h3><p>Ở màn hình <b>Dự án của tôi</b>, bấm nút cam <b>Tạo video tự động</b>. Chọn kiểu video (Kỷ niệm, Du lịch, Vlog, Sôi động, Điện ảnh, Tình yêu, Gia đình, Sinh nhật, Đám cưới, Tết, Năm mới, Giáng sinh), chọn khung hình, gõ tên nếu muốn, rồi chọn ảnh/video. App tự thêm chuyển cảnh, bộ lọc, hiệu ứng, chữ và nhạc nền. Bấm ▶ để xem, bấm <b>XUẤT</b> để lưu. Lần đầu mở, app hướng dẫn từng bước; muốn xem lại thì bấm ❔ rồi <b>Xem hướng dẫn từng bước</b>.</p>
-<h3>1. Bắt đầu</h3><p>Nhập mã kích hoạt ở lần đầu. Ở màn hình <b>Dự án của tôi</b>, bấm nút vàng <b>Tạo dự án mới</b>, đặt tên và chọn khung: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. Nút <b>VI/EN</b> ở góc trên để đổi ngôn ngữ.</p>
+<h3>Cách nhanh nhất: Tạo video tự động</h3><p>Ở trang chủ, bấm ô cam <b>Tạo tự động</b> trong <b>Công cụ phổ biến</b>, bấm banner dịp lễ, hoặc chạm một mẫu video bên dưới. Chọn kiểu video (Kỷ niệm, Du lịch, Vlog, Sôi động, Điện ảnh, Tình yêu, Gia đình, Sinh nhật, Đám cưới, Tết, Năm mới, Giáng sinh), chọn khung hình, gõ tên nếu muốn, rồi chọn ảnh/video. App tự thêm chuyển cảnh, bộ lọc, hiệu ứng, chữ và nhạc nền. Bấm ▶ để xem, bấm <b>XUẤT</b> để lưu. Lần đầu mở, app hướng dẫn từng bước; muốn xem lại thì bấm ❔ rồi <b>Xem hướng dẫn từng bước</b>.</p>
+<h3>1. Bắt đầu</h3><p>Nhập mã kích hoạt ở lần đầu. Ở trang chủ, bấm ô cam lớn <b>DỰ ÁN MỚI</b> rồi chọn ảnh/video: app tự tạo dự án, tự chọn khung theo ảnh đầu tiên (dọc 9:16, ngang 16:9). Dự án gần đây nằm ngay dưới; chạm để làm tiếp. Các ô <b>Công cụ phổ biến</b> (Chữ, Nhạc, Hiệu ứng, Chuyển cảnh, Bộ lọc, Tốc độ…) tạo dự án và mở thẳng công cụ đó. Thẻ <b>Của tôi</b> ở dưới cùng liệt kê mọi dự án. Đổi khung sau bằng nút <b>Khung hình</b>. Nút <b>VI/EN</b> ở góc trên để đổi ngôn ngữ.</p>
 <h3>2. Thêm video, ảnh</h3><p>Bấm <b>＋ Thêm video / ảnh</b> hoặc ô <b>＋</b> ở cuối dải ảnh. Các clip tự xếp nối tiếp nhau.</p>
 <h3>3. Di chuyển trên video</h3><p>Vuốt dải ảnh sang trái/phải. <b>Vạch trắng ở giữa</b> là vị trí đang xem. Dùng hai ngón tay để phóng to/thu nhỏ timeline. Bấm ▶ để xem thử.</p>
 <h3>4. Chỉnh một clip</h3><p><b>Chạm vào clip</b>: clip có viền vàng và thanh công cụ dưới cùng đổi sang các nút của clip đó: <b>Cắt</b> (tách tại vạch trắng), <b>Tốc độ</b>, <b>Âm lượng</b>, <b>Bộ lọc</b>, <b>Điều chỉnh</b>, <b>Chuyển cảnh</b>, <b>Khung & Zoom</b>, <b>Sắp xếp</b>, <b>Nhân bản</b>. Nút <b>Xoá</b> (màu đỏ) nằm ngay cạnh <b>‹ Xong</b>; xoá nhầm thì bấm ↶ để hoàn tác. Muốn xoá một đoạn ở giữa clip: đặt vạch trắng ở đầu đoạn, bấm <b>Cắt</b>; đặt ở cuối đoạn, bấm <b>Cắt</b>; chọn đoạn ở giữa rồi bấm <b>Xoá</b>. Kéo hai tay cầm vàng ở hai đầu clip để cắt ngắn/kéo dài: độ dài và khung hình thay đổi ngay khi ngón tay còn trên màn hình (bong bóng vàng hiện số giây); kéo sát mép màn hình để timeline tự cuộn. Nhạc 'Theo video' và hiệu ứng 'Toàn bộ video' tự co giãn khi video thay đổi; kéo dài nhạc quá độ dài bài thì nhạc tự lặp lại. Bấm <b>‹ Xong</b> để quay lại.</p>
@@ -1236,12 +1304,12 @@ const GUIDE={vi:`<h2>Hướng dẫn MinhDucStudio</h2>
 <h3>Hiệu ứng & theo mùa</h3><p>Bấm <b>Hiệu ứng</b>. Thẻ <b>Theo mùa</b> tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm <b>chữ theo dịp</b>: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động, Khung (52 hiệu ứng, có hình động xem trước). Dịp có sẵn: Năm mới, Tết, Giáng sinh, Valentine, 8/3, 20/10, 1/6, Trung thu, 20/11, Sinh nhật, Đám cưới, 4 mùa. Chọn <b>Từ vạch trắng</b> hoặc <b>Toàn bộ video</b>. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.</p>
 <h3>9. Lồng hình</h3><p>Nút <b>Lồng hình</b> đặt một video/ảnh nhỏ lên trên video chính (logo, khung phụ). Kéo trên khung hình để di chuyển.</p>
 <h3>10. Thư viện & thư mục</h3><p>Nút <b>Media</b> mở thư viện, tự chia nhóm Video, Ảnh, Nhạc, Font, Chưa dùng, Mới nhập. Tạo thư mục riêng, bấm ⋯ trên media để chuyển thư mục hoặc xoá.</p>
-<h3>11. Tạm dừng & làm tiếp</h3><p>Mọi thay đổi <b>tự lưu</b>. Bấm ✕ để về danh sách dự án; mở lại để làm tiếp đúng chỗ cũ. Bấm ⋯ trên dự án để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc xoá.</p>
-<h3>12. Xuất video</h3><p>Bấm <b>XUẤT</b>, chọn nền tảng (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), chất lượng, fps rồi bấm <b>XUẤT VIDEO</b>. Công tắc <b>Tự động lấp đầy khung hình</b> (bật sẵn) giúp video luôn kín màn hình trên mọi nền tảng, không viền đen. Giữ màn hình mở cho đến khi xong. Bản máy tính đăng thẳng lên YouTube.</p>
+<h3>11. Tạm dừng & làm tiếp</h3><p>Mọi thay đổi <b>tự lưu</b>. Bấm ✕ để về trang chủ; chạm dự án ở dải dự án (hoặc thẻ <b>Của tôi</b>) để làm tiếp đúng chỗ cũ. Ô <b>BÌA</b> bên trái dải ảnh chọn ảnh bìa; nút <b>Âm thanh</b> bật/tắt tiếng gốc của video. Bấm ⋯ trên dự án để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc xoá.</p>
+<h3>12. Xuất video</h3><p>Bấm <b>XUẤT</b>, chọn <b>Độ phân giải</b> (4K, 1080P, 720P, 480P, kèm dung lượng ước tính) và kéo thanh <b>Số khung hình/giây</b> (24–60), rồi bấm nút cam <b>XUẤT</b>. <b>Tuỳ chọn khác</b>: khung theo nền tảng và công tắc <b>Tự động lấp đầy khung hình</b> (bật sẵn, không viền đen). Giữ màn hình mở cho đến khi xong. Xong sẽ hiện màn hình <b>Chia sẻ với bạn bè</b>: <b>Lưu video</b> (chọn "Lưu video" để vào app Ảnh), Zalo, Facebook, Messenger, TikTok, YouTube, Instagram, Reels, WhatsApp, Telegram, X, Snapchat, Signal, Lưu vào Tệp. Trên iPhone, chạm một ô sẽ mở bảng chia sẻ, chọn đúng app đó. Bản máy tính đăng thẳng lên YouTube.</p>
 <h3>13. Cập nhật</h3><p>Bản máy tính tự tải bản mới; bản web luôn là bản mới nhất.</p>`,
 en:`<h2>MinhDucStudio guide</h2>
-<h3>Fastest way: Auto-create a video</h3><p>On <b>My projects</b>, tap the orange <b>Auto-create a video</b> button. Pick a style (Memories, Travel, Vlog, Energetic, Cinematic, Love, Family, Birthday, Wedding, Lunar New Year, New Year, Christmas), a frame, an optional name, then your photos/videos. The app adds transitions, filters, effects, a title and background music. Tap ▶ to watch and <b>EXPORT</b> to save. A step-by-step walkthrough appears the first time; replay it from ❔ → <b>Step-by-step walkthrough</b>.</p>
-<h3>1. Start</h3><p>Enter the activation code the first time. On <b>My projects</b>, tap the yellow <b>New project</b> button, name it and pick a frame: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. The <b>VI/EN</b> button switches language.</p>
+<h3>Fastest way: Auto-create a video</h3><p>On the home screen, tap the orange <b>Auto create</b> tile under <b>Popular tools</b>, the holiday banner, or a template below. Pick a style (Memories, Travel, Vlog, Energetic, Cinematic, Love, Family, Birthday, Wedding, Lunar New Year, New Year, Christmas), a frame, an optional name, then your photos/videos. The app adds transitions, filters, effects, a title and background music. Tap ▶ to watch and <b>EXPORT</b> to save. A step-by-step walkthrough appears the first time; replay it from ❔ → <b>Step-by-step walkthrough</b>.</p>
+<h3>1. Start</h3><p>Enter the activation code the first time. On the home screen, tap the big orange <b>NEW PROJECT</b> card and pick photos/videos: the app creates the project and picks the frame from the first item (portrait 9:16, landscape 16:9). Recent projects sit just below; tap one to continue. <b>Popular tools</b> tiles (Text, Music, Effects, Transition, Filter, Speed…) create a project and open that tool. The <b>Mine</b> tab at the bottom lists all projects. Change the frame later with <b>Frame</b>. The <b>VI/EN</b> button switches language.</p>
 <h3>2. Add videos & photos</h3><p>Tap <b>＋ Add video / photo</b> or the <b>＋</b> tile at the end of the filmstrip. Clips line up one after another.</p>
 <h3>3. Move through the video</h3><p>Swipe the filmstrip left/right. The <b>white line in the middle</b> is the current position. Pinch with two fingers to zoom the timeline. Tap ▶ to preview.</p>
 <h3>4. Edit a clip</h3><p><b>Tap a clip</b>: it gets a yellow border and the bottom bar switches to its tools: <b>Split</b> (at the white line), <b>Speed</b>, <b>Volume</b>, <b>Filter</b>, <b>Adjust</b>, <b>Transition</b>, <b>Frame & Zoom</b>, <b>Reorder</b>, <b>Duplicate</b>. The red <b>Delete</b> button sits right next to <b>‹ Done</b>; tap ↶ to undo a mistake. To remove a middle part: put the white line at its start, tap <b>Split</b>; at its end, tap <b>Split</b>; select the middle piece and tap <b>Delete</b>. Drag the yellow handles to trim: length and preview update live while your finger is on the screen (a yellow bubble shows the seconds); drag to the screen edge to auto-scroll. 'Match video' music and 'Whole video' effects stretch automatically when the video changes; music longer than its track loops automatically. Tap <b>‹ Done</b> to go back.</p>
@@ -1252,11 +1320,147 @@ en:`<h2>MinhDucStudio guide</h2>
 <h3>Effects & seasons</h3><p>Tap <b>Effects</b>. The <b>Seasonal</b> tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus <b>occasion titles</b>: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion, Frames (52 effects with animated previews). Occasions: New Year, Lunar New Year, Christmas, Valentine, Women's Day, Children's Day, Mid-Autumn, Teachers' Day, Birthday, Wedding, 4 seasons. Choose <b>From the white line</b> or <b>Whole video</b>. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.</p>
 <h3>9. Overlay</h3><p><b>Overlay</b> puts a small video/photo on top of the main video (logo, picture-in-picture). Drag it on the preview to move.</p>
 <h3>10. Library & folders</h3><p><b>Media</b> opens the library, auto-grouped into Video, Photos, Music, Fonts, Unused, Recent. Create folders; tap ⋯ on an item to move or delete it.</p>
-<h3>11. Pause & resume</h3><p>Everything <b>autosaves</b>. Tap ✕ to go back to your projects; reopen to continue where you left off. Tap ⋯ on a project to rename, mark finished, duplicate, back up or delete.</p>
-<h3>12. Export</h3><p>Tap <b>EXPORT</b>, choose a platform (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), quality and fps, then <b>EXPORT VIDEO</b>. The <b>Auto-fill the frame</b> switch (on by default) keeps the video full-screen on every platform with no black bars. Keep the screen on until it finishes. The computer app uploads straight to YouTube.</p>
+<h3>11. Pause & resume</h3><p>Everything <b>autosaves</b>. Tap ✕ to go home; tap a project in the strip (or the <b>Mine</b> tab) to continue where you left off. The <b>COVER</b> tile left of the filmstrip sets the cover; <b>Sound</b> turns the video's original sound on/off. Tap ⋯ on a project to rename, mark finished, duplicate, back up or delete.</p>
+<h3>12. Export</h3><p>Tap <b>EXPORT</b>, pick a <b>Resolution</b> (4K, 1080P, 720P, 480P, with estimated size) and slide the <b>Frame rate</b> (24–60), then tap the orange <b>EXPORT</b>. <b>More options</b>: platform frame and <b>Auto-fill the frame</b> (on by default, no black bars). Keep the screen on until it finishes. The <b>Share with friends</b> screen follows: <b>Save video</b> (pick "Save Video" to put it in Photos), Zalo, Facebook, Messenger, TikTok, YouTube, Instagram, Reels, WhatsApp, Telegram, X, Snapchat, Signal, Save to Files. On iPhone a tile opens the share sheet; pick that app. The computer app uploads straight to YouTube.</p>
 <h3>13. Updates</h3><p>The computer app downloads new versions itself; the web version is always current.</p>`};
 function renderGuide(){$('#guideBody').innerHTML=GUIDE[LANG]||GUIDE.vi}
 function showUpdate(s){const u=$('#upd');u.innerHTML='';const txt={available:L('updAvail'),progress:L('updDl')+' '+Math.round(s.percent||0)+'%',downloaded:L('updReady')}[s.state]||'';if(!txt){u.style.display='none';return}u.style.display='flex';u.appendChild(el('span',{text:txt}));if(s.state==='downloaded')u.appendChild(el('button',{class:'pri',style:'min-height:32px;padding:4px 10px',text:L('updRestart'),onclick:async()=>{await saveNow();DESK.installUpdate()}}))}
+
+/* ------------------------- MÀN HÌNH CHÍNH KIỂU VIVAVIDEO / HOME v2 ------------------------- */
+Object.assign(I18N.vi,{newProj2:'DỰ ÁN MỚI',popTools:'Công cụ phổ biến',noMore:'Chưa có dự án khác',noProj2:'Chưa có dự án nào',navCreate:'Tạo',navMine:'Của tôi',seeAll:'Tất cả',
+ ht_auto:'Tạo tự động',ht_cut:'Cắt ghép',ht_text:'Chữ',ht_music:'Nhạc',ht_fx:'Hiệu ứng',ht_trans:'Chuyển cảnh',ht_filter:'Bộ lọc',ht_speed:'Tốc độ',ht_ratio:'Khung hình',ht_overlay:'Lồng hình',ht_adjust:'Điều chỉnh',ht_guide:'Hướng dẫn',
+ bnCreate:'Tạo ngay',tplAll:'Mẫu video',tplSeason:'Theo dịp',on_newyear:'Năm mới',on_tet:'Tết',on_xmas:'Giáng sinh',on_valentine:'Valentine',on_midautumn:'Trung thu',on_spring:'Mùa xuân',on_summer:'Mùa hè',on_autumn:'Mùa thu',on_winter:'Mùa đông',
+ bn_newyear:'Chúc Mừng Năm Mới',bn_tet:'Chúc Mừng Năm Mới',bn_xmas:'Merry Christmas',bn_valentine:'Valentine Ngọt Ngào',bn_midautumn:'Trung Thu Đoàn Viên',bn_spring:'Mùa Xuân Rực Rỡ',bn_summer:'Mùa Hè Sôi Động',bn_autumn:'Mùa Thu Lãng Mạn',bn_winter:'Mùa Đông Ấm Áp',
+ sound:'Âm thanh',sndOn:'BẬT',sndOff:'TẮT',sndMuted:'Đã tắt tiếng gốc của video',sndUnmuted:'Đã bật tiếng gốc của video',cover:'BÌA',coverT:'Ảnh bìa',coverUse:'Dùng khung hình tại vạch trắng',coverNote:'Vuốt dải ảnh để chọn khung hình đẹp nhất, rồi bấm nút dưới. Ảnh bìa hiện ở trang chủ và màn hình chia sẻ.',coverSet:'Đã đặt ảnh bìa',coverReset:'Dùng ảnh mặc định',
+ res:'Độ phân giải',fpsT:'Số khung hình / giây',moreOpt:'Tuỳ chọn khác',frameOpt:'Khung theo nền tảng',projFrame:'Theo dự án',slowNote:'4K xuất chậm hơn, nên cắm sạc.',exportGo:'XUẤT',exportKeep:'Giữ màn hình mở cho đến khi xong',
+ shareT:'Chia sẻ với bạn bè',backHome:'VỀ TRANG CHỦ',manualEdit:'CHỈNH TIẾP',saveVid:'Lưu video',saveFiles:'Lưu vào Tệp',moreApps:'Thêm',pickInSheet:'Chọn {A} trong bảng chia sẻ vừa mở',pickSave:'Chọn "Lưu video" trong bảng vừa mở để lưu vào app Ảnh',dlOpen:'Video đã được tải về. Đăng lên {A} trong trang vừa mở.',exportedOk:'Xuất video xong!',shareHint:'Chạm một ứng dụng để gửi hoặc đăng video. Chạm video để bật/tắt tiếng.',savedAt:'Đã lưu: ',tapSound:'Chạm để bật tiếng'});
+Object.assign(I18N.en,{newProj2:'NEW PROJECT',popTools:'Popular tools',noMore:'No more projects',noProj2:'No projects yet',navCreate:'Create',navMine:'Mine',seeAll:'All',
+ ht_auto:'Auto create',ht_cut:'Trim & cut',ht_text:'Text',ht_music:'Music',ht_fx:'Effects',ht_trans:'Transition',ht_filter:'Filter',ht_speed:'Speed',ht_ratio:'Frame',ht_overlay:'Overlay',ht_adjust:'Adjust',ht_guide:'Guide',
+ bnCreate:'Create',tplAll:'Video templates',tplSeason:'For the occasion',on_newyear:'New Year',on_tet:'Lunar New Year',on_xmas:'Christmas',on_valentine:'Valentine',on_midautumn:'Mid-Autumn',on_spring:'Spring',on_summer:'Summer',on_autumn:'Autumn',on_winter:'Winter',
+ bn_newyear:'Happy New Year',bn_tet:'Happy Lunar New Year',bn_xmas:'Merry Christmas',bn_valentine:'Sweet Valentine',bn_midautumn:'Mid-Autumn Reunion',bn_spring:'Bright Spring',bn_summer:'Summer Vibes',bn_autumn:'Romantic Autumn',bn_winter:'Cozy Winter',
+ sound:'Sound',sndOn:'ON',sndOff:'OFF',sndMuted:'Original video sound muted',sndUnmuted:'Original video sound on',cover:'COVER',coverT:'Cover',coverUse:'Use the frame at the white line',coverNote:'Swipe the filmstrip to the best frame, then tap the button below. The cover shows on the home screen and the share screen.',coverSet:'Cover set',coverReset:'Use default',
+ res:'Resolution',fpsT:'Frame rate',moreOpt:'More options',frameOpt:'Platform frame',projFrame:'Same as project',slowNote:'4K takes longer; keep the phone charging.',exportGo:'EXPORT',exportKeep:'Keep the screen on until it finishes',
+ shareT:'Share with friends',backHome:'BACK TO HOME',manualEdit:'MANUAL EDIT',saveVid:'Save video',saveFiles:'Save to Files',moreApps:'More',pickInSheet:'Pick {A} in the share sheet',pickSave:'Pick "Save Video" in the sheet to save to Photos',dlOpen:'Video downloaded. Post it on {A} in the page that just opened.',exportedOk:'Export finished!',shareHint:'Tap an app to send or post the video. Tap the video to toggle sound.',savedAt:'Saved: ',tapSound:'Tap for sound'});
+
+const HTOOLS=[['auto','sparkle'],['cut','split'],['text','text'],['music','music'],['fx','sparkle'],['trans','trans'],['filter','filter'],['speed','speed'],['ratio','ratio'],['overlay','overlay'],['adjust','adjust'],['guide','help']];
+const OCC_TPL={newyear:['newyear','energetic','memories','family'],tet:['tet','family','love','memories'],xmas:['xmas','family','love','memories'],valentine:['love','wedding','memories'],midautumn:['family','memories','love'],spring:['travel','love','memories'],summer:['travel','energetic','vlog'],autumn:['memories','cinematic','love'],winter:['memories','family','cinematic']};
+const OCC_COL={newyear:['#b3121b','#5e0a10','#ffd76a'],tet:['#c1121f','#6a040f','#ffd43b'],xmas:['#1b5e20','#0b2e13','#ffffff'],valentine:['#c2255c','#5c0b2e','#ffe3ef'],midautumn:['#1e2a5a','#0b0f26','#ffd43b'],spring:['#e8590c','#7a2a00','#fff3bf'],summer:['#1971c2','#0b3d6e','#fff3bf'],autumn:['#a1460b','#3d1a04','#ffe8cc'],winter:['#1c3d5a','#0b1620','#e7f5ff']};
+const OCC_FX={newyear:'fireworks',tet:'apricot',xmas:'snow',valentine:'hearts',midautumn:'midautumn',spring:'peach',summer:'sunny',autumn:'leaves',winter:'snow'};
+const OCC_EMO={newyear:'🎆',tet:'🧧',xmas:'🎄',valentine:'💝',midautumn:'🏮',spring:'🌸',summer:'☀️',autumn:'🍂',winter:'❄️'};
+const HOME={tab:'create',tool:null,raf:0,occ:null};
+function homeTab(t){HOME.tab=t;$('#hbCreate').style.display=t==='create'?'':'none';$('#hbMine').style.display=t==='mine'?'':'none';$('#nCreate').classList.toggle('on',t==='create');$('#nMine').classList.toggle('on',t==='mine');if(t==='create')bannerLoop();}
+function homeTool(k){if(k==='auto')return quickSheet();if(k==='guide'){renderGuide();$('#guideModal').classList.add('show');return}HOME.tool=k;pickFiles('newp','video/*,image/*,.mkv,.avi,.mov,.heic,.3gp,.mts,.m2ts')}
+function runHomeTool(k){const c0=mainTrack().clips[0];const sel=()=>{if(c0){RT.sel=c0.id;renderTimeline();renderTools()}};
+ ({cut:()=>{sel();toast(L('hintTap'),4000)},text:addText,music:()=>musicSheet(),fx:()=>effectsSheet(),trans:()=>transSheet(null),filter:()=>filterSheet(null),speed:()=>{sel();if(c0)speedSheet(c0)},ratio:ratioSheet,overlay:()=>mediaSheet('overlay'),adjust:()=>adjustSheet(null)}[k]||(()=>{}))()}
+function dateName(d=new Date()){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())}
+async function newFromFiles(files){const tool=HOME.tool;HOME.tool=null;busy(L('busyImport')+'…');
+ try{await createProject(dateName(),'9:16');const added=(await importFiles(files)).filter(m=>m.type==='video'||m.type==='image');busy(null);if(!added.length)return;
+  const f=added[0];if(f.w&&f.h){const r=f.w/f.h;const a=r>1.25?'16:9':r>.85?'1:1':r>.7?'4:5':'9:16';if(a!==P.aspect){P.aspect=a;setAspect(a,false)}}
+  snapshot();added.forEach(m=>addMain(m.id,false));RT.t=0;RT.needScroll=true;changed();if(tool)setTimeout(()=>runHomeTool(tool),250)}
+ catch(e){busy(null);toast(L('importFail')+': '+(e&&e.message||e),6000)}}
+function projThumb(p){return p.cover||(p.media.find(m=>m.thumb&&m.type!=='audio')||{}).thumb||''}
+async function renderStrip(list){const box=$('#pstrip');box.innerHTML='';
+ list.slice(0,8).forEach(p=>{const th=projThumb(p);const d=new Date(p.updatedAt);const c=el('div',{class:'ptile',style:th?`background-image:url(${th})`:''},[el('span',{class:'pd',text:p.name.length>12?dateName(d):p.name}),el('button',{class:'pm',text:'⋯','aria-label':'more',onclick:e=>{e.stopPropagation();projActions(p)}})]);
+  if(p.status==='done')c.appendChild(el('span',{class:'pok',html:svg('check')}));c.onclick=()=>openProject(p.id);box.appendChild(c)});
+ if(list.length>8)box.appendChild(el('button',{class:'ptile all',html:svg('folder')+`<span>${L('seeAll')} (${list.length})</span>`,onclick:()=>homeTab('mine')}));
+ if(list.length<3)box.appendChild(el('div',{class:'pnone',text:list.length?L('noMore'):L('noProj2')}))}
+function renderHomeTools(){const g=$('#tgrid');const sl=g.scrollLeft;g.innerHTML='';HTOOLS.forEach(([k,ic])=>g.appendChild(el('button',{class:'htool',html:`<i>${svg(ic)}</i><span>${L('ht_'+k)}</span>`,onclick:()=>homeTool(k)})));
+ const dots=$('#tdots');const upd=()=>{const max=g.scrollWidth-g.clientWidth;const f=max>0?g.scrollLeft/max:0;dots.firstChild.style.left=(f*50)+'%'};if(!dots.firstChild)dots.innerHTML='<i></i>';if(!g._b){g._b=1;g.addEventListener('scroll',upd,{passive:true})}g.scrollLeft=sl;upd()}
+function bannerLoop(){cancelAnimationFrame(HOME.raf);const cv2=$('#hBanner');if(!cv2)return;const t0=performance.now();let last=0;
+ const step=now=>{if(!$('#home').classList.contains('show')||HOME.tab!=='create')return;HOME.raf=requestAnimationFrame(step);if(now-last<40)return;last=now;drawBanner(cv2,(now-t0)/1000)};HOME.raf=requestAnimationFrame(step)}
+function drawBanner(c,t){const o=HOME.occ||occasionsNow()[0],[c1,c2,gold]=OCC_COL[o]||OCC_COL.newyear,g=c.getContext('2d'),W=c.width,H=c.height;
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,c1);bg.addColorStop(1,c2);g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.save();try{drawFx(g,OCC_FX[o],W,H,t,t%8,8,1,1,5)}catch(_){}g.restore();
+ const v=occVars(),big=o==='newyear'?String(v.Y):o==='tet'?'Tết '+v.CC:(L('on_'+o));g.save();g.textBaseline='middle';
+ g.font=`900 ${o==='newyear'?118:76}px 'Playfair Display','Be Vietnam Pro',serif`;const gr=g.createLinearGradient(0,30,0,150);gr.addColorStop(0,'#fff8db');gr.addColorStop(.5,gold);gr.addColorStop(1,'#c78a00');g.fillStyle=gr;g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=14;g.fillText(big,52,o==='newyear'?84:80,560);
+ g.font=`italic 700 44px 'Dancing Script','Be Vietnam Pro',cursive`;g.fillStyle=gold;g.fillText(L('bn_'+o),58,160,560);g.restore();
+ const bw=250,bh=86,bx=W-bw-46,by=H/2-bh/2,pul=1+.04*Math.sin(t*4);g.save();g.translate(bx+bw/2,by+bh/2);g.scale(pul,pul);g.beginPath();g.roundRect(-bw/2,-bh/2,bw,bh,bh/2);g.fillStyle='#ffe9a8';g.fill();g.lineWidth=6;g.strokeStyle=gold;g.stroke();
+ g.fillStyle=c2;g.font=`800 40px 'Be Vietnam Pro',system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(L('bnCreate'),0,2);g.restore()}
+function tplCard(k){const t=TPL[k];const c=document.createElement('canvas');c.width=240;c.height=330;const card=el('button',{class:'tcard',onclick:()=>{QC.tpl=k;QC.title='';quickSheet()}},[c,el('span',{text:L('tp_'+k)})]);
+ const draw=()=>{const g=c.getContext('2d'),W=240,H=330;const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,t.col);bg.addColorStop(1,'#0d0f12');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  [t.fx[0],t.extraFx].filter(Boolean).forEach((e,i)=>{try{if(!EFX[e]||EFX[e].frame)return;g.save();drawFx(g,e,W,H,3.1+i,3.1+i,8,1,1,5);g.restore()}catch(_){}});
+  if(t.title){const T=t.title;const lines=fillVars(T.t).split('\n');g.save();g.textAlign='center';g.textBaseline='middle';let fs=34;g.font=`700 ${fs}px '${T.f}',serif`;while(fs>14&&Math.max(...lines.map(s=>g.measureText(s).width))>W-26){fs-=2;g.font=`700 ${fs}px '${T.f}',serif`}
+   lines.forEach((s,i)=>{const y=H/2+(i-(lines.length-1)/2)*fs*1.2;if(T.s){g.lineWidth=4;g.strokeStyle=T.s;g.strokeText(s,W/2,y)}g.fillStyle=T.c;g.fillText(s,W/2,y)});g.restore()}
+  else{g.fillStyle='rgba(255,255,255,.9)';g.font=`700 26px 'Be Vietnam Pro',sans-serif`;g.textAlign='center';g.fillText(L('tp_'+k),W/2,H/2)}};
+ draw();if(t.title){Promise.resolve(ensureFont(t.title.f)).then(()=>document.fonts.load(`700 30px '${t.title.f}'`)).then(draw,()=>{})}return card}
+function renderTplRows(){const box=$('#tplRows');box.innerHTML='';const o=HOME.occ;
+ const row=(title,keys)=>{box.appendChild(el('div',{class:'hrowT',html:`<b>${title}</b>`}));const r=el('div',{class:'trow'});keys.forEach(k=>r.appendChild(tplCard(k)));box.appendChild(r)};
+ row((OCC_EMO[o]||'✨')+' '+L('on_'+o),[...new Set([...(OCC_TPL[o]||[]),...(occasionsNow().slice(1).flatMap(x=>(OCC_TPL[x]||[]).slice(0,1)))])]);
+ row('🎬 '+L('tplAll'),Object.keys(TPL))}
+const occTplKey=o=>(OCC_TPL[o]||['memories'])[0];
+
+/* ------------------------- BÌA & ÂM THANH GỐC / COVER & SOUND ------------------------- */
+function toggleOrigSound(){const m=mainTrack();snapshot();m.muted=!m.muted;changed();toast(L(m.muted?'sndMuted':'sndUnmuted'))}
+function coverSheet(){openSheet(L('coverT'),b=>{const cur=P.cover||projThumb(P);if(cur)b.appendChild(el('div',{class:'covPrev',style:`background-image:url(${cur})`}));
+ b.appendChild(el('p',{class:'note',style:'text-align:left',text:L('coverNote')}));
+ b.appendChild(el('button',{class:'pri big',html:svg('crop')+' '+L('coverUse'),onclick:()=>{const s=document.createElement('canvas'),k=240/Math.max(cv.width,cv.height);s.width=Math.round(cv.width*k);s.height=Math.round(cv.height*k);s.getContext('2d').drawImage(cv,0,0,s.width,s.height);P.cover=s.toDataURL('image/jpeg',.82);scheduleSave();toast(L('coverSet'));SH.refresh();renderTimeline()}}));
+ if(P.cover)b.appendChild(el('button',{class:'big',style:'margin-top:10px',text:L('coverReset'),onclick:()=>{delete P.cover;scheduleSave();SH.refresh()}}))})}
+
+/* ------------------------- XUẤT KIỂU VIVAVIDEO / EXPORT v2 ------------------------- */
+const RES=[['2160','4K Ultra HD',30],['1080','1080P Full HD',8],['720','720P HD',5],['480','480P',2.5]];
+const FPSV=[24,25,30,50,60];
+Object.assign(EX,{res:store.get('vs_res','1080'),open:false});if(!FPSV.includes(EX.fps))EX.fps=30;
+function exDims(){if(EX.res==='gif'){const[w,h]=ASPECTS[P.aspect];const k=480/Math.min(w,h);return[Math.round(w*k/2)*2,Math.round(h*k/2)*2]}
+ const pr=EX.preset&&EX.preset!=='proj'?PRESETS.find(p=>p.id===EX.preset):null;let w,h;if(pr){w=pr.w;h=pr.h}else[w,h]=ASPECTS[P.aspect]||ASPECTS['9:16'];const k=(+EX.res||1080)/Math.min(w,h);return[Math.round(w*k/2)*2,Math.round(h*k/2)*2]}
+function exMbps(r=EX.res){const x=RES.find(z=>z[0]===r);return(x?x[2]:8)*(EX.fps>30?1.5:1)}
+function exSize(r){const d=projectEnd();if(r==='gif')return'';const mb=(exMbps(r)+.19)*d/8;return'~'+(mb<1?mb.toFixed(1):Math.round(mb))+'M'}
+function exportSheet(){if(!P)return;if(projectEnd()<=0){toast(L('emptyTl'));return}if(EX.state!=='running'){EX.state='idle';EX.result=null}if(!EX.preset)EX.preset='proj';
+ openSheet(L('exportTitle'),b=>{
+  if(EX.state==='running'){b.appendChild(el('div',{class:'exPct',id:'exTxt',text:'0%'}));b.appendChild(el('div',{class:'bar',style:'margin:6px 0 10px'},[el('i',{id:'exBar'})]));b.appendChild(el('p',{class:'note',style:'font-weight:700;color:var(--text)',text:L('exporting')}));return}
+  const opts=RES.map(r=>[r[0],r[1]]);if(DESK)opts.push(['gif','GIF']);const cur=opts.find(o=>o[0]===EX.res)||opts[1];
+  b.appendChild(el('div',{class:'exL',text:L('res')}));const dd=el('div',{class:'resDD'+(EX.open?' open':'')});
+  dd.appendChild(el('button',{class:'resRow cur',html:`<b>${cur[1]}</b><small>${exSize(cur[0])}</small><span class="chev">${svg('chev')}</span>`,onclick:()=>{EX.open=!EX.open;SH.refresh()}}));
+  if(EX.open)opts.filter(o=>o!==cur).forEach(o=>dd.appendChild(el('button',{class:'resRow',html:`<b>${o[1]}</b><small>${exSize(o[0])}</small>`,onclick:()=>{EX.res=o[0];store.set('vs_res',o[0]);EX.open=false;SH.refresh()}})));b.appendChild(dd);
+  if(EX.res==='2160')b.appendChild(el('p',{class:'note',style:'text-align:left;margin-top:6px',text:L('slowNote')}));
+  if(EX.res!=='gif'){b.appendChild(el('div',{class:'exL',text:L('fpsT')}));const rg=el('input',{type:'range',min:0,max:4,step:1,class:'fpsR'});rg.value=FPSV.indexOf(EX.fps);
+   const lab=el('div',{class:'fpsL'});const paint=()=>{lab.innerHTML=FPSV.map(v=>`<span class="${v===EX.fps?'on':''}">${v}F</span>`).join('')};rg.oninput=()=>{EX.fps=FPSV[+rg.value];paint();const s=b.querySelector('.resRow.cur small');if(s)s.textContent=exSize(EX.res)};paint();b.appendChild(rg);b.appendChild(lab)}
+  const det=el('details',{class:'exMore'},[el('summary',{text:L('moreOpt')})]);det.open=!!EX.moreOpen;det.ontoggle=()=>EX.moreOpen=det.open;
+  det.appendChild(el('span',{class:'lbl',text:L('frameOpt')}));const g=el('div',{class:'cards'});PRESETS.filter(p=>p.id!=='yt4k').forEach(p=>{const name=p.id==='proj'?L('projFrame'):p.name,sub=p.id==='proj'?P.aspect:p.sub.split(' · ').pop();g.appendChild(el('button',{class:'card'+(EX.preset===p.id?' on':''),html:`<div class="pv">${svg(p.ic)}</div><span><b>${esc(name)}</b><br>${sub}</span>`,onclick:()=>{EX.preset=p.id;SH.refresh()}}))});det.appendChild(g);
+  det.appendChild(el('button',{class:'fillT'+(EX.fill?' on':''),html:`<span class="sw2"><i></i></span><span><b>${L('autoFill')}</b><br><small>${L('autoFillNote')}</small></span>`,onclick:()=>{EX.fill=!EX.fill;store.set('vs_fill',EX.fill);SH.refresh()}}));
+  if(DESK&&EX.res!=='gif'){det.appendChild(el('span',{class:'lbl',text:L('format')}));det.appendChild(chips(FORMATS_DESK.filter(f=>f[0]!=='gif'),EX.fmt,v=>{EX.fmt=v;SH.refresh()}))}
+  b.appendChild(det);
+  b.appendChild(el('button',{class:'exGo',html:`<span>${L('exportGo')}</span>${svg('arrowR')}`,onclick:startExport}));b.appendChild(el('p',{class:'note',text:(DESK?'':L('webFormats')+' ')+L('realtime')}))},{tall:true})}
+async function startExport(){const mime=pickMime();if(!mime){toast(L('noRecorder'),5000);return}ensureAudio();unlockAll();
+ const[w,h]=exDims();const fps=EX.res==='gif'?15:EX.fps;
+ await saveNow();pause();ensureAudio();RT.sel=null;renderTools();EX.state='running';SH.refresh();
+ const prevW=cv.width,prevH=cv.height;cv.width=w;cv.height=h;if(!RT.dest)RT.dest=RT.ac.createMediaStreamDestination();try{RT.master.disconnect(RT.ac.destination)}catch(_){}RT.master.connect(RT.dest);
+ const vs=cv.captureStream(fps);const stream=new MediaStream([...vs.getVideoTracks(),...RT.dest.stream.getAudioTracks()]);
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round(exMbps(EX.res==='gif'?'480':EX.res)*1e6),audioBitsPerSecond:192000});const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};const stopped=new Promise(r=>rec.onstop=r);
+ RT.exporting=true;seek(0);await new Promise(r=>setTimeout(r,600));rec.start(500);RT.onEnd=()=>setTimeout(()=>rec.stop(),250);play();await stopped;
+ RT.exporting=false;vs.getTracks().forEach(t=>t.stop());try{RT.master.disconnect(RT.dest)}catch(_){}RT.master.connect(RT.ac.destination);cv.width=prevW;cv.height=prevH;
+ const ext=mime.includes('mp4')?'mp4':'webm';const blob=new Blob(chunks,{type:mime.split(';')[0]});const name=safeName(P.name)+'_'+(EX.res==='gif'?'GIF':EX.res==='2160'?'4K':EX.res+'P')+'.'+ext;const r={blob,name};
+ if(DESK){try{const x=await DESK.saveExport({data:await blob.arrayBuffer(),srcExt:ext,format:EX.res==='gif'?'gif':EX.fmt,fps,name:safeName(P.name)});if(x&&x.path)r.path=x.path;else{EX.state='idle';SH.refresh();return}}catch(e){r.error=L('convertFail')+': '+(e.message||e)}}
+ else if(!canShareFiles(new File([blob],name,{type:blob.type})))download(blob,name);
+ EX.state='done';EX.result=r;$('#sheet').classList.remove('show');SH.build=null;fitApp();renderAll();openShare(r)}
+
+/* ------------------------- MÀN HÌNH CHIA SẺ / SHARE ------------------------- */
+const SHI={dl:'<path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/>',chat:'<path d="M4 11.5a8 7 0 1 1 3.5 5.8L4 19l1-3.4A6.7 6.7 0 0 1 4 11.5z"/>',people:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.2c2.6-.3 4.5 1.3 5 4.3"/>',
+ bolt:'<path d="M4 12a8 7.5 0 1 1 4 6.5L4 20l1.2-3.6A7.2 7.2 0 0 1 4 12z"/><path d="M8 13.5l3-3 2.2 2 3-3"/>',note:'<path d="M13 4v10.5a3.5 3.5 0 1 1-3-3.4"/><path d="M13 4c.5 2.5 2.4 4 5 4.2"/>',play:'<rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="M10.2 9.2l4.8 2.8-4.8 2.8z" fill="currentColor"/>',
+ cam:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.8" cy="7.2" r=".8" fill="currentColor"/>',clap:'<rect x="4" y="5" width="16" height="14" rx="4"/><path d="M4 9.5h16M8.5 5l2 4.5M13.5 5l2 4.5"/><path d="M10.5 12.5l4 2.2-4 2.2z" fill="currentColor"/>',
+ phone:'<path d="M4 12a8 8 0 1 1 3.4 6.5L4 20l1.4-3.3A7.9 7.9 0 0 1 4 12z"/><path d="M9.2 8.6c.4 2.8 2.6 5 5.5 5.6l1-1.3-1.6-1-.8.8c-1-.5-1.8-1.3-2.3-2.3l.8-.8-1-1.6z" fill="currentColor"/>',plane:'<path d="M3.5 11.5L20 4.5l-3 15-5.2-4.3-2.8 2.6.3-4.3L17 6.8 7.6 13z"/>',
+ hash:'<path d="M5 9h15M4 15h15M10 4L8 20M16 4l-2 16"/>',ghost:'<path d="M12 4c3.3 0 5 2.4 5 5.3v2.2l2 1.2-2.2.8c-.5 1.6-1.7 2.4-2.8 2.6.3.9 1.3 1.4 2.5 1.6-1.4.9-3 .9-4.5.3-1.5.6-3.1.6-4.5-.3 1.2-.2 2.2-.7 2.5-1.6-1.1-.2-2.3-1-2.8-2.6L5 12.7l2-1.2V9.3C7 6.4 8.7 4 12 4z"/>',
+ sig:'<circle cx="12" cy="12" r="7.5"/><path d="M8.5 12h7M12 8.5v7"/>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',dots:'<circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/>'};
+const SHARE_T=[{k:'save',l:'saveVid',bg:'#ffffff',fg:'#111',ic:'dl'},{k:'zalo',n:'Zalo',bg:'#0068ff',ic:'chat',url:'https://chat.zalo.me/'},{k:'fb',n:'Facebook',bg:'#1877f2',ic:'people',url:'https://www.facebook.com/'},
+ {k:'msg',n:'Messenger',bg:'linear-gradient(45deg,#0a7cff,#a334fa,#ff6968)',ic:'bolt',url:'https://www.messenger.com/'},{k:'tt',n:'TikTok',bg:'#111111',fg:'#fff',ic:'note',url:'https://www.tiktok.com/upload',bd:'#2b2b2b'},
+ {k:'yt',n:'YouTube',bg:'#ff0033',ic:'play',url:'https://www.youtube.com/upload'},{k:'ig',n:'Instagram',bg:'linear-gradient(45deg,#f9b13a,#e5306a 55%,#8a3ab9)',ic:'cam',url:'https://www.instagram.com/'},
+ {k:'reels',n:'Reels',bg:'#ffffff',fg:'#e5306a',ic:'clap',url:'https://www.instagram.com/'},{k:'wa',n:'WhatsApp',bg:'#25d366',ic:'phone',url:'https://web.whatsapp.com/'},
+ {k:'tg',n:'Telegram',bg:'#229ed9',ic:'plane',url:'https://web.telegram.org/'},{k:'x',n:'X',bg:'#000000',ic:'hash',url:'https://x.com/compose/post',bd:'#2b2b2b'},
+ {k:'snap',n:'Snapchat',bg:'#fffc00',fg:'#111',ic:'ghost',url:'https://www.snapchat.com/'},{k:'signal',n:'Signal',bg:'#3a76f0',ic:'sig'},{k:'files',l:'saveFiles',bg:'#2c3038',ic:'folder'},{k:'more',l:'moreApps',bg:'#2c3038',ic:'dots'}];
+const SHR={r:null,file:null,url:null};
+function canShareFiles(f){try{return!!(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}))}catch(_){return false}}
+function openShare(r){SHR.r=r;if(SHR.url)URL.revokeObjectURL(SHR.url);SHR.url=r.blob?URL.createObjectURL(r.blob):null;SHR.file=r.blob?new File([r.blob],r.name,{type:r.blob.type||'video/mp4'}):null;
+ const v=$('#shVid');v.muted=true;v.poster=P&&(P.cover||projThumb(P))||'';if(SHR.url){v.src=SHR.url;v.play().catch(()=>{})}$('#shSnd').style.display='';
+ $('#shMsg').textContent=r.error?'⚠ '+r.error:(r.path?L('savedAt')+r.path:L('exportedOk')+' '+L('shareHint'));
+ const row=$('#shRow');row.innerHTML='';SHARE_T.forEach(t=>{const n=t.l?L(t.l):t.n;row.appendChild(el('button',{class:'stile',onclick:()=>shareTo(t,n)},[el('i',{style:`background:${t.bg};color:${t.fg||'#fff'}${t.bd?';box-shadow:inset 0 0 0 1.5px '+t.bd:''}`,html:`<svg viewBox="0 0 24 24" aria-hidden="true">${SHI[t.ic]}</svg>`}),el('span',{text:n})]))});
+ $('#share').classList.add('show');row.scrollLeft=0}
+function closeShare(){const v=$('#shVid');try{v.pause()}catch(_){}v.removeAttribute('src');v.load();$('#share').classList.remove('show')}
+async function shareTo(t,n){const r=SHR.r;if(!r)return;
+ if(DESK&&r.path){if(t.k==='yt')return ytSheetOver(r.path);if(t.k==='save'||t.k==='files'||t.k==='more'){toast(L('savedAt')+r.path,5000);return}if(t.url)window.open(t.url,'_blank');toast(L('savedAt')+r.path,6000);return}
+ if(!SHR.file)return;if(t.k==='files'){download(r.blob,r.name);return}
+ if(canShareFiles(SHR.file)){toast(t.k==='save'?L('pickSave'):t.k==='more'?L('shareHint'):L('pickInSheet').replace('{A}',n),5000);
+  try{await navigator.share({files:[SHR.file],title:P?P.name:'MinhDucStudio'});return}catch(e){if(e&&e.name==='AbortError')return}}
+ await download(r.blob,r.name);if(t.url){window.open(t.url,'_blank','noopener');toast(L('dlOpen').replace('{A}',n),6000)}}
+function ytSheetOver(path){closeShare();ytSheet(path)}
 
 /* ------------------------- KHỞI ĐỘNG / BOOT ------------------------- */
 function renderAll(){renderTimeline();renderTools()}
@@ -1265,7 +1469,7 @@ function bind(){
  $('#bHome').onclick=showHome;$('#bHelp').onclick=$('#hHelp').onclick=()=>{renderGuide();$('#guideModal').classList.add('show')};$('#guideClose').onclick=()=>$('#guideModal').classList.remove('show');
  $('#langBtn').onclick=$('#hLang').onclick=()=>setLang(LANG==='vi'?'en':'vi');$$('#actLang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
  $('#pname').onclick=async()=>{if(!P)return;const n=await askText(L('projName'),P.name);if(n){P.name=n;scheduleSave();renderTimeline()}};
- $('#expBtn').onclick=exportSheet;$('#emptyAdd').onclick=()=>pickFiles('auto');$('#hNew').onclick=newProjectSheet;$('#hQuick').onclick=quickSheet;$('#emptyQuick').onclick=quickSheet;$('#tourNext').onclick=()=>{tourI++;if(tourI>=TOUR.length)endTour();else showTourStep()};$('#tourSkip').onclick=endTour;$('#guideTour').onclick=()=>{$('#guideModal').classList.remove('show');if(P&&!$('#home').classList.contains('show'))startTour(false);else toast(L('tourNeedProject'))};$('#hRestore').onclick=()=>$('#restoreIn').click();
+ $('#expBtn').onclick=exportSheet;$('#emptyAdd').onclick=()=>pickFiles('auto');$('#hNew').onclick=()=>{HOME.tool=null;pickFiles('newp','video/*,image/*,.mkv,.avi,.mov,.heic,.3gp,.mts,.m2ts')};$('#nCreate').onclick=()=>homeTab('create');$('#nMine').onclick=()=>homeTab('mine');$('#hBanner').onclick=()=>{QC.tpl=occTplKey(HOME.occ);QC.title='';quickSheet()};$('#shBack').innerHTML=svg('back2');$('#shFull').innerHTML=svg('full');$('#shSnd').innerHTML=svg('volOff');$('#shBack').onclick=$('#shEdit').onclick=closeShare;$('#shHome').onclick=()=>{closeShare();showHome()};$('#shVid').onclick=$('#shSnd').onclick=()=>{const v=$('#shVid');v.muted=!v.muted;v.play().catch(()=>{});$('#shSnd').innerHTML=svg(v.muted?'volOff':'volume')};$('#shFull').onclick=()=>{const v=$('#shVid');try{(v.webkitEnterFullscreen||v.requestFullscreen||v.webkitRequestFullscreen).call(v)}catch(_){}};$('#emptyQuick').onclick=quickSheet;$('#tourNext').onclick=()=>{tourI++;if(tourI>=TOUR.length)endTour();else showTourStep()};$('#tourSkip').onclick=endTour;$('#guideTour').onclick=()=>{$('#guideModal').classList.remove('show');if(P&&!$('#home').classList.contains('show'))startTour(false);else toast(L('tourNeedProject'))};$('#hRestore').onclick=()=>$('#restoreIn').click();
  $('#restoreIn').onchange=e=>{if(e.target.files[0])restoreProject(e.target.files[0]);e.target.value=''};$('#fileIn').onchange=e=>{const f=[...(e.target.files||[])];e.target.value='';if(f.length){busy(L('busyImport')+' 0/'+f.length+'…');onFiles(f).catch(err=>{busy(null);toast(L('importFail')+': '+(err&&err.message||err),6000)})}};
  $('#playBtn').onclick=()=>RT.playing?pause():play();$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bFull').onclick=()=>{const s=$('#stage');try{(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}catch(_){}};
  $('#shOk').onclick=closeSheet;$('#shX').onclick=closeSheet;
@@ -1294,7 +1498,7 @@ function bind(){
  const tryAct=()=>{if(cyrb53($('#actInput').value.trim())===ACT_HASH){store.set('vs_act',ACT_HASH);$('#actModal').classList.remove('show');toast(L('actOk'));startApp()}else $('#actErr').textContent=L('actWrong')};
  $('#actBtn').onclick=tryAct;$('#actInput').onkeydown=e=>{if(e.key==='Enter')tryAct()};
  if(DESK&&DESK.onUpdate)DESK.onUpdate(showUpdate);if(DESK&&DESK.onUploadProgress)DESK.onUploadProgress(p=>{const b=$('#ytBar'),t=$('#ytTxt');if(b)b.style.width=p+'%';if(t)t.textContent=L('uploading')+' '+p+'%'})}
-async function startApp(){const last=store.get('vs_last',null);if(last&&await dbGet('projects',last))await openProject(last);else showHome()}
+async function startApp(){showHome()}
 window.addEventListener('unhandledrejection',e=>{busy(null);toast('⚠ '+((e.reason&&e.reason.message)||e.reason),6000)});
 (async function boot(){applyI18n();bind();renderGuide();updUndo();requestAnimationFrame(frame);
  if(store.get('vs_act',null)!==ACT_HASH){$('#actModal').classList.add('show');return}await startApp()})();

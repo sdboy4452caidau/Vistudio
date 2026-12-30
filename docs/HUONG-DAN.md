@@ -2,60 +2,75 @@
 
 
 ## Cách nhanh nhất: Tạo video tự động
-Ở màn hình **Dự án của tôi**, bấm nút cam **Tạo video tự động**. Chọn kiểu video (Kỷ niệm, Du lịch, Vlog, Sôi động, Điện ảnh, Tình yêu, Gia đình, Sinh nhật, Đám cưới, Tết, Năm mới, Giáng sinh), chọn khung hình, gõ tên nếu muốn, rồi chọn ảnh/video. App tự thêm chuyển cảnh, bộ lọc, hiệu ứng, chữ và nhạc nền. Bấm ▶ để xem, bấm **XUẤT** để lưu. Lần đầu mở, app hướng dẫn từng bước; muốn xem lại thì bấm ❔ rồi **Xem hướng dẫn từng bước**.
+
+Ở trang chủ, bấm ô cam **Tạo tự động** trong **Công cụ phổ biến**, bấm banner dịp lễ, hoặc chạm một mẫu video bên dưới. Chọn kiểu video (Kỷ niệm, Du lịch, Vlog, Sôi động, Điện ảnh, Tình yêu, Gia đình, Sinh nhật, Đám cưới, Tết, Năm mới, Giáng sinh), chọn khung hình, gõ tên nếu muốn, rồi chọn ảnh/video. App tự thêm chuyển cảnh, bộ lọc, hiệu ứng, chữ và nhạc nền. Bấm ▶ để xem, bấm **XUẤT** để lưu. Lần đầu mở, app hướng dẫn từng bước; muốn xem lại thì bấm ❔ rồi **Xem hướng dẫn từng bước**.
 
 
 ## 1. Bắt đầu
-Nhập mã kích hoạt ở lần đầu. Ở màn hình **Dự án của tôi**, bấm nút vàng **Tạo dự án mới**, đặt tên và chọn khung: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. Nút **VI/EN** ở góc trên để đổi ngôn ngữ.
+
+Nhập mã kích hoạt ở lần đầu. Ở trang chủ, bấm ô cam lớn **DỰ ÁN MỚI** rồi chọn ảnh/video: app tự tạo dự án, tự chọn khung theo ảnh đầu tiên (dọc 9:16, ngang 16:9). Dự án gần đây nằm ngay dưới; chạm để làm tiếp. Các ô **Công cụ phổ biến** (Chữ, Nhạc, Hiệu ứng, Chuyển cảnh, Bộ lọc, Tốc độ…) tạo dự án và mở thẳng công cụ đó. Thẻ **Của tôi** ở dưới cùng liệt kê mọi dự án. Đổi khung sau bằng nút **Khung hình**. Nút **VI/EN** ở góc trên để đổi ngôn ngữ.
 
 
 ## 2. Thêm video, ảnh
+
 Bấm **＋ Thêm video / ảnh** hoặc ô **＋** ở cuối dải ảnh. Các clip tự xếp nối tiếp nhau.
 
 
 ## 3. Di chuyển trên video
+
 Vuốt dải ảnh sang trái/phải. **Vạch trắng ở giữa** là vị trí đang xem. Dùng hai ngón tay để phóng to/thu nhỏ timeline. Bấm ▶ để xem thử.
 
 
 ## 4. Chỉnh một clip
+
 **Chạm vào clip**: clip có viền vàng và thanh công cụ dưới cùng đổi sang các nút của clip đó: **Cắt** (tách tại vạch trắng), **Tốc độ**, **Âm lượng**, **Bộ lọc**, **Điều chỉnh**, **Chuyển cảnh**, **Khung & Zoom**, **Sắp xếp**, **Nhân bản**. Nút **Xoá** (màu đỏ) nằm ngay cạnh **‹ Xong**; xoá nhầm thì bấm ↶ để hoàn tác. Muốn xoá một đoạn ở giữa clip: đặt vạch trắng ở đầu đoạn, bấm **Cắt**; đặt ở cuối đoạn, bấm **Cắt**; chọn đoạn ở giữa rồi bấm **Xoá**. Kéo hai tay cầm vàng ở hai đầu clip để cắt ngắn/kéo dài: độ dài và khung hình thay đổi ngay khi ngón tay còn trên màn hình (bong bóng vàng hiện số giây); kéo sát mép màn hình để timeline tự cuộn. Nhạc 'Theo video' và hiệu ứng 'Toàn bộ video' tự co giãn khi video thay đổi; kéo dài nhạc quá độ dài bài thì nhạc tự lặp lại. Bấm **‹ Xong** để quay lại.
 
 
 ## 5. Chuyển cảnh
+
 Chạm ô nhỏ giữa hai clip (hoặc nút **Chuyển cảnh** để áp dụng cho tất cả). Có 23 kiểu chia 5 nhóm: Cơ bản, Trượt, Quét, Chuyển động, Hiệu ứng, mỗi kiểu có hình động xem trước; chọn **Ngẫu nhiên** để mỗi đoạn một kiểu. Chỉnh **Thời gian chuyển cảnh** từ 0 đến 30 giây bằng thanh kéo, nút −/+ (0.1 giây) hoặc nút chọn nhanh; 0 giây là cắt thẳng; chuyển cảnh không dài hơn clip ngắn hơn; app tự phát thử đoạn chuyển. Hai clip chồng lên nhau trong lúc chuyển, âm thanh cũng chuyển mượt.
 
 
 ## 6. Nhạc
+
 Chạm **♪ Thêm nhạc**. Thẻ **Nhạc có sẵn**: 13 thể loại nhạc không lời do app tự sáng tác, miễn phí bản quyền; chọn độ dài **Theo video**, 1, 3 hoặc **5 phút** (bấm ▶ để nghe thử). Thẻ **Từ máy**: chọn file nhạc trong app Tệp. Thẻ **Nguồn miễn phí**: các trang tải nhạc hợp pháp. Nhạc từ máy chèn tại vạch trắng. Chạm vào nhạc để chỉnh âm lượng, nhỏ dần vào/ra, cắt. Kéo nhạc đang chọn để dời vị trí.
 
 
 ## 7. Chữ tiếng Việt
+
 Chạm **T Thêm chữ**, gõ nội dung. Các thẻ: **Phông chữ** (khoảng 100 phông có dấu tiếng Việt, chia nhóm Không chân, Có chân, Viết tay, Trang trí, có ô tìm kiếm; nhập thêm font riêng .ttf/.otf), **Màu**, **Kiểu**, **Hiệu ứng**, **Vị trí**. Kéo chữ trực tiếp trên khung hình để di chuyển.
 
 
 ## 8. Bộ lọc & điều chỉnh
+
 Khi **không chọn clip**, Bộ lọc/Điều chỉnh áp dụng cho **toàn bộ video**. Khi chọn một clip, chỉ áp dụng cho clip đó.
 
 
 ## Hiệu ứng & theo mùa
+
 Bấm **Hiệu ứng**. Thẻ **Theo mùa** tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm **chữ theo dịp**: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động, Khung (52 hiệu ứng, có hình động xem trước). Dịp có sẵn: Năm mới, Tết, Giáng sinh, Valentine, 8/3, 20/10, 1/6, Trung thu, 20/11, Sinh nhật, Đám cưới, 4 mùa. Chọn **Từ vạch trắng** hoặc **Toàn bộ video**. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.
 
 
 ## 9. Lồng hình
+
 Nút **Lồng hình** đặt một video/ảnh nhỏ lên trên video chính (logo, khung phụ). Kéo trên khung hình để di chuyển.
 
 
 ## 10. Thư viện & thư mục
+
 Nút **Media** mở thư viện, tự chia nhóm Video, Ảnh, Nhạc, Font, Chưa dùng, Mới nhập. Tạo thư mục riêng, bấm ⋯ trên media để chuyển thư mục hoặc xoá.
 
 
 ## 11. Tạm dừng & làm tiếp
-Mọi thay đổi **tự lưu**. Bấm ✕ để về danh sách dự án; mở lại để làm tiếp đúng chỗ cũ. Bấm ⋯ trên dự án để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc xoá.
+
+Mọi thay đổi **tự lưu**. Bấm ✕ để về trang chủ; chạm dự án ở dải dự án (hoặc thẻ **Của tôi**) để làm tiếp đúng chỗ cũ. Ô **BÌA** bên trái dải ảnh chọn ảnh bìa; nút **Âm thanh** bật/tắt tiếng gốc của video. Bấm ⋯ trên dự án để đổi tên, đánh dấu hoàn thành, nhân bản, sao lưu hoặc xoá.
 
 
 ## 12. Xuất video
-Bấm **XUẤT**, chọn nền tảng (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), chất lượng, fps rồi bấm **XUẤT VIDEO**. Công tắc **Tự động lấp đầy khung hình** (bật sẵn) giúp video luôn kín màn hình trên mọi nền tảng, không viền đen. Giữ màn hình mở cho đến khi xong. Bản máy tính đăng thẳng lên YouTube.
+
+Bấm **XUẤT**, chọn **Độ phân giải** (4K, 1080P, 720P, 480P, kèm dung lượng ước tính) và kéo thanh **Số khung hình/giây** (24–60), rồi bấm nút cam **XUẤT**. **Tuỳ chọn khác**: khung theo nền tảng và công tắc **Tự động lấp đầy khung hình** (bật sẵn, không viền đen). Giữ màn hình mở cho đến khi xong. Xong sẽ hiện màn hình **Chia sẻ với bạn bè**: **Lưu video** (chọn "Lưu video" để vào app Ảnh), Zalo, Facebook, Messenger, TikTok, YouTube, Instagram, Reels, WhatsApp, Telegram, X, Snapchat, Signal, Lưu vào Tệp. Trên iPhone, chạm một ô sẽ mở bảng chia sẻ, chọn đúng app đó. Bản máy tính đăng thẳng lên YouTube.
 
 
 ## 13. Cập nhật
+
 Bản máy tính tự tải bản mới; bản web luôn là bản mới nhất.

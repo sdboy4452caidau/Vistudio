@@ -2,60 +2,75 @@
 
 
 ## Fastest way: Auto-create a video
-On **My projects**, tap the orange **Auto-create a video** button. Pick a style (Memories, Travel, Vlog, Energetic, Cinematic, Love, Family, Birthday, Wedding, Lunar New Year, New Year, Christmas), a frame, an optional name, then your photos/videos. The app adds transitions, filters, effects, a title and background music. Tap ▶ to watch and **EXPORT** to save. A step-by-step walkthrough appears the first time; replay it from ❔ → **Step-by-step walkthrough**.
+
+On the home screen, tap the orange **Auto create** tile under **Popular tools**, the holiday banner, or a template below. Pick a style (Memories, Travel, Vlog, Energetic, Cinematic, Love, Family, Birthday, Wedding, Lunar New Year, New Year, Christmas), a frame, an optional name, then your photos/videos. The app adds transitions, filters, effects, a title and background music. Tap ▶ to watch and **EXPORT** to save. A step-by-step walkthrough appears the first time; replay it from ❔ → **Step-by-step walkthrough**.
 
 
 ## 1. Start
-Enter the activation code the first time. On **My projects**, tap the yellow **New project** button, name it and pick a frame: 9:16 (TikTok/Shorts/Reels), 16:9 (YouTube), 1:1, 4:5. The **VI/EN** button switches language.
+
+Enter the activation code the first time. On the home screen, tap the big orange **NEW PROJECT** card and pick photos/videos: the app creates the project and picks the frame from the first item (portrait 9:16, landscape 16:9). Recent projects sit just below; tap one to continue. **Popular tools** tiles (Text, Music, Effects, Transition, Filter, Speed…) create a project and open that tool. The **Mine** tab at the bottom lists all projects. Change the frame later with **Frame**. The **VI/EN** button switches language.
 
 
 ## 2. Add videos & photos
+
 Tap **＋ Add video / photo** or the **＋** tile at the end of the filmstrip. Clips line up one after another.
 
 
 ## 3. Move through the video
+
 Swipe the filmstrip left/right. The **white line in the middle** is the current position. Pinch with two fingers to zoom the timeline. Tap ▶ to preview.
 
 
 ## 4. Edit a clip
+
 **Tap a clip**: it gets a yellow border and the bottom bar switches to its tools: **Split** (at the white line), **Speed**, **Volume**, **Filter**, **Adjust**, **Transition**, **Frame & Zoom**, **Reorder**, **Duplicate**. The red **Delete** button sits right next to **‹ Done**; tap ↶ to undo a mistake. To remove a middle part: put the white line at its start, tap **Split**; at its end, tap **Split**; select the middle piece and tap **Delete**. Drag the yellow handles to trim: length and preview update live while your finger is on the screen (a yellow bubble shows the seconds); drag to the screen edge to auto-scroll. 'Match video' music and 'Whole video' effects stretch automatically when the video changes; music longer than its track loops automatically. Tap **‹ Done** to go back.
 
 
 ## 5. Transitions
+
 Tap the small square between two clips (or the **Transition** button to apply to all). 23 styles in 5 groups: Basic, Slide, Wipe, Motion, Effects, each with an animated preview; pick **Random** for a different one per cut. Set the **Transition duration** from 0 to 30 seconds with the slider, −/+ buttons (0.1 s) or quick buttons; 0 s is a straight cut; a transition can't be longer than the shorter clip; the app plays the cut for you. Both clips overlap during the transition and the sound crossfades.
 
 
 ## 6. Music
+
 Tap **♪ Add music**. **Built-in**: 13 genres of copyright-free instrumental music composed by the app; choose **Match video**, 1, 3 or **5 minutes** (tap ▶ to preview). **From device**: pick a file from the Files app. **Free sources**: sites with legal free music. Music from your device is placed at the white line. Tap the music to change volume, fades or split it. Drag a selected music clip to move it.
 
 
 ## 7. Vietnamese text
+
 Tap **T Add text** and type. Tabs: **Font** (about 100 Vietnamese-ready fonts in Sans, Serif, Handwriting, Display groups with search; import your own .ttf/.otf), **Color**, **Style**, **Animation**, **Position**. Drag text right on the preview to move it.
 
 
 ## 8. Filters & adjust
+
 With **no clip selected**, Filter/Adjust apply to the **whole video**; with a clip selected, only to that clip.
 
 
 ## Effects & seasons
+
 Tap **Effects**. The **Seasonal** tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus **occasion titles**: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion, Frames (52 effects with animated previews). Occasions: New Year, Lunar New Year, Christmas, Valentine, Women's Day, Children's Day, Mid-Autumn, Teachers' Day, Birthday, Wedding, 4 seasons. Choose **From the white line** or **Whole video**. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.
 
 
 ## 9. Overlay
+
 **Overlay** puts a small video/photo on top of the main video (logo, picture-in-picture). Drag it on the preview to move.
 
 
 ## 10. Library & folders
+
 **Media** opens the library, auto-grouped into Video, Photos, Music, Fonts, Unused, Recent. Create folders; tap ⋯ on an item to move or delete it.
 
 
 ## 11. Pause & resume
-Everything **autosaves**. Tap ✕ to go back to your projects; reopen to continue where you left off. Tap ⋯ on a project to rename, mark finished, duplicate, back up or delete.
+
+Everything **autosaves**. Tap ✕ to go home; tap a project in the strip (or the **Mine** tab) to continue where you left off. The **COVER** tile left of the filmstrip sets the cover; **Sound** turns the video's original sound on/off. Tap ⋯ on a project to rename, mark finished, duplicate, back up or delete.
 
 
 ## 12. Export
-Tap **EXPORT**, choose a platform (YouTube, Shorts/TikTok/Reels, Instagram, Facebook), quality and fps, then **EXPORT VIDEO**. The **Auto-fill the frame** switch (on by default) keeps the video full-screen on every platform with no black bars. Keep the screen on until it finishes. The computer app uploads straight to YouTube.
+
+Tap **EXPORT**, pick a **Resolution** (4K, 1080P, 720P, 480P, with estimated size) and slide the **Frame rate** (24–60), then tap the orange **EXPORT**. **More options**: platform frame and **Auto-fill the frame** (on by default, no black bars). Keep the screen on until it finishes. The **Share with friends** screen follows: **Save video** (pick "Save Video" to put it in Photos), Zalo, Facebook, Messenger, TikTok, YouTube, Instagram, Reels, WhatsApp, Telegram, X, Snapchat, Signal, Save to Files. On iPhone a tile opens the share sheet; pick that app. The computer app uploads straight to YouTube.
 
 
 ## 13. Updates
+
 The computer app downloads new versions itself; the web version is always current.
