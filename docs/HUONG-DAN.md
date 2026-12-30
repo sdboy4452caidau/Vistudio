@@ -28,7 +28,7 @@ Vuốt dải ảnh sang trái/phải. **Vạch trắng ở giữa** là vị tr�
 
 ## 5. Chuyển cảnh
 
-Chạm ô nhỏ giữa hai clip (hoặc nút **Chuyển cảnh** để áp dụng cho tất cả). Có 23 kiểu chia 5 nhóm: Cơ bản, Trượt, Quét, Chuyển động, Hiệu ứng, mỗi kiểu có hình động xem trước; chọn **Ngẫu nhiên** để mỗi đoạn một kiểu. Chỉnh **Thời gian chuyển cảnh** từ 0 đến 30 giây bằng thanh kéo, nút −/+ (0.1 giây) hoặc nút chọn nhanh; 0 giây là cắt thẳng; chuyển cảnh không dài hơn clip ngắn hơn; app tự phát thử đoạn chuyển. Hai clip chồng lên nhau trong lúc chuyển, âm thanh cũng chuyển mượt.
+Chạm ô nhỏ giữa hai clip (hoặc nút **Chuyển cảnh** để áp dụng cho tất cả). Có hơn 75 kiểu chia 7 nhóm: Cơ bản, Trượt, Quét, Hình khối, Chuyển động, Ánh sáng, Hiệu ứng, mỗi kiểu có hình động xem trước (nhãn **MỚI** là kiểu vừa thêm); chọn **Ngẫu nhiên** để mỗi đoạn một kiểu. Khi áp dụng cho tất cả, công tắc **Tự thêm chuyển cảnh này cho clip mới** (bật sẵn) tự gắn chuyển cảnh cho mọi video/ảnh thêm sau. Chỉnh **Thời gian chuyển cảnh** từ 0 đến 30 giây bằng thanh kéo, nút −/+ (0.1 giây) hoặc nút chọn nhanh; 0 giây là cắt thẳng; chuyển cảnh không dài hơn clip ngắn hơn; app tự phát thử đoạn chuyển. Hai clip chồng lên nhau trong lúc chuyển, âm thanh cũng chuyển mượt.
 
 
 ## 6. Nhạc
@@ -48,7 +48,7 @@ Khi **không chọn clip**, Bộ lọc/Điều chỉnh áp dụng cho **toàn b�
 
 ## Hiệu ứng & theo mùa
 
-Bấm **Hiệu ứng**. Thẻ **Theo mùa** tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm **chữ theo dịp**: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động, Khung (52 hiệu ứng, có hình động xem trước). Dịp có sẵn: Năm mới, Tết, Giáng sinh, Valentine, 8/3, 20/10, 1/6, Trung thu, 20/11, Sinh nhật, Đám cưới, 4 mùa. Chọn **Từ vạch trắng** hoặc **Toàn bộ video**. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.
+Bấm **Hiệu ứng**. Thẻ **Theo mùa** tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm **chữ theo dịp**: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động, Khung (khoảng 100 hiệu ứng, có hình động xem trước; nhãn **MỚI** là hiệu ứng vừa thêm). Dịp có sẵn: Năm mới, Tết, Giáng sinh, Valentine, 8/3, 20/10, 1/6, Trung thu, 20/11, Sinh nhật, Đám cưới, 4 mùa. Chọn **Từ vạch trắng** hoặc **Toàn bộ video**. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.
 
 
 ## 9. Lồng hình
@@ -73,4 +73,4 @@ Bấm **XUẤT**, chọn **Độ phân giải** (4K, 1080P, 720P, 480P, kèm dun
 
 ## 13. Cập nhật
 
-Bản máy tính tự tải bản mới; bản web luôn là bản mới nhất.
+Bản máy tính tự tải bản mới; bản web luôn là bản mới nhất. Kho hiệu ứng và chuyển cảnh còn tự cập nhật riêng: mỗi lần mở, app tải gói hiệu ứng mới nhất từ GitHub, không cần cài lại.

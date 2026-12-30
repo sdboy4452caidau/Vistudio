@@ -28,7 +28,7 @@ Swipe the filmstrip left/right. The **white line in the middle** is the current 
 
 ## 5. Transitions
 
-Tap the small square between two clips (or the **Transition** button to apply to all). 23 styles in 5 groups: Basic, Slide, Wipe, Motion, Effects, each with an animated preview; pick **Random** for a different one per cut. Set the **Transition duration** from 0 to 30 seconds with the slider, −/+ buttons (0.1 s) or quick buttons; 0 s is a straight cut; a transition can't be longer than the shorter clip; the app plays the cut for you. Both clips overlap during the transition and the sound crossfades.
+Tap the small square between two clips (or the **Transition** button to apply to all). Over 75 styles in 7 groups: Basic, Slide, Wipe, Shapes, Motion, Light, Effects, each with an animated preview (a **NEW** tag marks new ones); pick **Random** for a different one per cut. When applying to all, the **Add this transition to new clips automatically** switch (on by default) gives every clip you add later the same transition. Set the **Transition duration** from 0 to 30 seconds with the slider, −/+ buttons (0.1 s) or quick buttons; 0 s is a straight cut; a transition can't be longer than the shorter clip; the app plays the cut for you. Both clips overlap during the transition and the sound crossfades.
 
 
 ## 6. Music
@@ -48,7 +48,7 @@ With **no clip selected**, Filter/Adjust apply to the **whole video**; with a cl
 
 ## Effects & seasons
 
-Tap **Effects**. The **Seasonal** tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus **occasion titles**: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion, Frames (52 effects with animated previews). Occasions: New Year, Lunar New Year, Christmas, Valentine, Women's Day, Children's Day, Mid-Autumn, Teachers' Day, Birthday, Wedding, 4 seasons. Choose **From the white line** or **Whole video**. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.
+Tap **Effects**. The **Seasonal** tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus **occasion titles**: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion, Frames (about 100 effects with animated previews; a **NEW** tag marks new ones). Occasions: New Year, Lunar New Year, Christmas, Valentine, Women's Day, Children's Day, Mid-Autumn, Teachers' Day, Birthday, Wedding, 4 seasons. Choose **From the white line** or **Whole video**. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.
 
 
 ## 9. Overlay
@@ -73,4 +73,4 @@ Tap **EXPORT**, pick a **Resolution** (4K, 1080P, 720P, 480P, with estimated siz
 
 ## 13. Updates
 
-The computer app downloads new versions itself; the web version is always current.
+The computer app downloads new versions itself; the web version is always current. The effect and transition library also updates on its own: each time the app opens it downloads the latest effect pack from GitHub, no reinstall needed.
