@@ -280,6 +280,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
 #pool{position:fixed;left:-10000px;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
 </style>
 <style>
+.tool.hot svg{color:#ffb02e}.dotOn{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb02e;margin-left:4px;vertical-align:middle}
 .aiMode{margin-bottom:12px}.aiMode button{flex:1}.aiSteps{background:var(--panel2);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;margin-bottom:6px}
 #askMsg{white-space:pre-line;word-break:break-word}
 .mineBar{display:flex;gap:8px;margin:-4px 0 12px;flex-wrap:wrap}.mineBar button{display:flex;align-items:center;gap:6px}.mineBar .delSel{margin-left:auto;border-color:var(--danger)}.mineBar .delSel:disabled{opacity:.4}
@@ -426,7 +427,7 @@ body.sheeted #tlWrap,body.sheeted #tools{display:none}
    Lõi chỉ dùng Web API chuẩn: Canvas 2D, Web Audio,
    MediaRecorder, IndexedDB. Không dùng mã nguồn có bản quyền.
    ========================================================= */
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.6.0';
 const ACT_HASH='15b6f1ce29443d';            // băm của mã kích hoạt (mã gốc không nằm trong mã nguồn)
 const DESK=window.vstudio||null;            // cầu nối Electron (bản desktop)
 const FONTS=['Be Vietnam Pro','Roboto','Montserrat','Oswald','Lora','Playfair Display','Nunito','Dancing Script','Pacifico','Bangers'];
@@ -439,7 +440,7 @@ function cyrb53(str,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=
 
 /* ------------------------- BIỂU TƯỢNG / ICONS ------------------------- */
 const IC={
- close:'<path d="M6 6l12 12M18 6L6 18"/>',wand:'<path d="M4 20L15 9"/><path d="M13.5 7.5l3 3"/><path d="M18 3v3M16.5 4.5h3M20 10v2M19 11h2M9 3v2M8 4h2"/>',chev:'<path d="M6 9l6 6 6-6"/>',arrowR:'<path d="M4 12h15M13 6l6 6-6 6"/>',back2:'<path d="M15 5l-7 7 7 7"/>',volOff:'<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/>',camPlus:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3M9.5 9.5v5M7 12h5"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',motion:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M3 9V4h5M21 15v5h-5M16 4h5v5M8 20H3v-5"/>',wand:'<path d="M4 20L15 9"/><path d="M13.5 7.5l3 3"/><path d="M18 3v3M16.5 4.5h3M20 10v2M19 11h2M9 3v2M8 4h2"/>',chev:'<path d="M6 9l6 6 6-6"/>',arrowR:'<path d="M4 12h15M13 6l6 6-6 6"/>',back2:'<path d="M15 5l-7 7 7 7"/>',volOff:'<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z"/>',camPlus:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3M9.5 9.5v5M7 12h5"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
  play:'<path d="M7 4.5v15l13-7.5z"/>',pause:'<rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/>',
  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
  full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -864,9 +865,9 @@ function trState(c,t,W,H){const fx=c.fx,l=t-c.start;const st={a:1,dx:0,dy:0,s:1,
  if(fx.fadeIn>0&&l<fx.fadeIn)ap(fx.trIn,clamp(l/fx.fadeIn,0,1),false);if(fx.fadeOut>0&&c.dur-l<fx.fadeOut)ap(fx.trOut,clamp((c.dur-l)/fx.fadeOut,0,1),true);return st}
 function srcOf(c){if(c.kind==='image')return RT.media.get(c.mediaId)?.img;const e=getEntry(c);return e&&e.el}
 function drawVisual(c,t,W,H,g=ctx){const src=srcOf(c);if(!src)return;if(c.kind!=='image'&&src.readyState<2)return;const sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;if(!sw||!sh)return;
- const fx=c.fx,tr=trState(c,t,W,H),p=clamp((t-c.start)/c.dur,0,1);const k=(fx.scale/100)*(1+fx.kenburns/100*p)*tr.s;const fit=(RT.exporting&&EX.fill&&fx.fit==='contain'&&!c.overlay)?'cover':fx.fit;let dw,dh;
+ const fx=c.fx,tr=trState(c,t,W,H),mo=motionState(c,t,W,H);const k=(fx.scale/100)*tr.s*mo.s;const fit=(RT.exporting&&EX.fill&&fx.fit==='contain'&&!c.overlay)?'cover':fx.fit;let dw,dh;
  if(fit==='stretch'){dw=W*k;dh=H*k}else{const s=fit==='cover'?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);dw=sw*s*k;dh=sh*s*k}
- g.save();g.globalAlpha=clamp(fx.opacity/100*tr.a,0,1);g.filter=filterStr(fx,tr.blur,W);g.translate(W/2+fx.x/100*W+tr.dx,H/2+fx.y/100*H+tr.dy);if(fx.rotate)g.rotate(fx.rotate*Math.PI/180);
+ g.save();g.globalAlpha=clamp(fx.opacity/100*tr.a*mo.a,0,1);{const fs=filterStr(fx,tr.blur+mo.blur,W);g.filter=mo.br!==1?(fs==='none'?'':fs+' ')+`brightness(${mo.br.toFixed(3)})`:fs}g.translate(W/2+fx.x/100*W+tr.dx+mo.dx,H/2+fx.y/100*H+tr.dy+mo.dy);if(fx.rotate||mo.rot)g.rotate(fx.rotate*Math.PI/180+mo.rot);if(mo.sx!==1||mo.sy!==1)g.scale(mo.sx,mo.sy);
  try{g.drawImage(src,-dw/2,-dh/2,dw,dh)}catch(_){}
  if(fx.vignette>0){g.filter='none';const gr=g.createRadialGradient(0,0,Math.min(dw,dh)*.3,0,0,Math.hypot(dw,dh)/2);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${fx.vignette/100})`);g.fillStyle=gr;g.fillRect(-dw/2,-dh/2,dw,dh)}
  if(RT.sel===c.id&&!RT.playing&&!RT.exporting&&!isMain(c)){g.filter='none';g.globalAlpha=1;g.strokeStyle='#ffcc4d';g.lineWidth=Math.max(2,W/360);g.strokeRect(-dw/2,-dh/2,dw,dh)}
@@ -1290,7 +1291,7 @@ function renderTools(){const bar=$('#tools');bar.innerHTML='';if(!P)return;const
  if(c.kind==='text'){T('edit','t_edit',()=>textSheet('font'));T('font','t_font',()=>textSheet('font'));T('color','t_color',()=>textSheet('color'));T('style','t_style',()=>textSheet('style'));T('anim','t_anim',()=>textSheet('anim'));T('pos','t_pos',()=>textSheet('pos'));T('split','t_split',splitAt);T('copy','t_copy',dupSel);return}
  if(c.kind==='fx'){T('sparkle','t_change',()=>effectsSheet(c));T('adjust','t_intensity',()=>intensitySheet(c));T('split','t_split',splitAt);T('copy','t_copy',dupSel);return}
  if(c.kind==='audio'){T('volume','t_volume',()=>volumeSheet(c));T('split','t_split',splitAt);T('speed','t_speed',()=>speedSheet(c));T('copy','t_copy',dupSel);return}
- T('split','t_split',splitAt);if(c.kind==='video'){T('speed','t_speed',()=>speedSheet(c));T('volume','t_volume',()=>volumeSheet(c))}
+ T('split','t_split',splitAt);T('motion','t_motion',()=>motionSheet(c),'hot');if(c.kind==='video'){T('speed','t_speed',()=>speedSheet(c));T('volume','t_volume',()=>volumeSheet(c))}
  T('filter','t_filter',()=>filterSheet(c));T('adjust','t_adjust',()=>adjustSheet(c));T('trans','t_trans',()=>transSheet(c));T('crop','t_crop',()=>cropSheet(c));if(isMain(c))T('order','t_order',()=>orderSheet(c));T('copy','t_copy',dupSel)}
 
 /* ------------------------- CÁC BẢNG CHỈNH / SHEETS ------------------------- */
@@ -1356,7 +1357,7 @@ function speedSheet(c){openSheet(L('t_speed'),b=>{const set=v=>{c.speed=v;if(c.s
 function volumeSheet(c){openSheet(L('t_volume'),b=>{b.appendChild(slider(L('volume'),c.volume,0,200,1,v=>c.volume=v,v=>Math.round(v)+'%'));
  if(c.kind==='audio'){b.appendChild(slider(L('fadeIn'),c.fx.fadeIn,0,Math.min(10,c.dur),.1,v=>c.fx.fadeIn=v,v=>v.toFixed(1)+'s'));b.appendChild(slider(L('fadeOut'),c.fx.fadeOut,0,Math.min(10,c.dur),.1,v=>c.fx.fadeOut=v,v=>v.toFixed(1)+'s'))}})}
 function cropSheet(c){openSheet(L('t_crop'),b=>{const fx=c.fx;b.appendChild(el('span',{class:'lbl',text:L('fit')}));b.appendChild(seg([['contain',L('fitContain')],['cover',L('fitCover')],['stretch',L('fitStretch')]],fx.fit,v=>fx.fit=v));
- b.appendChild(el('span',{class:'lbl',text:L('kb')}));b.appendChild(seg([[0,L('kbNone')],[20,L('kbIn')],[-20,L('kbOut')]],fx.kenburns>0?20:fx.kenburns<0?-20:0,v=>fx.kenburns=v));
+ b.appendChild(el('button',{class:'big',style:'margin:4px 0 8px',html:svg('motion')+' '+L('ht_motion')+' →',onclick:()=>motionSheet(c)}));
  b.appendChild(slider(L('zoom'),fx.scale,10,300,1,v=>fx.scale=v,v=>Math.round(v)+'%'));
  b.appendChild(el('span',{class:'lbl',text:L('rotate')}));b.appendChild(el('div',{class:'row'},[el('button',{html:svg('rotL'),onclick:()=>{snapshot();fx.rotate=((fx.rotate-90+540)%360)-180;scheduleSave()}}),el('button',{text:'0°',onclick:()=>{snapshot();fx.rotate=0;scheduleSave()}}),el('button',{html:svg('rotR'),onclick:()=>{snapshot();fx.rotate=((fx.rotate+90+540)%360)-180;scheduleSave()}})]));
  b.appendChild(slider(L('posX'),fx.x,-100,100,.5,v=>fx.x=v));b.appendChild(slider(L('posY'),fx.y,-100,100,.5,v=>fx.y=v));b.appendChild(el('p',{class:'note',text:L('dragHint')}))})}
@@ -1500,6 +1501,7 @@ const GUIDE={vi:`<h2>Hướng dẫn MinhDucStudio</h2>
 <h3>7. Chữ tiếng Việt</h3><p>Chạm <b>T Thêm chữ</b>, gõ nội dung. Các thẻ: <b>Phông chữ</b> (khoảng 100 phông có dấu tiếng Việt, chia nhóm Không chân, Có chân, Viết tay, Trang trí, có ô tìm kiếm; nhập thêm font riêng .ttf/.otf), <b>Màu</b>, <b>Kiểu</b>, <b>Hiệu ứng</b>, <b>Vị trí</b>. Kéo chữ trực tiếp trên khung hình để di chuyển.</p>
 <h3>8. Bộ lọc & điều chỉnh</h3><p>Khi <b>không chọn clip</b>, Bộ lọc/Điều chỉnh áp dụng cho <b>toàn bộ video</b>. Khi chọn một clip, chỉ áp dụng cho clip đó.</p>
 <h3>Hiệu ứng & theo mùa</h3><p>Bấm <b>Hiệu ứng</b>. Thẻ <b>Theo mùa</b> tự gợi ý theo ngày hiện tại (Năm mới, Tết, Giáng sinh, Valentine, Trung thu, 4 mùa), kèm <b>chữ theo dịp</b>: chạm một mẫu chữ để thêm cả chữ lẫn hiệu ứng. Các thẻ khác: Lễ hội & Mùa, Không khí, Phim, Chuyển động, Khung (khoảng 100 hiệu ứng, có hình động xem trước; nhãn <b>MỚI</b> là hiệu ứng vừa thêm). Dịp có sẵn: Năm mới, Tết, Giáng sinh, Valentine, 8/3, 20/10, 1/6, Trung thu, 20/11, Sinh nhật, Đám cưới, 4 mùa. Chọn <b>Từ vạch trắng</b> hoặc <b>Toàn bộ video</b>. Hiệu ứng nằm ở dòng riêng trên timeline; chạm vào để đổi hiệu ứng, chỉnh cường độ, kéo dài, cắt hoặc xoá.</p>
+<h3>Zoom & chuyển động clip</h3><p>Chạm một clip video/ảnh → <b>Chuyển động</b>. 4 thẻ: <b>Zoom & Lia</b> (Phóng to, Thu nhỏ, Phóng/Thu nhanh, Lia trái/phải/lên/xuống, Phóng + lia, Phóng xoay, Phóng rồi thu — chỉnh Độ mạnh), <b>Vào</b> và <b>Ra</b> (Mờ dần, Phóng/Thu, Trượt 4 hướng, Bật ra, Nảy, Rơi nảy, Nổi lên, Xoay tròn, Lật, Nhoè, Đung đưa, Lăn, Rung, Loé sáng, Kéo giãn, Ép — chỉnh Thời lượng), <b>Liên tục</b> (Thở, Đập nhẹ, Nhịp tim, Nhịp nhạc, Rung, Đung đưa, Lơ lửng, Nảy, Lắc lư, Thạch rung, Chao nghiêng, Nhấp nháy, Trôi nhẹ — chỉnh Tốc độ). Có thể kết hợp cả 4. Chọn kiểu là khung xem phát thử ngay. <b>Áp dụng cho tất cả clip</b> chép sang mọi clip; <b>Tự Zoom xen kẽ cho tất cả ảnh</b> làm ảnh chuyển động kiểu trình chiếu.</p>
 <h3>Ảnh AI nghệ thuật (trend “elegant animal”)</h3><p><b>Miễn phí (qua Gemini)</b> — mặc định: chọn phong cách, bấm <b>Tạo miễn phí trong Gemini</b> (app chép sẵn câu lệnh và mở Gemini), trong Gemini thêm ảnh chân dung, dán câu lệnh, gửi, lưu ảnh kết quả vào Ảnh, rồi quay lại bấm <b>Nhập ảnh đã tạo</b>. <b>Tự động (API)</b>: app tự tạo ảnh, nhưng cần khoá API có bật thanh toán. Bấm <b>Ảnh AI</b> (ô tím ở trang chủ hoặc trên thanh công cụ). Chọn một ảnh chân dung, chọn phong cách (Hươu sao, Ngựa trắng, Dê Tết 2027, Chim công, Hạc & áo dài, Thiên nga, Báo tuyết, Sư tử, Hổ, Cáo đỏ, Cú tuyết, Mèo Ba Tư, Chó Golden, Tuần lộc Noel, Hồng hạc, Thỏ trắng), gõ thêm ý tưởng nếu muốn, chọn số ảnh và khung, rồi bấm <b>Tạo ảnh AI</b>. AI giữ nguyên khuôn mặt và tạo ảnh studio mới cùng con vật. Bấm <b>＋</b> để thêm ảnh vào video, biểu tượng lưu để lưu vào máy, hoặc <b>Làm video từ ảnh AI</b>. Lần đầu cần dán <b>khoá API Gemini</b> lấy tại aistudio.google.com/apikey (mục <b>Cài đặt AI</b>); khoá chỉ lưu trên máy. Tạo ảnh qua API cần bật thanh toán (Billing) cho dự án trong Google AI Studio vì gói miễn phí không có hạn mức tạo ảnh. Ảnh được gửi tới Google để tạo ảnh mới.</p>
 <h3>9. Lồng hình</h3><p>Nút <b>Lồng hình</b> đặt một video/ảnh nhỏ lên trên video chính (logo, khung phụ). Kéo trên khung hình để di chuyển.</p>
 <h3>10. Thư viện & thư mục</h3><p>Nút <b>Media</b> mở thư viện, tự chia nhóm Video, Ảnh, Nhạc, Font, Chưa dùng, Mới nhập. Tạo thư mục riêng, bấm ⋯ trên media để chuyển thư mục hoặc xoá.</p>
@@ -1517,6 +1519,7 @@ en:`<h2>MinhDucStudio guide</h2>
 <h3>7. Vietnamese text</h3><p>Tap <b>T Add text</b> and type. Tabs: <b>Font</b> (about 100 Vietnamese-ready fonts in Sans, Serif, Handwriting, Display groups with search; import your own .ttf/.otf), <b>Color</b>, <b>Style</b>, <b>Animation</b>, <b>Position</b>. Drag text right on the preview to move it.</p>
 <h3>8. Filters & adjust</h3><p>With <b>no clip selected</b>, Filter/Adjust apply to the <b>whole video</b>; with a clip selected, only to that clip.</p>
 <h3>Effects & seasons</h3><p>Tap <b>Effects</b>. The <b>Seasonal</b> tab suggests effects for today’s date (New Year, Lunar New Year, Christmas, Valentine, Mid-Autumn, the 4 seasons) plus <b>occasion titles</b>: tap one to add both the title and its effect. Other tabs: Holidays & seasons, Atmosphere, Film, Motion, Frames (about 100 effects with animated previews; a <b>NEW</b> tag marks new ones). Occasions: New Year, Lunar New Year, Christmas, Valentine, Women's Day, Children's Day, Mid-Autumn, Teachers' Day, Birthday, Wedding, 4 seasons. Choose <b>From the white line</b> or <b>Whole video</b>. Effects sit on their own timeline row; tap one to change it, set intensity, stretch, split or delete.</p>
+<h3>Clip zoom & motion</h3><p>Tap a video/photo clip → <b>Motion</b>. Four tabs: <b>Zoom & Pan</b> (Zoom in/out, Fast zoom, Pan left/right/up/down, Zoom + pan, Zoom & rotate, Zoom in & out; adjust Strength), <b>In</b> and <b>Out</b> (Fade, Zoom, Slide 4 ways, Pop, Bounce, Drop, Rise, Spin, Flip, Blur, Swing, Roll, Shake, Flash, Stretch, Squeeze; adjust Duration), <b>Loop</b> (Breathe, Pulse, Heartbeat, Beat, Shake, Swing, Float, Bounce, Wobble, Jelly, Rock, Blink, Drift; adjust Speed). You can combine all four. Picking a style plays it in the preview. <b>Apply to all clips</b> copies it to every clip; <b>Auto zoom in/out for all photos</b> makes a slideshow-style motion.</p>
 <h3>AI art portrait (“elegant animal” trend)</h3><p><b>Free (via Gemini)</b>, the default: choose a style, tap <b>Create free in Gemini</b> (the app copies the prompt and opens Gemini), add your portrait in Gemini, paste the prompt, send, save the result to Photos, then come back and tap <b>Import created image</b>. <b>Automatic (API)</b>: the app creates the image itself but needs an API key with billing on. Tap <b>AI photo</b> (purple tile on the home screen or in the toolbar). Pick a portrait, a style (Sika deer, White horse, Lunar New Year goat, Peacock, Crane & áo dài, Swan, Snow leopard, Lion, Tiger, Red fox, Snowy owl, Persian cat, Golden retriever, Christmas reindeer, Flamingo, White rabbit), add an idea if you like, choose how many images and the frame, then tap <b>Create AI image</b>. The AI keeps the face and creates a new studio portrait with the animal. Tap <b>＋</b> to add it to the video, the save icon to keep it, or <b>Make a video from AI images</b>. The first time, paste a <b>Gemini API key</b> from aistudio.google.com/apikey under <b>AI settings</b>; the key stays on this device. Image creation through the API needs billing turned on for the project in Google AI Studio, because the free tier has no image quota. Photos are sent to Google to create the new image.</p>
 <h3>9. Overlay</h3><p><b>Overlay</b> puts a small video/photo on top of the main video (logo, picture-in-picture). Drag it on the preview to move.</p>
 <h3>10. Library & folders</h3><p><b>Media</b> opens the library, auto-grouped into Video, Photos, Music, Fonts, Unused, Recent. Create folders; tap ⋯ on an item to move or delete it.</p>
@@ -1542,7 +1545,7 @@ Object.assign(I18N.en,{newProj2:'NEW PROJECT',popTools:'Popular tools',noMore:'N
  res:'Resolution',fpsT:'Frame rate',moreOpt:'More options',frameOpt:'Platform frame',projFrame:'Same as project',slowNote:'4K takes longer; keep the phone charging.',exportGo:'EXPORT',exportKeep:'Keep the screen on until it finishes',
  shareT:'Share with friends',backHome:'BACK TO HOME',manualEdit:'MANUAL EDIT',saveVid:'Save video',saveFiles:'Save to Files',moreApps:'More',pickInSheet:'Pick {A} in the share sheet',pickSave:'Pick "Save Video" in the sheet to save to Photos',dlOpen:'Video downloaded. Post it on {A} in the page that just opened.',exportedOk:'Export finished!',shareHint:'Tap an app to send or post the video. Tap the video to toggle sound.',savedAt:'Saved: ',tapSound:'Tap for sound'});
 
-const HTOOLS=[['auto','sparkle'],['ai','wand'],['cut','split'],['text','text'],['music','music'],['fx','sparkle'],['trans','trans'],['filter','filter'],['speed','speed'],['ratio','ratio'],['overlay','overlay'],['adjust','adjust'],['guide','help']];
+const HTOOLS=[['auto','sparkle'],['ai','wand'],['motion','motion'],['cut','split'],['text','text'],['music','music'],['fx','sparkle'],['trans','trans'],['filter','filter'],['speed','speed'],['ratio','ratio'],['overlay','overlay'],['adjust','adjust'],['guide','help']];
 const OCC_TPL={newyear:['newyear','energetic','memories','family'],tet:['tet','family','love','memories'],xmas:['xmas','family','love','memories'],valentine:['love','wedding','memories'],midautumn:['family','memories','love'],spring:['travel','love','memories'],summer:['travel','energetic','vlog'],autumn:['memories','cinematic','love'],winter:['memories','family','cinematic']};
 const OCC_COL={newyear:['#b3121b','#5e0a10','#ffd76a'],tet:['#c1121f','#6a040f','#ffd43b'],xmas:['#1b5e20','#0b2e13','#ffffff'],valentine:['#c2255c','#5c0b2e','#ffe3ef'],midautumn:['#1e2a5a','#0b0f26','#ffd43b'],spring:['#e8590c','#7a2a00','#fff3bf'],summer:['#1971c2','#0b3d6e','#fff3bf'],autumn:['#a1460b','#3d1a04','#ffe8cc'],winter:['#1c3d5a','#0b1620','#e7f5ff']};
 const OCC_FX={newyear:'fireworks',tet:'apricot',xmas:'snow',valentine:'hearts',midautumn:'midautumn',spring:'peach',summer:'sunny',autumn:'leaves',winter:'snow'};
@@ -1551,7 +1554,7 @@ const HOME={tab:'create',tool:null,raf:0,occ:null};
 function homeTab(t){HOME.tab=t;$('#hbCreate').style.display=t==='create'?'':'none';$('#hbMine').style.display=t==='mine'?'':'none';$('#nCreate').classList.toggle('on',t==='create');$('#nMine').classList.toggle('on',t==='mine');if(t==='create')bannerLoop();}
 function homeTool(k){if(k==='auto')return quickSheet();if(k==='ai')return aiSheet();if(k==='guide'){renderGuide();$('#guideModal').classList.add('show');return}HOME.tool=k;pickFiles('newp','video/*,image/*,.mkv,.avi,.mov,.heic,.3gp,.mts,.m2ts')}
 function runHomeTool(k){const c0=mainTrack().clips[0];const sel=()=>{if(c0){RT.sel=c0.id;renderTimeline();renderTools()}};
- ({cut:()=>{sel();toast(L('hintTap'),4000)},text:addText,music:()=>musicSheet(),fx:()=>effectsSheet(),trans:()=>transSheet(null),filter:()=>filterSheet(null),speed:()=>{sel();if(c0)speedSheet(c0)},ratio:ratioSheet,overlay:()=>mediaSheet('overlay'),adjust:()=>adjustSheet(null)}[k]||(()=>{}))()}
+ ({motion:()=>{sel();if(c0)motionSheet(c0)},cut:()=>{sel();toast(L('hintTap'),4000)},text:addText,music:()=>musicSheet(),fx:()=>effectsSheet(),trans:()=>transSheet(null),filter:()=>filterSheet(null),speed:()=>{sel();if(c0)speedSheet(c0)},ratio:ratioSheet,overlay:()=>mediaSheet('overlay'),adjust:()=>adjustSheet(null)}[k]||(()=>{}))()}
 function dateName(d=new Date()){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())}
 async function newFromFiles(files){const tool=HOME.tool;HOME.tool=null;busy(L('busyImport')+'…');
  try{await createProject(dateName(),'9:16');const added=(await importFiles(files)).filter(m=>m.type==='video'||m.type==='image');busy(null);if(!added.length)return;
@@ -1761,6 +1764,76 @@ function aiSheet(){openSheet(L('aiTitle'),b=>{
   AI.results.forEach(r=>rg.appendChild(el('div',{class:'aiR'},[el('img',{src:r.url,alt:''}),el('div',{class:'row'},[el('button',{class:'pri',html:svg('plus'),title:L('aiAdd'),'aria-label':L('aiAdd'),onclick:()=>aiAddToVideo([r])}),el('button',{html:svg('save'),title:L('aiSave'),'aria-label':L('aiSave'),onclick:()=>aiSave(r)}),el('button',{class:'danger',html:svg('trash'),title:L('aiDel'),'aria-label':L('aiDel'),onclick:()=>{URL.revokeObjectURL(r.url);AI.results=AI.results.filter(x=>x!==r);SH.refresh();toast(L('aiDeleted'))}})])])));b.appendChild(rg);
   b.appendChild(el('button',{class:'pri big',html:svg('film')+' '+L(P&&!$('#home').classList.contains('show')?'aiAddAll':'aiNewVid'),onclick:()=>aiAddToVideo(AI.results.slice().reverse())}));b.appendChild(el('button',{class:'big danger',style:'margin-top:10px',html:svg('trash')+' '+L('aiDelAll'),onclick:async()=>{if(!await askOk(L('aiDelAllQ')))return;AI.results.forEach(r=>URL.revokeObjectURL(r.url));AI.results=[];SH.refresh();toast(L('aiDeleted'))}}))}
 },{tall:true})}
+
+/* ------------------------- CHUYỂN ĐỘNG CLIP (kiểu Animation của VivaVideo) / CLIP MOTION ------------------------- */
+const MO={kb:['none','zoomIn','zoomOut','zoomInFast','zoomOutFast','panL','panR','panU','panD','zoomInL','zoomInR','zoomRot','zoomOutRot','dolly'],
+ in:['none','fade','zoomIn','zoomOut','slideL','slideR','slideU','slideD','pop','bounce','drop','rise','spin','flip','flipV','blur','swing','roll','shake','flash','stretch','squeeze'],
+ loop:['none','breathe','pulse','heartbeat','beat','shake','swing','float','bounce','wobble','jelly','rock','blink','drift']};
+MO.out=MO.in;
+function moOf(c){const m=c.fx.mo||{};if(!m.kb&&c.fx.kenburns)return Object.assign({},m,{kb:{t:c.fx.kenburns>0?'zoomIn':'zoomOut',k:Math.abs(c.fx.kenburns)/20}});return m}
+function motionState(c,t,W,H){const st={a:1,dx:0,dy:0,s:1,sx:1,sy:1,rot:0,blur:0,br:1};if(!c.fx)return st;const m=moOf(c);const l=t-c.start,D=Math.max(.01,c.dur);
+ if(m.kb&&m.kb.t&&m.kb.t!=='none'){const p=clamp(l/D,0,1),a=m.kb.k||1,sm=p*p*(3-2*p);
+  switch(m.kb.t){case'zoomIn':st.s*=1+.2*a*p;break;case'zoomOut':st.s*=1+.2*a*(1-p);break;case'zoomInFast':st.s*=1+.5*a*sm;break;case'zoomOutFast':st.s*=1+.5*a*(1-sm);break;
+   case'panL':st.s*=1+.15*a;st.dx+=(.5-p)*W*.1*a;break;case'panR':st.s*=1+.15*a;st.dx-=(.5-p)*W*.1*a;break;case'panU':st.s*=1+.15*a;st.dy+=(.5-p)*H*.1*a;break;case'panD':st.s*=1+.15*a;st.dy-=(.5-p)*H*.1*a;break;
+   case'zoomInL':st.s*=1+.22*a*p;st.dx-=p*W*.05*a;break;case'zoomInR':st.s*=1+.22*a*p;st.dx+=p*W*.05*a;break;
+   case'zoomRot':st.s*=1+.25*a*p;st.rot+=p*.07*a;break;case'zoomOutRot':st.s*=1+.25*a*(1-p);st.rot-=(1-p)*.07*a;break;case'dolly':st.s*=1+.3*a*Math.sin(Math.PI*p);break}}
+ const ap=(type,r,dir)=>{if(!type||type==='none')return;r=clamp(r,0,1);const e=ease(r),f=Math.min(1,r*3);
+  switch(type){case'fade':st.a*=e;break;case'zoomIn':st.s*=.5+.5*e;st.a*=e;break;case'zoomOut':st.s*=1+.6*(1-e);st.a*=e;break;
+   case'slideL':st.dx+=dir*(1-e)*W;break;case'slideR':st.dx-=dir*(1-e)*W;break;case'slideU':st.dy+=dir*(1-e)*H;break;case'slideD':st.dy-=dir*(1-e)*H;break;
+   case'pop':st.s*=Math.max(.01,easeOutBack(r));st.a*=f;break;case'bounce':st.s*=Math.max(.01,easeOutBounce(r));st.a*=f;break;
+   case'drop':st.dy-=dir*(1-easeOutBounce(r))*H;break;case'rise':st.dy+=dir*(1-e)*H*.15;st.a*=e;break;
+   case'spin':st.rot-=dir*(1-e)*Math.PI*2;st.s*=.3+.7*e;st.a*=e;break;case'flip':st.sx*=Math.max(.001,Math.cos((1-e)*Math.PI/2));break;case'flipV':st.sy*=Math.max(.001,Math.cos((1-e)*Math.PI/2));break;
+   case'blur':st.blur+=(1-e)*30;st.a*=e;break;case'swing':st.rot+=(1-r)*.35*Math.cos(r*9);st.a*=f;break;
+   case'roll':st.dx-=dir*(1-e)*W;st.rot-=dir*(1-e)*Math.PI;break;case'shake':st.dx+=(1-r)*W*.05*Math.sin(r*60);st.a*=Math.min(1,r*4);break;
+   case'flash':st.br*=1+(1-e)*2.5;st.a*=Math.min(1,r*4);break;case'stretch':st.sy*=Math.max(.001,e);st.sx*=1+(1-e)*.3;break;case'squeeze':st.sx*=Math.max(.001,e);st.sy*=1+(1-e)*.3;break}};
+ if(m.in&&m.in.t){const d=Math.min(m.in.d||.6,D/2);if(l<d)ap(m.in.t,l/d,1)}
+ if(m.out&&m.out.t){const d=Math.min(m.out.d||.6,D/2);if(D-l<d)ap(m.out.t,(D-l)/d,-1)}
+ if(m.loop&&m.loop.t&&m.loop.t!=='none'){const sp=m.loop.sp||1,x=l*sp;
+  switch(m.loop.t){case'breathe':st.s*=1.03+.03*Math.sin(x*2);break;case'pulse':st.s*=1.03+.04*Math.sin(x*5);break;
+   case'heartbeat':{const ph=x%1.1,g=v=>Math.exp(-Math.pow(v/.05,2));st.s*=1+.07*(g(ph-.1)+.7*g(ph-.3));break}
+   case'beat':st.s*=1+.07*Math.pow(1-((x*2)%1),3);break;case'shake':{const f=Math.floor(x*20);st.s*=1.04;st.dx+=(hs(f,1)-.5)*W*.025;st.dy+=(hs(f,2)-.5)*H*.02;break}
+   case'swing':st.s*=1.06;st.rot+=Math.sin(x*2.5)*.05;break;case'float':st.s*=1.04;st.dy+=Math.sin(x*2)*H*.02;break;case'bounce':st.s*=1.04;st.dy-=Math.abs(Math.sin(x*3))*H*.03;break;
+   case'wobble':st.sx*=1.03+.03*Math.sin(x*6);st.sy*=1.03-.03*Math.sin(x*6);break;case'jelly':st.sx*=1.04+.04*Math.sin(x*8);st.sy*=1.04+.04*Math.cos(x*8);break;
+   case'rock':st.s*=1.06;st.rot+=Math.sin(x*1.5)*.03;break;case'blink':st.br*=1+.6*Math.pow(Math.max(0,Math.sin(x*6)),8);break;
+   case'drift':st.s*=1.08;st.dx+=Math.cos(x*.8)*W*.03;st.dy+=Math.sin(x*.8)*H*.03;break}}
+ return st}
+Object.assign(I18N.vi,{t_motion:'Chuyển động',ht_motion:'Zoom & chuyển động',moc_kb:'Zoom & Lia',moc_in:'Vào',moc_out:'Ra',moc_loop:'Liên tục',moStrength:'Độ mạnh',moDur:'Thời lượng',moSpeed:'Tốc độ',moAll:'Áp dụng cho tất cả clip',moAllDone:'Đã áp dụng cho tất cả clip',moClear:'Bỏ hết chuyển động',moHint:'Chọn một kiểu — khung xem phát thử ngay. Có thể kết hợp Zoom + Vào + Ra + Liên tục.',moAuto:'Tự Zoom xen kẽ cho tất cả ảnh',moAutoDone:'Đã thêm zoom vào/ra xen kẽ cho các ảnh',
+ mo_none:'Không',mo_zoomIn:'Phóng to',mo_zoomOut:'Thu nhỏ',mo_zoomInFast:'Phóng nhanh',mo_zoomOutFast:'Thu nhanh',mo_panL:'Lia trái',mo_panR:'Lia phải',mo_panU:'Lia lên',mo_panD:'Lia xuống',mo_zoomInL:'Phóng + lia trái',mo_zoomInR:'Phóng + lia phải',mo_zoomRot:'Phóng xoay',mo_zoomOutRot:'Thu xoay',mo_dolly:'Phóng rồi thu',
+ mo_fade:'Mờ dần',mo_slideL:'Trượt trái',mo_slideR:'Trượt phải',mo_slideU:'Trượt lên',mo_slideD:'Trượt xuống',mo_pop:'Bật ra',mo_bounce:'Nảy',mo_drop:'Rơi nảy',mo_rise:'Nổi lên',mo_spin:'Xoay tròn',mo_flip:'Lật ngang',mo_flipV:'Lật dọc',mo_blur:'Nhoè',mo_swing:'Đung đưa',mo_roll:'Lăn',mo_shake:'Rung',mo_flash:'Loé sáng',mo_stretch:'Kéo giãn',mo_squeeze:'Ép ngang',
+ mo_breathe:'Thở',mo_pulse:'Đập nhẹ',mo_heartbeat:'Nhịp tim',mo_beat:'Nhịp nhạc',mo_float:'Lơ lửng',mo_wobble:'Lắc lư',mo_jelly:'Thạch rung',mo_rock:'Chao nghiêng',mo_blink:'Nhấp nháy',mo_drift:'Trôi nhẹ'});
+Object.assign(I18N.en,{t_motion:'Motion',ht_motion:'Zoom & motion',moc_kb:'Zoom & Pan',moc_in:'In',moc_out:'Out',moc_loop:'Loop',moStrength:'Strength',moDur:'Duration',moSpeed:'Speed',moAll:'Apply to all clips',moAllDone:'Applied to all clips',moClear:'Remove all motion',moHint:'Pick a style and the preview plays it. You can combine Zoom + In + Out + Loop.',moAuto:'Auto zoom in/out for all photos',moAutoDone:'Alternating zoom in/out added to photos',
+ mo_none:'None',mo_zoomIn:'Zoom in',mo_zoomOut:'Zoom out',mo_zoomInFast:'Fast zoom in',mo_zoomOutFast:'Fast zoom out',mo_panL:'Pan left',mo_panR:'Pan right',mo_panU:'Pan up',mo_panD:'Pan down',mo_zoomInL:'Zoom + pan left',mo_zoomInR:'Zoom + pan right',mo_zoomRot:'Zoom & rotate',mo_zoomOutRot:'Zoom out & rotate',mo_dolly:'Zoom in & out',
+ mo_fade:'Fade',mo_slideL:'Slide left',mo_slideR:'Slide right',mo_slideU:'Slide up',mo_slideD:'Slide down',mo_pop:'Pop',mo_bounce:'Bounce',mo_drop:'Drop',mo_rise:'Rise',mo_spin:'Spin',mo_flip:'Flip',mo_flipV:'Flip vertical',mo_blur:'Blur',mo_swing:'Swing',mo_roll:'Roll',mo_shake:'Shake',mo_flash:'Flash',mo_stretch:'Stretch',mo_squeeze:'Squeeze',
+ mo_breathe:'Breathe',mo_pulse:'Pulse',mo_heartbeat:'Heartbeat',mo_beat:'Beat',mo_float:'Float',mo_wobble:'Wobble',mo_jelly:'Jelly',mo_rock:'Rock',mo_blink:'Blink',mo_drift:'Drift'});
+let moTab='kb',moAnim=0;
+function moPreviewPlay(c,cat){if(!c||!isFinite(c.start))return;const m=moOf(c);let a=c.start,b=c.start+c.dur;
+ if(cat==='in')b=Math.min(b,c.start+Math.min((m.in&&m.in.d)||.6,c.dur/2)+.8);else if(cat==='out')a=Math.max(c.start,c.start+c.dur-Math.min((m.out&&m.out.d)||.6,c.dur/2)-.8);else if(cat==='loop')b=Math.min(b,c.start+3);
+ RT.t=a;RT.needScroll=true;play();RT.stopAt=Math.max(a+.2,b-.02)}
+function moDrawCard(cv,img,cat,type,now){const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.fillStyle='#0c0d10';g.fillRect(0,0,W,H);
+ const fake={start:0,dur:2.4,fx:{mo:{[cat]:{t:type,k:1.6,d:.7,sp:1.3}}}};const cyc=cat==='loop'?(now/1000):((now/1000)%3.2);const t=cat==='kb'?Math.min(2.4,cyc*1):cat==='in'?Math.min(2.4,cyc):cat==='out'?Math.min(2.4,cyc+.9):cyc;
+ const m=motionState(fake,t,W,H);g.save();g.globalAlpha=clamp(m.a,0,1);if(m.blur>.2||m.br!==1)g.filter=`${m.blur>.2?`blur(${(m.blur*W/600).toFixed(1)}px) `:''}${m.br!==1?`brightness(${m.br.toFixed(2)})`:''}`;
+ g.translate(W/2+m.dx,H/2+m.dy);g.rotate(m.rot);g.scale(m.s*m.sx,m.s*m.sy);
+ if(img&&img.naturalWidth){const s=Math.max(W/img.naturalWidth,H/img.naturalHeight);g.drawImage(img,-img.naturalWidth*s/2,-img.naturalHeight*s/2,img.naturalWidth*s,img.naturalHeight*s)}else{const gr=g.createLinearGradient(-W/2,-H/2,W/2,H/2);gr.addColorStop(0,'#2a6fdb');gr.addColorStop(1,'#f08c00');g.fillStyle=gr;g.fillRect(-W/2,-H/2,W,H)}
+ g.restore()}
+function motionSheet(c){if(!c)return;if(!c.fx.mo)c.fx.mo={};if(c.fx.kenburns&&!c.fx.mo.kb){c.fx.mo.kb={t:c.fx.kenburns>0?'zoomIn':'zoomOut',k:Math.abs(c.fx.kenburns)/20};c.fx.kenburns=0}
+ const med=P.media.find(m=>m.id===c.mediaId);const img=new Image();if(med&&med.thumb)img.src=med.thumb;
+ openSheet(L('t_motion'),b=>{const mo=c.fx.mo;
+  const tabs=el('div',{class:'tabs',style:'margin-top:0'});['kb','in','out','loop'].forEach(k=>{const on=mo[k]&&mo[k].t&&mo[k].t!=='none';tabs.appendChild(el('button',{class:k===moTab?'on':'',html:L('moc_'+k)+(on?' <i class="dotOn"></i>':''),onclick:()=>{moTab=k;SH.refresh()}}))});b.appendChild(tabs);
+  b.appendChild(el('p',{class:'note',style:'text-align:left;margin:4px 0 8px',text:L('moHint')}));
+  const cur=(mo[moTab]&&mo[moTab].t)||'none';const g=el('div',{class:'cards'});
+  MO[moTab].forEach(k=>{const pv=el('div',{class:'pv'});if(k==='none')pv.innerHTML=svg('close');else{const cv=el('canvas',{width:96,height:128});cv.dataset.mo=moTab+':'+k;pv.appendChild(cv)}
+   g.appendChild(el('button',{class:'card'+(cur===k?' on':''),onclick:()=>{snapshot();if(k==='none')delete mo[moTab];else mo[moTab]=Object.assign({},mo[moTab]||{},{t:k});if(moTab==='kb')c.fx.kenburns=0;scheduleSave();SH.refresh();if(k!=='none')moPreviewPlay(c,moTab);}},[pv,el('span',{text:L('mo_'+k)})]))});b.appendChild(g);
+  const o=mo[moTab];if(o&&o.t&&o.t!=='none'){
+   if(moTab==='kb')b.appendChild(slider(L('moStrength'),o.k||1,.3,2.5,.05,v=>o.k=v,v=>Math.round(v*100)+'%'));
+   else if(moTab==='loop')b.appendChild(slider(L('moSpeed'),o.sp||1,.3,3,.05,v=>o.sp=v,v=>v.toFixed(2)+'×'));
+   else b.appendChild(slider(L('moDur'),o.d||.6,.2,Math.max(.3,Math.min(5,c.dur/2)),.05,v=>o.d=v,v=>v.toFixed(2)+'s'))}
+  const row=el('div',{class:'row',style:'margin-top:12px;flex-wrap:wrap'});
+  row.appendChild(el('button',{html:svg('play')+' '+L('trPreview'),onclick:()=>moPreviewPlay(c,moTab)}));
+  row.appendChild(el('button',{html:svg('copy')+' '+L('moAll'),onclick:()=>{snapshot();const tr=P.tracks.find(T=>T.clips.includes(c));(tr?tr.clips:mainTrack().clips).forEach(x=>{if(x!==c&&x.fx){x.fx.mo=JSON.parse(JSON.stringify(mo));x.fx.kenburns=0}});scheduleSave();toast(L('moAllDone'))}}));
+  row.appendChild(el('button',{class:'danger',html:svg('trash')+' '+L('moClear'),onclick:()=>{snapshot();c.fx.mo={};c.fx.kenburns=0;scheduleSave();SH.refresh()}}));b.appendChild(row);
+  if(isMain(c)&&mainTrack().clips.some(x=>x.kind==='image'))b.appendChild(el('button',{class:'big',style:'margin-top:10px',html:svg('sparkle')+' '+L('moAuto'),onclick:()=>{snapshot();let i=0;mainTrack().clips.forEach(x=>{if(x.kind==='image'){x.fx.mo=x.fx.mo||{};x.fx.mo.kb={t:['zoomIn','zoomOut','zoomInL','zoomInR','panL','panR'][i%6],k:1};x.fx.kenburns=0;i++}});scheduleSave();SH.refresh();toast(L('moAutoDone'))}}));
+  setTimeout(()=>{cancelAnimationFrame(moAnim);const loop=now=>{const cs=$$('#shB canvas[data-mo]');if(!cs.length||!$('#sheet').classList.contains('show'))return;cs.forEach(cv=>{const[cat,k]=cv.dataset.mo.split(':');moDrawCard(cv,img,cat,k,now)});moAnim=requestAnimationFrame(loop)};moAnim=requestAnimationFrame(loop)},30)
+ },{onClose:()=>{cancelAnimationFrame(moAnim);if(RT.stopAt!=null){RT.stopAt=null;pause()}}})}
 
 /* ------------------------- KHỞI ĐỘNG / BOOT ------------------------- */
 function renderAll(){renderTimeline();renderTools()}
