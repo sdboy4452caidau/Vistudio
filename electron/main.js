@@ -2,7 +2,7 @@
 // - Tự cập nhật từ GitHub Releases (electron-updater), không cần cài lại
 // - Chuyển đổi / xuất mọi định dạng bằng FFmpeg (ffmpeg-static, tiến trình riêng)
 // - Đăng video trực tiếp lên YouTube (YouTube Data API v3, OAuth của chính người dùng)
-const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, powerMonitor } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -42,7 +42,9 @@ function setupUpdater() {
   autoUpdater.on('error', e => sendUpdate('error', { message: String(e && e.message || e) }));
   const check = () => autoUpdater.checkForUpdates().catch(() => {});
   setTimeout(check, 4000);
-  setInterval(check, 4 * 60 * 60 * 1000); // kiểm tra lại mỗi 4 giờ
+  setInterval(check, 60 * 60 * 1000); // kiểm tra lại mỗi giờ
+  let lastFocus = 0; app.on('browser-window-focus', () => { if (Date.now() - lastFocus > 10 * 60 * 1000) { lastFocus = Date.now(); check(); } });
+  try { powerMonitor.on('resume', check); } catch (_) {}
 }
 ipcMain.handle('install-update', () => { autoUpdater.quitAndInstall(false, true); });
 ipcMain.handle('app-version', () => app.getVersion());

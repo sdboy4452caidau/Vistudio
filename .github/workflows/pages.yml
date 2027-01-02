@@ -20,6 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Ghi số phiên bản cho chức năng tự cập nhật / write version.json from APP_VERSION
+        run: |
+          V=$(grep -o "APP_VERSION='[0-9.]*'" app/index.html | head -1 | grep -o "[0-9.]*[0-9]")
+          echo "{\"version\":\"$V\"}" > app/version.json
+          cat app/version.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app

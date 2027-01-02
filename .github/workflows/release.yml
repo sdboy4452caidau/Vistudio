@@ -4,6 +4,8 @@ name: Release desktop app
 on:
   push:
     tags: ['v*', 'V*']
+    branches: [main]
+    paths: ['package.json']   # tăng version trong package.json là tự dựng & phát hành bản mới
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,6 +18,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Đồng bộ số phiên bản với app / sync version with APP_VERSION
+        shell: bash
+        run: |
+          V=$(grep -o "APP_VERSION='[0-9.]*'" app/index.html | head -1 | grep -o "[0-9.]*[0-9]")
+          npm pkg set version=$V
+          echo "Version $V"
       - uses: actions/setup-node@v4
         with:
           node-version: 20

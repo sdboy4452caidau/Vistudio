@@ -83,4 +83,4 @@ Tap **EXPORT**, pick a **Resolution** (4K, 1080P, 720P, 480P, with estimated siz
 
 ## 13. Updates
 
-The computer app downloads new versions itself; the web version is always current. The effect and transition library also updates on its own: each time the app opens it downloads the latest effect pack from GitHub, no reinstall needed.
+The computer app downloads new versions itself; the web version is always current. The web/iPhone version checks for a new version when opened, when you come back to it and every 10 minutes; when one exists it waits until you stop editing, saves the project and reloads. The computer app checks every hour, downloads it and restarts itself after 15 seconds (tap **Later** to install when you close the app). The effect and transition library also updates on its own: each time the app opens it downloads the latest effect pack from GitHub, no reinstall needed.

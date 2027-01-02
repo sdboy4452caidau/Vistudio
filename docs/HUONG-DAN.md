@@ -83,4 +83,4 @@ Bấm **XUẤT**, chọn **Độ phân giải** (4K, 1080P, 720P, 480P, kèm dun
 
 ## 13. Cập nhật
 
-Bản máy tính tự tải bản mới; bản web luôn là bản mới nhất. Kho hiệu ứng và chuyển cảnh còn tự cập nhật riêng: mỗi lần mở, app tải gói hiệu ứng mới nhất từ GitHub, không cần cài lại.
+Bản máy tính tự tải bản mới; bản web luôn là bản mới nhất. Bản web/iPhone tự kiểm tra bản mới khi mở app, khi quay lại app và mỗi 10 phút; có bản mới thì đợi bạn ngừng thao tác, lưu dự án rồi tự tải lại. Bản máy tính kiểm tra mỗi giờ, tự tải về rồi tự khởi động lại sau 15 giây (bấm **Để sau** thì tự cài khi đóng app). Kho hiệu ứng và chuyển cảnh còn tự cập nhật riêng: mỗi lần mở, app tải gói hiệu ứng mới nhất từ GitHub, không cần cài lại.
