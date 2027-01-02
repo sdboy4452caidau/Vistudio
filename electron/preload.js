@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 contextBridge.exposeInMainWorld('vstudio', {
   isDesktop: true,
+  comfy: req => ipcRenderer.invoke('comfy', req),
   version: () => ipcRenderer.invoke('app-version'),
   pathOf: file => webUtils.getPathForFile(file),
   transcode: (path, type) => ipcRenderer.invoke('transcode', path, type),

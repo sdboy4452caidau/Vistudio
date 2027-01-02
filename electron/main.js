@@ -47,6 +47,19 @@ function setupUpdater() {
   try { powerMonitor.on('resume', check); } catch (_) {}
 }
 ipcMain.handle('install-update', () => { autoUpdater.quitAndInstall(false, true); });
+// ---------------- ComfyUI trên máy (tạo ảnh AI miễn phí) / local ComfyUI relay ----------------
+// Gọi ComfyUI từ tiến trình chính để không cần bật CORS trên ComfyUI.
+ipcMain.handle('comfy', async (_e, req) => {
+  const u = new URL(req.url);
+  if (!/^https?:$/.test(u.protocol)) throw new Error('Only http(s) URLs');
+  const opt = { method: req.method || 'GET', headers: {} };
+  if (req.json) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(req.json); }
+  if (req.form) { const fd = new FormData(); fd.append('image', new Blob([Buffer.from(req.form.b64, 'base64')], { type: req.form.type || 'image/png' }), req.form.name); fd.append('overwrite', 'true'); opt.body = fd; }
+  const r = await fetch(u, opt); const ct = r.headers.get('content-type') || '';
+  if (ct.includes('json')) return { status: r.status, json: await r.json() };
+  const buf = Buffer.from(await r.arrayBuffer());
+  return ct.startsWith('image/') ? { status: r.status, b64: buf.toString('base64'), type: ct } : { status: r.status, text: buf.toString('utf8').slice(0, 2000) };
+});
 ipcMain.handle('app-version', () => app.getVersion());
 
 // ---------------- FFmpeg ----------------

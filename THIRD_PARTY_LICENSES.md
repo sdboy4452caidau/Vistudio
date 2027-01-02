@@ -11,5 +11,8 @@
 | Roboto | SIL OFL 1.1 / Apache-2.0 | Built-in font |
 | Google Fonts with Vietnamese support (550+ families, loaded on demand from jsDelivr/Fontsource) | SIL OFL 1.1 / Apache-2.0 / UFL (per family) | Font library in the editor |
 
+| ComfyUI (optional, installed separately by the user) | GPL-3.0 | Local AI image generation; MinhDucStudio only talks to its HTTP API and bundles none of its code |
+| FLUX.1 Kontext [dev] weights (optional, downloaded by the user) | FLUX.1 [dev] Non-Commercial License | Default local workflow; check the license before commercial use |
+
 The editor core (app/index.html) uses only standard Web APIs (Canvas 2D, Web Audio, MediaRecorder, IndexedDB) and contains no proprietary code.
 Users are responsible for having rights to the media (music, footage, fonts) they import.
