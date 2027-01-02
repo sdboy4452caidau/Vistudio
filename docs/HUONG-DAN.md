@@ -38,7 +38,7 @@ Chạm **♪ Thêm nhạc**. Thẻ **Nhạc có sẵn**: 13 thể loại nhạc 
 
 ## 7. Chữ tiếng Việt
 
-Chạm **T Thêm chữ**, gõ nội dung. Các thẻ: **Phông chữ** (khoảng 100 phông có dấu tiếng Việt, chia nhóm Không chân, Có chân, Viết tay, Trang trí, có ô tìm kiếm; nhập thêm font riêng .ttf/.otf), **Màu**, **Kiểu**, **Hiệu ứng**, **Vị trí**. Kéo chữ trực tiếp trên khung hình để di chuyển.
+Chạm **T Thêm chữ**, gõ nội dung. Các thẻ: **Phông chữ** (hơn 550 phông miễn phí có dấu tiếng Việt, đủ các nhóm **Thư pháp** (nét cọ như Kolker Brush, Comforter Brush, Water Brush, Moon Dance, Hurricane… và chữ bay bướm như Great Vibes, Dancing Script, Alex Brush), Viết tay, Có chân, Không chân, Trang trí, Đơn cách; có ô tìm kiếm; phông tải khi cuộn tới; nhập thêm font riêng .ttf/.otf, ví dụ phông thư pháp Việt bạn có bản quyền), **Màu**, **Kiểu**, **Hiệu ứng**, **Vị trí**. Kéo chữ trực tiếp trên khung hình để di chuyển.
 
 
 ## 8. Bộ lọc & điều chỉnh
