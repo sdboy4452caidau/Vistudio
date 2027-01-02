@@ -38,7 +38,7 @@ Tap **♪ Add music**. **Built-in**: 13 genres of copyright-free instrumental mu
 
 ## 7. Vietnamese text
 
-Tap **T Add text** and type. Tabs: **Font** (about 100 Vietnamese-ready fonts in Sans, Serif, Handwriting, Display groups with search; import your own .ttf/.otf), **Color**, **Style**, **Animation**, **Position**. Drag text right on the preview to move it.
+Tap **T Add text** and type. Tabs: **Font** (over 550 free Vietnamese-ready fonts, including **Calligraphy** (brush styles like Kolker Brush, Comforter Brush, Water Brush, Moon Dance, Hurricane and flowing scripts like Great Vibes, Dancing Script, Alex Brush), Handwriting, Serif, Sans, Display and Monospace; search box; fonts load as you scroll; import your own .ttf/.otf, e.g. a licensed Vietnamese calligraphy font), **Color**, **Style**, **Animation**, **Position**. Drag text right on the preview to move it.
 
 
 ## 8. Filters & adjust
